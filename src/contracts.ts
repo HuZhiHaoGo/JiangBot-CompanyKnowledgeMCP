@@ -107,6 +107,12 @@ export interface CitationImage {
   caption: string;
 }
 
+export interface CitationImagePlacement {
+  offset: number;
+  imageId: string;
+  caption: string;
+}
+
 export interface Citation {
   citationId: string;
   chunkId: string;
@@ -150,6 +156,7 @@ export interface Snapshot {
 
 export type PublicCitation = Omit<Citation, 'source' | 'modelText' | 'images' | 'semanticEvidence' | 'equivalentSources'> & {
   images: Omit<CitationImage, 'url'>[];
+  imagePlacements?: CitationImagePlacement[];
 };
 
 export type PublicSnapshot = Omit<Snapshot, 'citations'> & {

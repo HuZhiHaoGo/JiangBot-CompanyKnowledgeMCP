@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore, useCallback, useId } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useCallback, useId } from 'react';
 import { BookOpen, ChevronDown, ChevronRight, Check, Copy, FileText, Image as ImageIcon, LoaderCircle, RefreshCw, X, ZoomIn, ZoomOut, RotateCcw, Download } from 'lucide-react';
+import renderMathInElement from 'katex/contrib/auto-render';
 import styles from './style.css';
 import { createSelectionClient, registerKnowledgeEntries, prefetchDefinition } from './composer.mjs';
 import { LibraryBrowser } from './library-browser.tsx';
@@ -181,10 +182,58 @@ async function copyText(value) {
   const input = document.createElement('textarea'); input.value = value; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.append(input); input.select(); const ok = document.execCommand('copy'); input.remove(); if (!ok) throw new Error('复制失败，请选中文字后按 Ctrl+C');
 }
 
+const mathOptions = {
+  delimiters: [
+    { left: '$$', right: '$$', display: true },
+    { left: '\\[', right: '\\]', display: true },
+    { left: '\\(', right: '\\)', display: false },
+    { left: '$', right: '$', display: false },
+  ],
+  // Chromium 120+ 原生排版 MathML，内网构建无需单独加载 KaTeX 字体或样式。
+  output: 'mathml',
+  trust: false,
+  maxSize: 20,
+  strict: 'ignore',
+  errorCallback: () => {}, // 保留无法解析的原始公式。
+};
+
+function CitationText({ value }) {
+  const element = useRef(null);
+  useLayoutEffect(() => {
+    element.current.textContent = value;
+    renderMathInElement(element.current, mathOptions);
+  }, [value]);
+  return <span className="tbea-math-text" ref={element} />;
+}
+
+function CitationBody({ content, placements, snapshotId, bridge }) {
+  let cursor = 0;
+  const illustrations = placements.map(({ offset, image }, index) => {
+    const text = content.slice(cursor, offset).trim();
+    cursor = offset;
+    return <React.Fragment key={`${image.id}-${index}`}>
+      {text && <div><CitationText value={text} /></div>}
+      <ImagePreview image={image} snapshotId={snapshotId} bridge={bridge} />
+    </React.Fragment>;
+  });
+  const tail = content.slice(cursor).trim();
+  return <>{illustrations}{tail && <div><CitationText value={tail} /></div>}</>;
+}
+
 function Citation({ citation: c, snapshotId, bridge, onRefresh, initiallyExpanded = false }) {
   const contentId = useId(); const detailId = useId();
-  const hasPreview = c.content.length > 220 || c.content.split(/\r?\n/).length > 5;
+  const imageById = new Map(c.images.map(image => [image.id, image]));
+  const placements = (c.imagePlacements ?? []).flatMap(({ offset, imageId, caption }) => {
+    const image = imageById.get(imageId);
+    return image ? [{ offset, image: { ...image, caption: caption || image.caption } }] : [];
+  });
+  const inlineIds = new Set(placements.map(({ image }) => image.id));
+  const galleryImages = c.images.filter(image => !inlineIds.has(image.id));
+  const hasPreview = placements.length > 0 || c.content.length > 220 || c.content.split(/\r?\n/).length > 5;
   const [expanded, setExpanded] = useState(initiallyExpanded); const [detail, setDetail] = useState(false); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [copied, setCopied] = useState(false); const timer = useRef();
+  const collapsed = hasPreview && !expanded;
+  const preview = c.content.slice(0, placements[0]?.offset ?? c.content.length).trimEnd();
+  const contentLabel = placements.length ? '图文' : '文字';
   useEffect(() => () => clearTimeout(timer.current), []);
   async function refresh() {
     setBusy(true); setError('');
@@ -196,10 +245,12 @@ function Citation({ citation: c, snapshotId, bridge, onRefresh, initiallyExpande
   return <article className="tbea-citation" data-tbea-citation={c.citationId}>
     <div className="tbea-citation-head"><FileText size={16} /><strong title={c.documentName}>{c.documentName}</strong><button className="tbea-icon" type="button" title={copied ? '已复制' : '复制切片内容'} aria-label={copied ? '已复制' : '复制切片内容'} onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}</button><span className="tbea-sr-only" role="status">{copied ? '切片内容已复制' : ''}</span></div>
     <div className="tbea-meta"><span className="tbea-citation-id" title="回答对应的引用编号">{c.citationId}</span><span>{c.knowledgeBaseName}</span>{c.page ? <span>第 {c.page} 页</span> : null}{c.documentVersion ? <span>版本 {c.documentVersion}</span> : null}{c.effectiveDate ? <span>{c.effectiveDate} 生效</span> : null}{typeof c.score === 'number' ? <span title="检索相关分数，不代表答案正确率">相关分数 {c.score.toFixed(3)}</span> : null}</div>
-    {c.content ? <p id={contentId} className={`tbea-content ${hasPreview && !expanded ? 'tbea-collapsed' : ''}`}>{c.content}</p> : null}
-    {hasPreview ? <button className="tbea-text-button" type="button" aria-expanded={expanded} aria-controls={contentId} onClick={() => setExpanded(!expanded)}>{expanded ? '收起文字' : '展开文字'}</button> : null}
+    {c.content || placements.length ? <div id={contentId} className={`tbea-content ${collapsed ? 'tbea-collapsed' : ''}`}>
+      {collapsed ? (preview && <CitationText value={preview} />) : <CitationBody content={c.content} placements={placements} snapshotId={snapshotId} bridge={bridge} />}
+    </div> : null}
+    {hasPreview ? <button className="tbea-text-button" type="button" aria-expanded={expanded} aria-controls={contentId} onClick={() => setExpanded(!expanded)}>{expanded ? '收起' : '展开'}{contentLabel}</button> : null}
     {c.tables.map((table, index) => <Table key={index} table={table} index={index} />)}
-    {c.images.length ? <div className="tbea-gallery">{c.images.map(image => <ImagePreview key={image.id} image={image} snapshotId={snapshotId} bridge={bridge} />)}</div> : null}
+    {galleryImages.length ? <div className="tbea-gallery">{galleryImages.map(image => <ImagePreview key={image.id} image={image} snapshotId={snapshotId} bridge={bridge} />)}</div> : null}
     <div className="tbea-citation-actions"><button className="tbea-text-button" type="button" aria-expanded={detail} aria-controls={detailId} onClick={() => setDetail(!detail)}>{detail ? '收起切片详情' : '切片详情'}</button><button className="tbea-icon" type="button" disabled={busy} title="重新获取平台切片详情" aria-label="重新获取平台切片详情" onClick={refresh}>{busy ? <LoaderCircle size={16} className="tbea-spin" /> : <RefreshCw size={16} />}</button></div>
     {detail ? <dl className="tbea-details" id={detailId}><dt>文档</dt><dd>{c.documentName}</dd><dt>知识库</dt><dd>{c.knowledgeBaseName}</dd><dt>切片 ID</dt><dd>{c.chunkId || '平台未提供'}</dd><dt>文档 ID</dt><dd>{c.documentId || '平台未提供'}</dd><dt>知识库 ID</dt><dd>{c.knowledgeBaseId}</dd></dl> : null}
     {error ? <p className="tbea-error" role="alert">{error}</p> : null}
@@ -207,7 +258,7 @@ function Citation({ citation: c, snapshotId, bridge, onRefresh, initiallyExpande
 }
 
 function Table({ table, index }) {
-  return <div className="tbea-table-scroll" tabIndex={0} role="region" aria-label={`切片表格 ${index + 1}`}><table className="tbea-table"><tbody>{table.rows.map((row, r) => <tr key={r}>{row.map((cell, column) => { const Tag = cell.header ? 'th' : 'td'; return <Tag key={column} colSpan={cell.colSpan} rowSpan={cell.rowSpan}>{cell.text}</Tag>; })}</tr>)}</tbody></table></div>;
+  return <div className="tbea-table-scroll" tabIndex={0} role="region" aria-label={`切片表格 ${index + 1}`}><table className="tbea-table"><tbody>{table.rows.map((row, r) => <tr key={r}>{row.map((cell, column) => { const Tag = cell.header ? 'th' : 'td'; return <Tag key={column} colSpan={cell.colSpan} rowSpan={cell.rowSpan}><CitationText value={cell.text} /></Tag>; })}</tr>)}</tbody></table></div>;
 }
 
 function ImagePreview({ image, snapshotId, bridge }) {
@@ -222,7 +273,7 @@ function ImagePreview({ image, snapshotId, bridge }) {
   }, [snapshotId, image.id, bridge, retry]);
   return <figure className="tbea-image"><button className="tbea-image-button" type="button" title="查看大图" aria-label="查看大图" disabled={!src} onClick={() => setOpen(true)}>
     {src ? <img src={src} alt={image.caption || '知识库关联图片'} onError={() => { setError('图片无法解码，请刷新切片后重试'); setSrc(''); }} /> : error ? <ImageIcon size={24} /> : <LoaderCircle size={20} className="tbea-spin" />}
-  </button>{image.caption ? <figcaption>{image.caption}</figcaption> : null}{error ? <div className="tbea-error">{error}<button className="tbea-icon" title="重试图片" type="button" onClick={() => setRetry(r => r + 1)}><RefreshCw size={15} /></button></div> : null}
+  </button>{image.caption ? <figcaption><CitationText value={image.caption} /></figcaption> : null}{error ? <div className="tbea-error">{error}<button className="tbea-icon" title="重试图片" type="button" onClick={() => setRetry(r => r + 1)}><RefreshCw size={15} /></button></div> : null}
     {open && src ? <ImageModal src={src} caption={image.caption || '知识库关联图片'} onClose={() => setOpen(false)} /> : null}
   </figure>;
 }

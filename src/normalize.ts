@@ -6,13 +6,14 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { gfm } from 'micromark-extension-gfm';
 import { gfmFromMarkdown } from 'mdast-util-gfm';
 import { isRecord } from './contracts.ts';
-import type { Citation, CitationImage, EvidenceSynonym, JsonRecord, KnowledgeBase, PublicCitation, PublicSnapshot, Snapshot, TableCell } from './contracts.ts';
+import type { Citation, CitationImage, CitationImagePlacement, EvidenceSynonym, JsonRecord, KnowledgeBase, PublicCitation, PublicSnapshot, Snapshot, TableCell } from './contracts.ts';
 import { checkEvidence, evidenceScore } from './evidence.ts';
 import type { EvidenceDecision } from './evidence.ts';
 import { verifiedSemanticDecision } from './semantic.ts';
 
 type HtmlNode = DefaultTreeAdapterTypes.Node;
 type Table = Citation['tables'][number];
+type SourceImage = Omit<CitationImage, 'id'> & { offset?: number };
 const str = (...items: unknown[]) => items.find((item): item is string => typeof item === 'string' && Boolean(item.trim())) || '';
 export const citationKnowledgeBaseId = (raw: unknown) => isRecord(raw) ? str(raw.knowledgebase_id, raw.knowledgeBaseId, raw.dataset_id) : '';
 export const citationRawText = (raw: JsonRecord) => str(raw.content, raw.text, raw.chunk_content, raw.page_content);
@@ -27,28 +28,38 @@ function visit(node: HtmlNode, callback: (node: HtmlNode) => void) {
   for (const child of children(node)) visit(child, callback);
 }
 
+function unescapeLineBreaks(text: string) {
+  // 公式中的 \nabla、\nu 等是 LaTeX 命令，其他文字仍按平台的换行转义处理。
+  return text.replace(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])|\\r\\n|\\n/g,
+    (_, formula: string | undefined) => formula ? formula.replace(/\\r\\n|\\n(?![a-zA-Z])/g, '\n') : '\n');
+}
+
 /** 保留工程表达式的星号和转义竖线，不用 Markdown 富文本解释表格单元格。 */
 function splitRow(line: string) {
   const cells = []; let cell = ''; let escaped = false;
+  const cellText = (value: string) => unescapeLineBreaks(value.trim()).replace(/<br\s*\/?\s*>/gi, '\n');
   for (const c of line.trim().replace(/^\|/, '').replace(/\|$/, '')) {
     if (escaped) { cell += c === '|' ? '|' : `\\${c}`; escaped = false; }
     else if (c === '\\') escaped = true;
-    else if (c === '|') { cells.push(cell.trim().replace(/\\n/g, '\n').replace(/<br\s*\/?\s*>/gi, '\n')); cell = ''; }
+    else if (c === '|') { cells.push(cellText(cell)); cell = ''; }
     else cell += c;
   }
-  cells.push((cell + (escaped ? '\\' : '')).trim().replace(/\\n/g, '\n').replace(/<br\s*\/?\s*>/gi, '\n'));
+  cells.push(cellText(cell + (escaped ? '\\' : '')));
   return cells;
 }
 
-function htmlParts(html: string, images: Omit<CitationImage, 'id'>[], tables: Table[]) {
+function htmlParts(html: string, tables: Table[]) {
   const root = parseFragment(html);
-  const removed = new Set();
+  const images = new Map<HtmlNode, SourceImage>();
+  const removed = new Set<HtmlNode>();
   visit(root, node => {
     if (tag(node) === 'img') {
       let figure = parent(node);
       while (figure && tag(figure) !== 'figure') figure = parent(figure);
       const caption = figure ? children(figure).find(x => tag(x) === 'figcaption') : null;
-      const url = attr(node, 'src'); if (url) images.push({ url, caption: caption ? text(caption).trim() : attr(node, 'alt') || attr(node, 'title') }); removed.add(node);
+      const url = attr(node, 'src');
+      if (url) images.set(node, { url, caption: caption ? text(caption).trim() : attr(node, 'alt') || attr(node, 'title') });
+      removed.add(node);
     }
     if (tag(node) === 'figcaption') removed.add(node);
     if (['script', 'style', 'iframe'].includes(tag(node))) removed.add(node);
@@ -65,18 +76,26 @@ function htmlParts(html: string, images: Omit<CitationImage, 'id'>[], tables: Ta
     if (rows.length) tables.push({ rows });
     removed.add(node);
   });
-  const readable = (node: HtmlNode): string => removed.has(node) ? '' : 'value' in node ? node.value : children(node).map(readable).join('') + (['p', 'div', 'br', 'li', 'figcaption'].includes(tag(node)) ? '\n' : '');
-  return readable(root);
+  let readable = '';
+  function append(node: HtmlNode) {
+    const image = images.get(node);
+    if (image) image.offset = readable.length;
+    if (removed.has(node)) return;
+    if ('value' in node) readable += node.value;
+    for (const child of children(node)) append(child);
+    if (['p', 'div', 'br', 'li', 'figcaption'].includes(tag(node))) readable += '\n';
+  }
+  append(root);
+  return { text: readable, images: [...images.values()] };
 }
 
-/** 同时解析 HTML 和 GFM；只输出纯文字/表格结构，浏览器从不执行切片原始 HTML。 */
-export function normalizeCitation(raw: JsonRecord, index: number, snapshotId: string, catalog: readonly KnowledgeBase[] = []): Citation {
+function citationParts(raw: JsonRecord) {
   let content = citationRawText(raw);
   // 部分平台样例把换行二次转义，仅当没有实际换行时解除一层，避免破坏表格转义。
-  if (!content.includes('\n')) content = content.replace(/\\r\\n|\\n/g, '\n');
-  const images: Omit<CitationImage, 'id'>[] = [];
+  if (!content.includes('\n')) content = unescapeLineBreaks(content);
+  const images: SourceImage[] = [];
   const tables: Table[] = [];
-  const replacements: [number, number, string][] = [];
+  const replacements: { start: number; end: number; text: string; images?: SourceImage[] }[] = [];
   const ast = fromMarkdown(content, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] });
   function walk(node: Nodes) {
     const start = node.position?.start.offset;
@@ -85,25 +104,51 @@ export function normalizeCitation(raw: JsonRecord, index: number, snapshotId: st
       const source = content.slice(start, end);
       const lines = source.split(/\r?\n/);
       tables.push({ rows: [lines[0], ...lines.slice(2)].map((line, i) => splitRow(line).map(value => ({ text: value, colSpan: 1, rowSpan: 1, header: i === 0 }))) });
-      replacements.push([start, end, '']); return;
+      replacements.push({ start, end, text: '' }); return;
     }
     if (node.type === 'image' && start !== undefined && end !== undefined) {
-      images.push({ url: node.url, caption: node.alt || node.title || '' });
-      replacements.push([start, end, '']); return;
+      replacements.push({ start, end, text: '', images: [{ url: node.url, caption: node.alt || node.title || '', offset: 0 }] }); return;
     }
-    if (node.type === 'html' && start !== undefined && end !== undefined) { replacements.push([start, end, htmlParts(node.value, images, tables)]); return; }
+    if (node.type === 'html' && start !== undefined && end !== undefined) {
+      replacements.push({ start, end, ...htmlParts(node.value, tables) }); return;
+    }
     if ('children' in node) for (const child of node.children) walk(child);
   }
   walk(ast);
-  for (const [start, end, replacement] of replacements.sort((a, b) => b[0] - a[0])) content = content.slice(0, start) + replacement + content.slice(end);
+  let readable = '';
+  let cursor = 0;
+  for (const replacement of replacements) {
+    readable += content.slice(cursor, replacement.start);
+    for (const image of replacement.images ?? []) {
+      if (image.offset !== undefined) image.offset += readable.length;
+      images.push(image);
+    }
+    readable += replacement.text;
+    cursor = replacement.end;
+  }
+  readable += content.slice(cursor);
+  const trimmed = readable.trim();
+  const leading = readable.length - readable.trimStart().length;
+  for (const image of images) {
+    if (image.offset !== undefined) image.offset = Math.max(0, Math.min(trimmed.length, image.offset - leading));
+  }
+  return { content: trimmed, images, tables };
+}
+
+function imageKey(url: string) {
+  try { const parsed = new URL(url); return parsed.origin + parsed.pathname; } catch { return url; }
+}
+
+/** 同时解析 HTML 和 GFM；只输出纯文字/表格结构，浏览器从不执行切片原始 HTML。 */
+export function normalizeCitation(raw: JsonRecord, index: number, snapshotId: string, catalog: readonly KnowledgeBase[] = []): Citation {
+  const { content, images, tables } = citationParts(raw);
   const imageFields: unknown[] = [...(Array.isArray(raw.images) ? raw.images : []), ...(Array.isArray(raw.imageUrls) ? raw.imageUrls : [])];
   for (const item of imageFields) {
     if (typeof item === 'string') images.push({ url: item, caption: '' });
     else if (isRecord(item)) images.push({ url: str(item.url, item.preview_url, item.src), caption: str(item.caption, item.title) });
   }
-  const uniqueImages = [...new Map(images.filter(x => x.url).map(x => {
-    try { const u = new URL(x.url); return [u.origin + u.pathname, x]; } catch { return [x.url, x]; }
-  })).values()].map(x => ({ ...x, id: createHash('sha256').update(x.url.split('?')[0]).digest('hex').slice(0, 24) }));
+  const uniqueImages = [...new Map(images.filter(x => x.url).map(x => [imageKey(x.url), x])).values()]
+    .map(({ url, caption }) => ({ url, caption, id: createHash('sha256').update(url.split('?')[0]).digest('hex').slice(0, 24) }));
   const kb = citationKnowledgeBaseId(raw);
   const meta = isRecord(raw.meta) ? raw.meta : {};
   const pageNumbers = isRecord(raw.locations) ? raw.locations.page_num : undefined;
@@ -123,12 +168,26 @@ export function normalizeCitation(raw: JsonRecord, index: number, snapshotId: st
     documentId: str(raw.document_id, raw.documentId), documentName: citationDocumentName(raw) || '知识库切片',
     documentGroupId, documentVersion, effectiveDate,
     page: Number.isFinite(Number(page)) && Number(page) > 0 ? Number(page) : undefined,
-    score: raw.rank_score ?? raw.rerank_score ?? raw.score, content: content.trim(), tables, images: uniqueImages,
-    modelText: [content.trim(), tableText].filter(Boolean).join('\n\n'), source: raw };
+    score: raw.rank_score ?? raw.rerank_score ?? raw.score, content, tables, images: uniqueImages,
+    modelText: [content, tableText].filter(Boolean).join('\n\n'), source: raw };
+}
+
+function citationImagePlacements(source: JsonRecord, citation: Pick<Citation, 'content' | 'images'>): CitationImagePlacement[] {
+  if (!citation.images.length) return [];
+  const parts = citationParts(source);
+  if (parts.content !== citation.content) return [];
+  const assetIds = new Map(citation.images.map(image => [imageKey(image.url), image.id]));
+  return parts.images.flatMap(({ offset, url, caption }) => {
+    const imageId = assetIds.get(imageKey(url));
+    return offset !== undefined && imageId ? [{ offset, imageId, caption }] : [];
+  });
 }
 
 export function publicSnapshot(snapshot: Snapshot, allowed?: ReadonlySet<string>): PublicSnapshot {
-  const publicCitation = ({ source, modelText, semanticEvidence, equivalentSources, ...c }: Citation): PublicCitation => ({ ...c, images: c.images.map(({ url, ...image }) => image) });
+  const publicCitation = ({ source, modelText, semanticEvidence, equivalentSources, ...c }: Citation): PublicCitation => {
+    const imagePlacements = citationImagePlacements(source, c);
+    return { ...c, images: c.images.map(({ url, ...image }) => image), ...(imagePlacements.length ? { imagePlacements } : {}) };
+  };
   return { ...snapshot, citations: snapshot.citations.map(citation => ({
     ...publicCitation(citation),
     equivalentSources: (citation.equivalentSources || []).filter(c => !allowed || allowed.has(c.knowledgeBaseId)).map(publicCitation),

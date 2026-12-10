@@ -7583,7 +7583,7 @@ function diagnosticFilename(config2) {
 
 // src/runtime.ts
 import { createHmac } from "node:crypto";
-var SERVICE_VERSION = "0.11.17";
+var SERVICE_VERSION = "0.11.18";
 var RUNTIME_PROTOCOL = "tbea-runtime/v1";
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);

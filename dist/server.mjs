@@ -53125,25 +53125,33 @@ function visit(node3, callback) {
   callback(node3);
   for (const child of children(node3)) visit(child, callback);
 }
+function unescapeLineBreaks(text6) {
+  return text6.replace(
+    /(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])|\\r\\n|\\n/g,
+    (_, formula) => formula ? formula.replace(/\\r\\n|\\n(?![a-zA-Z])/g, "\n") : "\n"
+  );
+}
 function splitRow(line) {
   const cells = [];
   let cell = "";
   let escaped = false;
+  const cellText = (value) => unescapeLineBreaks(value.trim()).replace(/<br\s*\/?\s*>/gi, "\n");
   for (const c of line.trim().replace(/^\|/, "").replace(/\|$/, "")) {
     if (escaped) {
       cell += c === "|" ? "|" : `\\${c}`;
       escaped = false;
     } else if (c === "\\") escaped = true;
     else if (c === "|") {
-      cells.push(cell.trim().replace(/\\n/g, "\n").replace(/<br\s*\/?\s*>/gi, "\n"));
+      cells.push(cellText(cell));
       cell = "";
     } else cell += c;
   }
-  cells.push((cell + (escaped ? "\\" : "")).trim().replace(/\\n/g, "\n").replace(/<br\s*\/?\s*>/gi, "\n"));
+  cells.push(cellText(cell + (escaped ? "\\" : "")));
   return cells;
 }
-function htmlParts(html, images, tables) {
+function htmlParts(html, tables) {
   const root = parseFragment(html);
+  const images = /* @__PURE__ */ new Map();
   const removed = /* @__PURE__ */ new Set();
   visit(root, (node3) => {
     if (tag(node3) === "img") {
@@ -53151,7 +53159,7 @@ function htmlParts(html, images, tables) {
       while (figure && tag(figure) !== "figure") figure = parent(figure);
       const caption = figure ? children(figure).find((x) => tag(x) === "figcaption") : null;
       const url = attr(node3, "src");
-      if (url) images.push({ url, caption: caption ? text4(caption).trim() : attr(node3, "alt") || attr(node3, "title") });
+      if (url) images.set(node3, { url, caption: caption ? text4(caption).trim() : attr(node3, "alt") || attr(node3, "title") });
       removed.add(node3);
     }
     if (tag(node3) === "figcaption") removed.add(node3);
@@ -53169,12 +53177,21 @@ function htmlParts(html, images, tables) {
     if (rows.length) tables.push({ rows });
     removed.add(node3);
   });
-  const readable = (node3) => removed.has(node3) ? "" : "value" in node3 ? node3.value : children(node3).map(readable).join("") + (["p", "div", "br", "li", "figcaption"].includes(tag(node3)) ? "\n" : "");
-  return readable(root);
+  let readable = "";
+  function append(node3) {
+    const image = images.get(node3);
+    if (image) image.offset = readable.length;
+    if (removed.has(node3)) return;
+    if ("value" in node3) readable += node3.value;
+    for (const child of children(node3)) append(child);
+    if (["p", "div", "br", "li", "figcaption"].includes(tag(node3))) readable += "\n";
+  }
+  append(root);
+  return { text: readable, images: [...images.values()] };
 }
-function normalizeCitation(raw, index2, snapshotId, catalog = []) {
+function citationParts(raw) {
   let content3 = citationRawText(raw);
-  if (!content3.includes("\n")) content3 = content3.replace(/\\r\\n|\\n/g, "\n");
+  if (!content3.includes("\n")) content3 = unescapeLineBreaks(content3);
   const images = [];
   const tables = [];
   const replacements = [];
@@ -53186,35 +53203,55 @@ function normalizeCitation(raw, index2, snapshotId, catalog = []) {
       const source = content3.slice(start, end);
       const lines = source.split(/\r?\n/);
       tables.push({ rows: [lines[0], ...lines.slice(2)].map((line, i) => splitRow(line).map((value) => ({ text: value, colSpan: 1, rowSpan: 1, header: i === 0 }))) });
-      replacements.push([start, end, ""]);
+      replacements.push({ start, end, text: "" });
       return;
     }
     if (node3.type === "image" && start !== void 0 && end !== void 0) {
-      images.push({ url: node3.url, caption: node3.alt || node3.title || "" });
-      replacements.push([start, end, ""]);
+      replacements.push({ start, end, text: "", images: [{ url: node3.url, caption: node3.alt || node3.title || "", offset: 0 }] });
       return;
     }
     if (node3.type === "html" && start !== void 0 && end !== void 0) {
-      replacements.push([start, end, htmlParts(node3.value, images, tables)]);
+      replacements.push({ start, end, ...htmlParts(node3.value, tables) });
       return;
     }
     if ("children" in node3) for (const child of node3.children) walk(child);
   }
   walk(ast);
-  for (const [start, end, replacement] of replacements.sort((a, b) => b[0] - a[0])) content3 = content3.slice(0, start) + replacement + content3.slice(end);
+  let readable = "";
+  let cursor = 0;
+  for (const replacement of replacements) {
+    readable += content3.slice(cursor, replacement.start);
+    for (const image of replacement.images ?? []) {
+      if (image.offset !== void 0) image.offset += readable.length;
+      images.push(image);
+    }
+    readable += replacement.text;
+    cursor = replacement.end;
+  }
+  readable += content3.slice(cursor);
+  const trimmed = readable.trim();
+  const leading = readable.length - readable.trimStart().length;
+  for (const image of images) {
+    if (image.offset !== void 0) image.offset = Math.max(0, Math.min(trimmed.length, image.offset - leading));
+  }
+  return { content: trimmed, images, tables };
+}
+function imageKey(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.origin + parsed.pathname;
+  } catch {
+    return url;
+  }
+}
+function normalizeCitation(raw, index2, snapshotId, catalog = []) {
+  const { content: content3, images, tables } = citationParts(raw);
   const imageFields = [...Array.isArray(raw.images) ? raw.images : [], ...Array.isArray(raw.imageUrls) ? raw.imageUrls : []];
   for (const item of imageFields) {
     if (typeof item === "string") images.push({ url: item, caption: "" });
     else if (isRecord(item)) images.push({ url: str(item.url, item.preview_url, item.src), caption: str(item.caption, item.title) });
   }
-  const uniqueImages = [...new Map(images.filter((x) => x.url).map((x) => {
-    try {
-      const u = new URL(x.url);
-      return [u.origin + u.pathname, x];
-    } catch {
-      return [x.url, x];
-    }
-  })).values()].map((x) => ({ ...x, id: createHash2("sha256").update(x.url.split("?")[0]).digest("hex").slice(0, 24) }));
+  const uniqueImages = [...new Map(images.filter((x) => x.url).map((x) => [imageKey(x.url), x])).values()].map(({ url, caption }) => ({ url, caption, id: createHash2("sha256").update(url.split("?")[0]).digest("hex").slice(0, 24) }));
   const kb = citationKnowledgeBaseId(raw);
   const meta2 = isRecord(raw.meta) ? raw.meta : {};
   const pageNumbers = isRecord(raw.locations) ? raw.locations.page_num : void 0;
@@ -53239,15 +53276,28 @@ function normalizeCitation(raw, index2, snapshotId, catalog = []) {
     effectiveDate,
     page: Number.isFinite(Number(page)) && Number(page) > 0 ? Number(page) : void 0,
     score: raw.rank_score ?? raw.rerank_score ?? raw.score,
-    content: content3.trim(),
+    content: content3,
     tables,
     images: uniqueImages,
-    modelText: [content3.trim(), tableText].filter(Boolean).join("\n\n"),
+    modelText: [content3, tableText].filter(Boolean).join("\n\n"),
     source: raw
   };
 }
+function citationImagePlacements(source, citation) {
+  if (!citation.images.length) return [];
+  const parts = citationParts(source);
+  if (parts.content !== citation.content) return [];
+  const assetIds = new Map(citation.images.map((image) => [imageKey(image.url), image.id]));
+  return parts.images.flatMap(({ offset, url, caption }) => {
+    const imageId = assetIds.get(imageKey(url));
+    return offset !== void 0 && imageId ? [{ offset, imageId, caption }] : [];
+  });
+}
 function publicSnapshot(snapshot, allowed) {
-  const publicCitation = ({ source, modelText, semanticEvidence, equivalentSources, ...c }) => ({ ...c, images: c.images.map(({ url, ...image }) => image) });
+  const publicCitation = ({ source, modelText, semanticEvidence, equivalentSources, ...c }) => {
+    const imagePlacements = citationImagePlacements(source, c);
+    return { ...c, images: c.images.map(({ url, ...image }) => image), ...imagePlacements.length ? { imagePlacements } : {} };
+  };
   return { ...snapshot, citations: snapshot.citations.map((citation) => ({
     ...publicCitation(citation),
     equivalentSources: (citation.equivalentSources || []).filter((c) => !allowed || allowed.has(c.knowledgeBaseId)).map(publicCitation)
@@ -68020,7 +68070,7 @@ var LibraryBrowser = class {
 
 // src/runtime.ts
 import { createHmac } from "node:crypto";
-var SERVICE_VERSION = "0.11.17";
+var SERVICE_VERSION = "0.11.18";
 var RUNTIME_PROTOCOL = "tbea-runtime/v1";
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);

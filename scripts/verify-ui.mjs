@@ -67,8 +67,13 @@ try {
     await page.screenshot({ path: path.join(root, `test-results/${name}-selection.png`), fullPage: true });
     await page.getByRole('button', { name: /参考来源/ }).click();
     await page.getByText('A*B*C', { exact: true }).waitFor();
-    await page.waitForFunction(() => [...document.querySelectorAll('.tbea-gallery img')].length > 0 && [...document.querySelectorAll('.tbea-gallery img')].every(img => img.complete && img.naturalWidth > 0));
-    if (!await page.evaluate(() => [...document.querySelectorAll('.tbea-gallery img')].every(img => { const image = img.getBoundingClientRect(); const box = img.parentElement.getBoundingClientRect(); return image.top >= box.top && image.bottom <= box.bottom && image.right <= box.right; }))) throw new Error('Image escapes its preview container');
+    await page.getByRole('button', { name: '展开图文', exact: true }).click();
+    const image = page.locator('.tbea-content > figure img');
+    await image.waitFor();
+    if (!await image.evaluate(img => {
+      const imageBox = img.getBoundingClientRect(); const buttonBox = img.parentElement.getBoundingClientRect();
+      return img.complete && img.naturalWidth > 0 && imageBox.top >= buttonBox.top && imageBox.bottom <= buttonBox.bottom && imageBox.right <= buttonBox.right;
+    })) throw new Error('Inline image did not fit its preview container');
     await page.getByRole('button', { name: '切片详情', exact: true }).first().click();
     await page.getByText('demo-001', { exact: true }).waitFor();
     const geometry = await page.evaluate(() => {
@@ -121,6 +126,7 @@ try {
     const response = await route.fetch(); const data = await response.json();
     data.citations[0].documentName = '超长文档标题与设计标准名称'.repeat(8);
     data.citations[0].content = '第一行\n第二行\n第三行\n第四行\n第五行\n第六行\n第七行';
+    delete data.citations[0].imagePlacements;
     data.coverage = { completed: 6, requested: 7 };
     data.citations[0].equivalentSources = [{ ...data.citations[0], citationId: 'alternate-demo', documentName: '另一个授权来源', equivalentSources: [], images: [] }];
     await route.fulfill({ json:data });
@@ -153,6 +159,30 @@ try {
   await edge.getByText('本次检索范围不完整，已检索的知识库中未找到相关依据，可重新发送问题。').waitFor();
   if (edgeErrors.length) throw new Error(edgeErrors.join('\n'));
   await edge.close(); console.log('Edge cases: long title, expansion, image retry, grouped sources and partial/empty results OK');
+  const reading = await browser.newPage({ viewport: { width: 390, height: 840 } });
+  await reading.route('**/demo/result', async route => {
+    const data = await (await route.fetch()).json();
+    const citation = data.citations[0];
+    const before = String.raw`主视图适用范围 $( 2 2 0 \mathrm { k V } - 5 0 0 \mathrm { k V } )$`;
+    citation.content = before + '\n\n图后计算\n' + String.raw`$$\frac{a}{b} = c^2$$` + '\n' + String.raw`$\unsupportedCommand$`;
+    citation.imagePlacements = [{ offset: before.length, imageId: citation.images[0].id, caption: '结构图注' }];
+    await route.fulfill({ json: data });
+  });
+  await reading.goto('http://127.0.0.1:17869/demo');
+  await reading.getByRole('button', { name: /参考来源/ }).click();
+  await reading.getByRole('button', { name: '展开图文', exact: true }).click();
+  const body = reading.locator('.tbea-content').first();
+  await body.locator('math[display="block"] mfrac').waitFor();
+  if (!await body.evaluate(node => {
+    const [before, figure, after] = node.children;
+    return before.querySelector('math:not([display]) mn')?.textContent === '220'
+      && figure.matches('figure') && figure.querySelector('figcaption')?.textContent === '结构图注'
+      && after.textContent.includes('图后计算') && after.querySelector('math[display="block"] msup')
+      && after.textContent.includes('\\unsupportedCommand');
+  })) throw new Error('Citation reading order, LaTeX modes or invalid-formula fallback is incorrect');
+  if (await reading.locator('.tbea-gallery').count()) throw new Error('Inline image is repeated in the gallery');
+  await reading.close();
+  console.log('Citation reading order, inline/display math and invalid-formula fallback OK');
   for (const [name, viewport] of [['catalog-desktop', { width: 1240, height: 840 }], ['catalog-narrow', { width: 390, height: 840 }]]) {
     const page = await browser.newPage({ viewport });
     const pdf = samplePreviewPdf(40);

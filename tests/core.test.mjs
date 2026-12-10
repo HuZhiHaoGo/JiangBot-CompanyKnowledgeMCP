@@ -30,6 +30,35 @@ test('HTML 表格保留合并行列及内容，不执行原始 HTML', () => {
   assert.equal(c.tables[0].rows[0][0].colSpan, 2); assert.equal(c.tables[0].rows[1][0].rowSpan, 2);
 });
 
+test('平台换行转义保留 LaTeX 命令', () => {
+  const raw = { content: String.raw`基本关系 $\nabla f \ne 0$\n| 公式 |\n| --- |\n| $\nu = 1$ |` };
+  const citation = normalizeCitation(raw, 0, '12345678');
+  assert.equal(citation.content, String.raw`基本关系 $\nabla f \ne 0$`);
+  assert.equal(citation.tables[0].rows[1][0].text, String.raw`$\nu = 1$`);
+});
+
+test('历史快照从原文恢复插图位置和图注，仅提供已登记的图片标识', () => {
+  const first = 'https://ai.tbea.com/first.png';
+  const second = 'https://ai.tbea.com/second.png';
+  const onlyAttachment = 'https://ai.tbea.com/attachment.png';
+  const snapshotId = '12345678-1234-1234-1234-123456789012';
+  const citation = normalizeCitation({
+    content: `  主视图\n\n<figure><img src="${first}?old=secret"><figcaption>图一</figcaption></figure>\n\n俯视图\n\n![图二](${second})\n\n![再次参见图一](${first})\n\n正文结束`,
+    images: [{ url: `${first}?new=secret`, caption: '图片列表标题' }, onlyAttachment],
+  }, 0, snapshotId);
+  const snapshot = { id: snapshotId, citations: [citation] };
+  const [view] = publicSnapshot(snapshot).citations;
+  const [a, b] = view.images;
+  assert.deepEqual(view.imagePlacements.map(({ imageId, caption }) => [imageId, caption]),
+    [[a.id, '图一'], [b.id, '图二'], [a.id, '再次参见图一']]);
+  const [p1, p2, p3] = view.imagePlacements.map(({ offset }) => offset);
+  assert.deepEqual([view.content.slice(0, p1), view.content.slice(p1, p2), view.content.slice(p2, p3), view.content.slice(p3)].map(s => s.trim()),
+    ['主视图', '俯视图', '', '正文结束']);
+  assert.equal(view.images.length, 3);
+  assert.ok(!JSON.stringify(view).includes('secret'));
+  assert.equal(publicSnapshot({ ...snapshot, citations: [{ ...citation, source: {} }] }).citations[0].imagePlacements, undefined);
+});
+
 test('HTTP 500 不重试，错误不包含上游敏感正文', async () => {
   let calls = 0;
   await assert.rejects(platformJson({ platform: { secretKey: 'x', timeoutMs: 1000 } }, '/test', {}, undefined, async () => { calls++; return new Response('secret body', { status: 500 }); }), error => error.message === '平台请求失败（HTTP 500）');
