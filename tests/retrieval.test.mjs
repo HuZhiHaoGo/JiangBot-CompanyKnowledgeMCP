@@ -405,6 +405,143 @@ test('多事项优先覆盖未回答部分，证据阈值可独立于召回阈�
   assert.deepEqual(partial.model.missingTopics, ['绝缘']);
 });
 
+test('省级汇总按 3、10、20 扩大召回，保留后排条款并排除其他省份', async () => {
+  const sizes = [];
+  const rows = [
+    chunk('rules', 'other-province', '电缆颜色应遵循该省要求。', 0.99, { document_name: '国网甘肃产品要求.md' }),
+    ...Array.from({ length: 11 }, (_, i) => chunk('rules', `clause-${i + 1}`, `设备应满足第 ${i + 1} 项产品条件。`, 0.9 - i / 100,
+      { document_name: '国网青海产品技术要求.md', document_id: 'qinghai' })),
+  ];
+  const { service } = fixture(['rules'], (_action, body) => {
+    sizes.push(body.top);
+    return Response.json({ chunks: rows.slice(0, body.top), total_count: rows.length });
+  });
+  const result = await service.search({ query: '青海省的产品有什么要求？' }, undefined, true);
+  assert.deepEqual(sizes, [3, 10, 20]);
+  assert.equal(result.model.totalCount, 12);
+  assert.equal(result.model.hitCount, 11);
+  assert.equal(result.view.count, 11);
+  assert.equal(result.view.coverage.limits, undefined);
+  assert.ok(result.model.citations.some(c => c.chunkId === 'clause-11'));
+  assert.ok(result.model.citations.every(c => c.documentName.includes('青海')));
+  assert.ok((await service.snapshot(result.view.snapshotId)).citations.some(c => c.chunkId === 'clause-11'));
+});
+
+test('跨版本对比按版本分配证据，并能在正文预算内投影两个版本', async () => {
+  const requests = [];
+  const { service } = fixture(['rules'], (_action, body) => {
+    requests.push(body.query);
+    const old = chunk('rules', '2023', '介绍。'.repeat(70) + '\n采购流程应提交书面申请，审核后办理。', 0.9,
+      { document_name: '采购流程2023版', document_version: '2023' });
+    const current = chunk('rules', '2025', '采购流程必须在线提交申请，审核后办理。', 0.8,
+      { document_name: '采购流程2025版', document_version: '2025' });
+    return Response.json({ chunks: body.query.endsWith('2025版 采购 流程') ? [old, current] : [old] });
+  });
+  service.config.limits.maxTextCharacters = 80;
+  const query = '采购流程的2023版和2025版要求对比';
+  const { model, view } = await service.search({ query });
+  assert.ok(requests.some(sent => sent !== query && sent.includes('2025版')));
+  assert.deepEqual(model.citations.map(c => c.documentVersion), ['2023', '2025']);
+  assert.ok(model.citations[0].text.includes('书面申请'));
+  assert.equal(model.evidenceStatus, 'matched');
+  assert.ok(model.citations.reduce((total, c) => total + c.text.length, 0) <= 80);
+  const limited = await service.search({ query, top: 1 });
+  assert.equal(limited.model.hitCount, 1);
+  assert.equal(limited.model.referenceOnlyCount, 1);
+  assert.equal(limited.view.count, view.count);
+});
+
+test('宽泛问题按文档章节补查，取数达到上限时在模型与来源中报告限制', async () => {
+  const calls = [];
+  const { service } = fixture(['rules'], (_action, body) => {
+    calls.push(body.query);
+    const initial = chunk('rules', 'review', '合同归档应提交审查表。', 0.8, { section_title: '电子交接' });
+    const supplement = chunk('rules', 'transfer', '合同归档必须登记电子交接记录。', 0.7, { section_title: '电子交接' });
+    return body.query.endsWith('电子交接') ? Response.json({ chunks: [initial, supplement], total_count: 7 })
+      : Response.json({ chunks: [initial], total_count: 1 });
+  }, { expandedPerLibraryTop: 3 });
+  const { model, view } = await service.search({ query: '合同归档需要哪些材料？' });
+  assert.equal(calls.length, 2);
+  assert.deepEqual(model.citations.map(c => c.chunkId), ['review', 'transfer']);
+  assert.deepEqual(view.coverage.limits, ['candidate-cap']);
+  assert.match(model.notice, /避免把已找到的条款表述为完整清单/u);
+});
+
+test('跨产品对比给双方查同一类条款，不把无关的同产品切片作为比较依据', async () => {
+  const { service } = fixture(['rules'], () => Response.json({ chunks: [
+    chunk('rules', 'unrelated', '变压器的销售按地区定价。', 0.96, { document_name: '变压器销售手册' }),
+    chunk('rules', 'transformer', '变压器验收前应完成介质测试。', 0.82, { document_name: '变压器验收规程' }),
+    chunk('rules', 'reactor', '电抗器验收前应检查外观和紧固件。', 0.79, { document_name: '电抗器验收规程' }),
+  ] }));
+  const { model } = await service.search({ query: '变压器和电抗器的验收要求对比' });
+  assert.deepEqual(model.citations.map(c => c.chunkId), ['transformer', 'reactor']);
+  assert.equal(model.evidenceStatus, 'matched');
+});
+
+test('福建、江西和青海按实际适用范围查省别，优先扩查重点库并单独重试临时失败库', async () => {
+  for (const [province, query] of [['福建', '福建的省别要求是什么？'], ['江西', '江西的省别要求有哪些？'], ['青海', '青海省对气体继电器有什么要求？']]) {
+    const calls = [];
+    let secondaryCalls = 0;
+    const { service } = fixture(['other', { id: 'prov', name: '005-国别省别' }], (_action, body) => {
+      const [library] = body.knowledgebase_ids;
+      calls.push([library, body.top]);
+      if (library === 'other') {
+        if (++secondaryCalls === 1) return new Response(null, { status: 503 });
+        return Response.json({ chunks: [chunk('other', 'meeting', `由${province}电气负责落实。气体继电器应随出口设备发运。`, 0.99)] });
+      }
+      const chunks = Array.from({ length: 6 }, (_, i) => chunk('prov', `clause-${i}`,
+        `## 用于\n国家电网${province}省\n## 内容\n气体继电器应满足第 ${i} 项交接条件。`, 0.75));
+      return Response.json({ chunks: chunks.slice(0, body.top), total_count: chunks.length });
+    });
+    const { model, view } = await service.search({ query });
+    assert.deepEqual(calls.slice(0, 2), [['prov', 3], ['prov', 10]]);
+    assert.equal(secondaryCalls, 2);
+    assert.deepEqual(view.coverage, { completed: 2, requested: 2 });
+    assert.equal(view.candidateCount, 7);
+    assert.equal(model.hitCount, 6);
+    assert.ok(model.citations.every(citation => citation.knowledgeBase === '005-国别省别'));
+  }
+});
+
+test('江西原问题用平台真实 20 条切片完成整链：8 条进入快照与模型证据', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'tbea-jiangxi-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const chunks = JSON.parse(await fs.readFile(new URL('./fixtures/jiangxi-platform-chunks.json', import.meta.url), 'utf8')).chunks
+    .map(chunk => ({ ...chunk, knowledgebase_id: 'prov' }));
+  const expected = ['103.md', '469.md', '863.md', '864.md', '7.md', '865.md', '862.md', '470.md'];
+  const calls = [];
+  const { service, snapshots } = fixture([{ id: 'prov', name: '005-国别省别' }, 'other-1', 'other-2', 'other-3', 'other-4'],
+    (_action, body) => {
+      calls.push({ library: body.knowledgebase_ids[0], top: body.top, query: body.query });
+      if (body.knowledgebase_ids[0] !== 'prov') return Response.json({ chunks: [], total_count: 0 });
+      return Response.json({ chunks: chunks.slice(0, body.top), total_count: chunks.length });
+    }, { perLibraryTop: 5, diagnostics: true });
+  service.config.diagnosticsDirectory = directory;
+  const { model, view } = await service.search({ query: '江西省的省别要求是什么？' });
+  assert.equal(view.candidateCount, 20);
+  assert.equal(view.count, 8);
+  assert.deepEqual(view.coverage, { completed: 5, requested: 5, limits: ['candidate-cap'] });
+  assert.equal(model.evidenceStatus, 'matched');
+  assert.deepEqual(model.citations.map(c => c.documentName), expected);
+  assert.equal(model.referenceOnlyCount, undefined);
+  assert.ok(!model.citations.some(c => /(?:福建|江苏|浙江|湖南|青海)/u.test(c.documentName)));
+  const stored = snapshots.get(view.snapshotId);
+  assert.equal(stored.exploratory, true);
+  assert.deepEqual(stored.citations.map(c => c.documentName), expected);
+  assert.deepEqual(calls.filter(call => call.library === 'prov').map(call => call.top).slice(0, 3), [5, 10, 20]);
+  const trace = (await fs.readFile(path.join(directory, 'dsh-mcp-tbea-knowledge.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse)
+    .find(entry => entry.searchId === view.snapshotId);
+  assert.equal(trace.candidates.length, 20);
+  assert.ok(trace.candidates.every(c => c.chunkId));
+  assert.deepEqual(trace.candidates.filter(c => c.reason === 'kept-direct').map(c => c.documentName).sort(), [...expected].sort());
+  assert.ok(trace.candidates.filter(c => c.reason === 'no-topic').every(c => c.chunkId && c.excerpt));
+  assert.deepEqual(trace.projection.filter(c => c.reason === 'sent').map(c => c.chunkId).sort(),
+    stored.citations.map(c => c.chunkId).sort());
+  const expanded = trace.libraries.find(library => library.phase === 'expanded' && library.requestedTop === 20 && library.returned === 20);
+  assert.equal(expanded.hits.length, 20);
+  assert.ok(expanded.hits.every(hit => hit.chunkId));
+});
+
 test('核对标准编号并阻止详情刷新绕过证据筛选', async () => {
   const { service } = fixture(['design'], (action) => {
     if (action === 'DescribeChunk') return Response.json({ id: 'standard', knowledgeBaseId: 'design', content: '费用报销流程。' });
@@ -488,7 +625,7 @@ test('部分请求超时或失败仍保留可用证据，区分部分无结果�
   assert.equal(empty.model.hitCount, 0);
   assert.deepEqual(empty.model.coverage, found.model.coverage);
   await assert.rejects(service.search({ query: '全失败' }), { code: 'SEARCH_UNAVAILABLE' });
-  assert.equal(calls, 9, '没有自动重发请求');
+  assert.equal(calls, 12, '每轮仅重试单库超时，HTTP 500 不重试');
 });
 
 test('整轮到期时返回已完成部分，用户主动停止时不落检索快照', async () => {

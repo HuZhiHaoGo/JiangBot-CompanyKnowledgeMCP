@@ -32,6 +32,24 @@ test('pre-step 等待真实结果、空结果仍携带依据、取消和失败�
   const rejected = await step({ agent, signal: new AbortController().signal }, async () => ({ kind: 'reject' })); assert.equal(rejected.kind, 'reject'); assert.equal(calls, 2);
 });
 
+test('快速发送读取等待中的选择，初始化失败保留上一次选择', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'tbea-selection-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const store = new SelectionStore(directory);
+  let ready;
+  const starting = new Promise(resolve => { ready = resolve; });
+  const selecting = store.set('session', true, () => starting);
+  let read = false;
+  const reading = store.get('session').then(value => { read = true; return value; });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(read, false);
+  ready();
+  assert.equal(await reading, true);
+  await selecting;
+  await assert.rejects(store.set('session', false, async () => { throw new Error('初始化失败'); }), /初始化失败/u);
+  assert.equal(await store.get('session'), true);
+});
+
 test('原生 + 和 / 共用一条知识库命令，注册时不打开知识库开关', () => {
   const commands = []; const picks = [];
   registerKnowledgeEntries({ effect: fn => fn(), commandUi: { register: row => commands.push(row) } }, { select: (...args) => { picks.push(args); } });

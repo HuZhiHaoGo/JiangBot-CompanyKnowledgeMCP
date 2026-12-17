@@ -187,8 +187,9 @@ export async function apply(ctx, config = {}) {
     try {
       if(endpoint==='service-retry') { await service.ensure(); return { ok:true,value:service.snapshot() }; }
       if (endpoint === 'selection' || endpoint === 'select') {
-        if(endpoint==='select' && args.selected===true) await service.ensure();
-        const selected = endpoint === 'select' ? await selections.set(args.sessionId, args.selected) : await selections.get(args.sessionId);
+        const selected = endpoint === 'select'
+          ? await selections.set(args.sessionId, args.selected, args.selected === true ? () => service.ensure() : undefined)
+          : await selections.get(args.sessionId);
         if (endpoint === 'select') status.delete(args.sessionId);
         return { ok:true,value:{ selected,autoRetrieveKnowledge,...(status.get(args.sessionId)||{}),...service.snapshot() } };
       }

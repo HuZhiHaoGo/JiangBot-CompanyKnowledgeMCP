@@ -46,12 +46,15 @@ export function apply(ctx) {
       inject: () => ({ bridge }),
     }, KnowledgeTool));
   }
-  ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({ name: 'conversation.input.dock', id: 'tbea-knowledge', order: -10,
-    inject: sessionId => ({ selection, selectionSessionId: sessionId, bridge, binding: ctx.sessions.binding(sessionId) }),
-  }, props => <><KnowledgeSelection {...props} /><CitationLinks bridge={props.bridge} binding={props.binding}
+  ctx.slots.inject('conversation.input.accessory', () => ctx.slots.register({ name: 'conversation.input.accessory', id: 'tbea-knowledge', order: -10,
+    inject: sessionId => ({ selection, selectionSessionId: sessionId }),
+  }, KnowledgeSelection));
+  ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({ name: 'conversation.input.dock', id: 'tbea-citation-links', order: -10,
+    inject: sessionId => ({ bridge, binding: ctx.sessions.binding(sessionId) }),
+  }, props => <CitationLinks bridge={props.bridge} binding={props.binding}
     renderEvidence={document => <Sources key={document.citationId} bridge={props.bridge}
       view={{ snapshotId: document.snapshotId, count: document.snapshot.citations.length }}
-      initialSnapshot={document.snapshot} focusCitationId={document.citationId} />} /></>));
+      initialSnapshot={document.snapshot} focusCitationId={document.citationId} />} />));
   ctx.slots.inject('conversation.chat.node', () => ctx.slots.register({ name: 'conversation.chat.node', key: 'tbea-knowledge-prefetch',
     inject: () => ({ bridge }),
   }, PrefetchedKnowledge));
@@ -79,7 +82,7 @@ function SupplementalKnowledge({ turn, binding, bridge }) {
 
 function LibraryPanelIcon({ size = 16, className }) { return <BookOpen size={size} className={className} aria-hidden="true" />; }
 
-/** 位于输入框上方的会话级可移除标签，服务端确认成功后才显示已选中。 */
+/** 输入框内的会话标签，服务端确认成功后才显示已选中。 */
 export function KnowledgeSelection({ selection, selectionSessionId }) {
   const subscribe = useCallback(listener => selection.subscribe(selectionSessionId, listener), [selection, selectionSessionId]);
   const snapshot = useCallback(() => selection.get(selectionSessionId), [selection, selectionSessionId]);
@@ -88,16 +91,14 @@ export function KnowledgeSelection({ selection, selectionSessionId }) {
   const serviceStopped=state.servicePhase==='stopped';
   if (!state.selected && !state.error && !state.pending && !serviceError && !serviceStopped && state.servicePhase!=='starting') return null;
   return (
-    <div className="tbea-selection-dock">
       <div className="tbea-selection" aria-label="公司知识库来源选择">
-        {state.selected ? <span className="tbea-selection-chip"><BookOpen size={14} /><span>公司知识库</span><button type="button" aria-label="取消公司知识库" title={state.autoRetrieveKnowledge === false ? '取消后，需手动选择才会查询公司知识库' : '取消后由模型按需判断是否查库'} disabled={state.pending} onClick={() => { void selection.select(selectionSessionId, false); }}><X size={13} /></button></span> : null}
+        {state.selected ? <span className="tbea-selection-chip"><span>/公司知识库</span><button type="button" aria-label="取消公司知识库" title={state.autoRetrieveKnowledge === false ? '取消后，需手动选择才会查询公司知识库' : '取消后由模型按需判断是否查库'} disabled={state.pending} onClick={() => { void selection.select(selectionSessionId, false); }}><X size={13} /></button></span> : null}
         {state.pending || state.phase === 'searching' ? <span className="tbea-selection-status" role="status"><LoaderCircle size={13} className="tbea-spin" />{state.pending ? (state.pendingAction==='service' ? '正在启动公司知识服务…' : '正在保存选择…') : state.message}</span> : null}
         {state.phase === 'partial' && !state.pending ? <span className="tbea-selection-status" role="status">{state.message}</span> : null}
         {state.servicePhase==='starting' && !state.pending ? <span className="tbea-selection-status" role="status"><LoaderCircle size={13} className="tbea-spin" />正在启动公司知识服务…</span> : null}
         {serviceStopped ? <span className="tbea-selection-status" role="status">{state.serviceMessage}</span> : null}
         {state.error || serviceError || state.phase === 'error' || state.phase === 'stopped' ? <span className="tbea-selection-error" role="alert">{state.error || (serviceError ? state.serviceMessage : state.message)}{serviceError ? <button className="tbea-icon" type="button" title="重试启动知识服务" aria-label="重试启动知识服务" disabled={state.pending} onClick={()=>{ void selection.retry(selectionSessionId); }}><RefreshCw size={16}/></button> : null}</span> : null}
       </div>
-    </div>
   );
 }
 
@@ -115,7 +116,7 @@ function errorOf(block) {
 }
 function viewOf(block) {
   if (block?.meta?.schema === 'tbea-view/v1') return block.meta;
-  try { const data = JSON.parse(textOf(block)); return data.schema === 'tbea-knowledge/v1' ? { snapshotId: data.snapshotId, count: data.hitCount, query: data.query, mode: data.mode, coverage: data.coverage, evidenceStatus: data.evidenceStatus } : null; } catch { return null; }
+  try { const data = JSON.parse(textOf(block)); return data.schema === 'tbea-knowledge/v1' ? { snapshotId: data.snapshotId, count: data.hitCount + (data.referenceOnlyCount ?? 0), candidateCount: data.totalCount, query: data.query, mode: data.mode, coverage: data.coverage, evidenceStatus: data.evidenceStatus, referenceOnlyCount: data.referenceOnlyCount } : null; } catch { return null; }
 }
 
 export function KnowledgeTool(props) {
@@ -134,6 +135,10 @@ export function Sources({ view, bridge, initialSnapshot, focusCitationId }) {
   const [error, setError] = useState(''); const [loading, setLoading] = useState(false); const [revision, setRevision] = useState(0);
   const coverage = view.coverage || snapshot?.coverage;
   const partial = coverage && coverage.completed < coverage.requested;
+  const coverageLimits = { 'candidate-cap': '达到候选取数上限', 'source-cap': '达到来源数上限', deadline: '检索已达时限', 'supplement-failed': '部分补查未完成' };
+  const limits = coverage?.limits?.map(limit => coverageLimits[limit]).filter(Boolean) ?? [];
+  if (partial) limits.unshift('部分知识库未完成');
+  const candidateCount = view.candidateCount ?? snapshot?.totalCount;
   useEffect(() => {
     if (!open || (initialSnapshot && revision === 0)) return;
     const controller = new AbortController(); setLoading(true); setError('');
@@ -145,12 +150,17 @@ export function Sources({ view, bridge, initialSnapshot, focusCitationId }) {
   const focus = focusCitationId && snapshot?.citations.flatMap(c => [c, ...(c.equivalentSources ?? [])]).find(c => c.citationId === focusCitationId);
   return <section className="tbea-sources" aria-label="公司知识参考来源">
     <button className="tbea-source-toggle" type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
-      {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}<BookOpen size={16} /><strong>参考来源</strong><span className="tbea-count">{view.count ?? '—'}</span><span className="tbea-query" title={view.query}>{view.query}</span>{view.mode === 'mock' ? <span className="tbea-demo">演示</span> : null}
-      {partial ? <span className="tbea-count" title="部分知识库未完成检索">已查 {coverage.completed}/{coverage.requested} 库</span> : null}
+      {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}<BookOpen size={16} /><strong>参考来源</strong><span className="tbea-query" title={view.query}>{view.query}</span>{view.mode === 'mock' ? <span className="tbea-demo">演示</span> : null}
+      {candidateCount != null ? <span className="tbea-count">候选 {candidateCount} 条</span> : null}
+      {view.count != null ? <span className="tbea-count">有效来源 {view.count} 条</span> : null}
+      {coverage ? <span className="tbea-count">完成 {coverage.completed}/{coverage.requested} 库</span> : null}
       {coverage && !partial && coverage.available > coverage.requested ? <span className="tbea-count" title="已从相关授权库获得证据">优先查 {coverage.requested}/{coverage.available} 库</span> : null}
+      {limits.length ? <span className="tbea-count">覆盖受限 · {limits.join('、')}</span> : null}
       {view.evidenceStatus === 'partial' ? <span className="tbea-count" title="只找到部分所问事项的依据">部分有依据</span> : null}
     </button>
     {open ? <div className="tbea-source-body" id={panelId} aria-busy={loading}>
+      {limits.length ? <p className="tbea-status">{limits.join('、')}，当前列表展示已保留的来源。</p> : null}
+      {view.referenceOnlyCount ? <p className="tbea-status">其中 {view.referenceOnlyCount} 条仅供在此核对。</p> : null}
       {loading ? <div className="tbea-status" role="status"><LoaderCircle size={16} className="tbea-spin" />正在读取来源…</div> : null}
       {error ? <div className="tbea-error" role="alert">{error}<button type="button" className="tbea-icon" title="重新读取来源" onClick={() => setRevision(r => r + 1)}><RefreshCw size={15} /></button></div> : null}
       {!loading && !error && snapshot?.citations.length === 0 ? <p className="tbea-empty">{view.clarification || (snapshot.retrievalSkipped ? '本次问题无需查询公司知识库。' : partial ? '本次检索范围不完整，已检索的知识库中未找到相关依据，可重新发送问题。' : '未检索到相关依据，请补充产品、地区或标准版本等条件。')}</p> : null}

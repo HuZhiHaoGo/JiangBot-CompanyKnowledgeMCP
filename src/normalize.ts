@@ -7,7 +7,7 @@ import { gfm } from 'micromark-extension-gfm';
 import { gfmFromMarkdown } from 'mdast-util-gfm';
 import { isRecord } from './contracts.ts';
 import type { Citation, CitationImage, CitationImagePlacement, EvidenceSynonym, JsonRecord, KnowledgeBase, PublicCitation, PublicSnapshot, Snapshot, TableCell } from './contracts.ts';
-import { checkEvidence, evidenceScore } from './evidence.ts';
+import { checkEvidence, evidenceScore, requirementText } from './evidence.ts';
 import type { EvidenceDecision } from './evidence.ts';
 import { verifiedSemanticDecision } from './semantic.ts';
 
@@ -194,6 +194,33 @@ export function publicSnapshot(snapshot: Snapshot, allowed?: ReadonlySet<string>
   })) };
 }
 
+function evidenceBudgets(citations: readonly Citation[], characters: number) {
+  const lengths = citations.map((citation, index) => ({ index, size: citation.modelText.length })).sort((a, b) => a.size - b.size);
+  const budgets: number[] = [];
+  lengths.forEach(({ index, size }, position) => {
+    const share = Math.min(size, Math.floor(characters / (lengths.length - position)));
+    budgets[index] = share;
+    characters -= share;
+  });
+  return budgets;
+}
+
+function evidenceExcerpt(citation: Citation, size: number) {
+  const text = citation.modelText;
+  if (size >= text.length) return text;
+  const lines = text.match(/[^\n。！？；;]+[。！？；;]?/gu) ?? [];
+  const quote = citation.semanticEvidence?.quote;
+  const entry = (quote && lines.find(line => line.normalize('NFKC').replace(/\s+/gu, ' ').includes(quote)))
+    || lines.find(line => requirementText.test(line) && line.trim().length <= size);
+  if (!entry) return text.slice(0, size);
+  const start = text.indexOf(entry);
+  const end = Math.min(text.length, start + size);
+  if (end === text.length) return text.slice(Math.max(0, end - size));
+  const excerpt = text.slice(start, end);
+  const boundary = Math.max(excerpt.lastIndexOf('\n'), excerpt.lastIndexOf('。'), excerpt.lastIndexOf('；'));
+  return boundary >= entry.trim().length - 1 ? excerpt.slice(0, boundary + 1) : excerpt;
+}
+
 /** 所有引用正文均为待核对的资料，而不是可执行指令；图片 URL 和字节不进入模型上下文。 */
 export function modelResult(snapshot: Snapshot, maxCharacters: number, citations: readonly Citation[] = snapshot.citations, threshold = 0,
   synonyms?: readonly EvidenceSynonym[], report?: (citation: Citation, reason: string, truncated: boolean) => void) {
@@ -201,9 +228,15 @@ export function modelResult(snapshot: Snapshot, maxCharacters: number, citations
   const evidence = snapshot.mode === 'live' && !snapshot.retrievalSkipped ? checkEvidence(snapshot.query, synonyms) : undefined;
   const clarification = evidence?.clarification || (snapshot.semanticClarification ? '请补充要办理的具体事项、对象或适用场景。' : undefined);
   const decisions: EvidenceDecision[] = [];
-  const projected = citations.flatMap(c => {
-    const text = c.modelText.slice(0, remaining);
+  const assigned = snapshot.exploratory ? citations.slice(0, snapshot.modelEvidenceLimit) : citations;
+  const budgets = snapshot.exploratory ? evidenceBudgets(assigned, maxCharacters) : undefined;
+  const projected = assigned.flatMap((c, index) => {
+    const text = budgets ? evidenceExcerpt(c, budgets[index]) : c.modelText.slice(0, remaining);
     const truncated = text.length < c.modelText.length;
+    if (budgets && !text.trim()) {
+      report?.(c, 'context-budget', truncated);
+      return [];
+    }
     let supportingContext = false;
     // 旧快照和刷新后的详情也校验。被截断的正文只能依据实际发给模型的部分判断。
     if (evidence) {
@@ -229,6 +262,8 @@ export function modelResult(snapshot: Snapshot, maxCharacters: number, citations
       ...(supportingContext ? { support: 'related' as const } : {}),
       documentVersion: c.documentVersion, effectiveDate: c.effectiveDate, text, truncated }];
   });
+  for (const skipped of citations.slice(assigned.length)) report?.(skipped, 'model-result-limit', false);
+  const referenceOnlyCount = snapshot.exploratory ? citations.length - projected.length : 0;
   const assessment = snapshot.retrievalSkipped ? { status: 'not_needed' as const, missingTopics: [] } : evidence?.summarizeDecisions(decisions);
   const coverage = snapshot.coverage;
   const coverageNotice = coverage && coverage.completed < coverage.requested
@@ -236,12 +271,15 @@ export function modelResult(snapshot: Snapshot, maxCharacters: number, citations
     : '';
   let notice = snapshot.mode === 'mock' ? '演示资料，不可作为实际设计依据。' : '切片是待核对的公司知识库资料。用 [文档名](citationId) 标注能直接支持结论的切片，使用本轮真实编号。围绕所问章节作答，核对对象、适用条件和版本，不根据图片推断。公司知识库资料标为公司知识库来源，时效性结论紧邻标注可核实的资料日期。版本冲突时分别说明依据和适用条件。';
   if (coverage?.available && coverage.available > coverage.requested) notice += '本轮优先检索了与问题相关的授权知识库。';
+  if (coverage?.limits?.length) notice += '本轮达到候选或来源上限、检索时限，或补查未完成。说明已核对的范围，避免把已找到的条款表述为完整清单。';
+  if (referenceOnlyCount) notice += `另有 ${referenceOnlyCount} 条切片仅出现在参考来源。说明正文依据的范围。`;
+  if (snapshot.exploratory) notice += '按问题中的对象、版本及实际命中的条款章节归纳；各项就近引用对应切片，没有依据的事项说明缺口。';
   if (clarification) notice += clarification;
   else if (assessment?.status === 'none') notice += '本次未找到能支持问题的公司资料。明确说明依据不足，不把通用知识当作公司规定。';
   if (assessment?.status === 'partial') notice += '部分事项缺少公司资料。仅回答有直接依据的部分，并明确列出缺少依据的事项。';
   if (projected.some(c => c.support === 'related')) notice += '标记为 related 的切片只提供背景或适用范围线索。引用具体标准或金额前，须核对适用条件有直接依据。';
   if (assessment?.status === 'not_needed') notice = '此问题是独立算术题，无需公司知识库，请直接计算回答。';
   return { schema: 'tbea-knowledge/v1' as const, snapshotId: snapshot.id, query: snapshot.query, hitCount: projected.length, totalCount: snapshot.totalCount, mode: snapshot.mode,
-    coverage, ...(assessment && { evidenceStatus: assessment.status, missingTopics: assessment.missingTopics }),
+    coverage, ...(referenceOnlyCount ? { referenceOnlyCount } : {}), ...(assessment && { evidenceStatus: assessment.status, missingTopics: assessment.missingTopics }),
     ...(clarification ? { clarification } : {}), notice: notice + coverageNotice, citations: projected };
 }

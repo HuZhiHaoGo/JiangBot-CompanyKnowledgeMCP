@@ -13,6 +13,9 @@ for (let first = 65; first <= 90; first++) {
     regions.set(canonical, [...new Set([...(regions.get(canonical) ?? []), ...names.map(normalize)])]);
   }
 }
+const provinces = '北京 天津 上海 重庆 河北 山西 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 海南 四川 贵州 云南 陕西 甘肃 青海 台湾 内蒙古 广西 西藏 宁夏 新疆 香港 澳门'.split(' ')
+  .map(name => [name]);
+const provincialNames = new Set(provinces);
 
 // 排除问句结构和泛称。业务词和库名无需维护在客户端。
 const filler = new Set('请问 帮我 请帮 根据 关于 相关 有关 公司 本公司 股份 本地 内部 知识库 文档 资料 信息 内容 条款 依据 一般 通常 常见 可能 具体 对应 地区 国家 哪些 什么 多少 怎么 如何 是否 为何 为什么 怎样 需要 要求 规定 有哪些 多大 今天 以及 及其 或者 还有 并且 同时 what which how many much the is are was of in for to on please average typical'.split(' '));
@@ -194,28 +197,46 @@ function standardRefs(text: string) {
 }
 
 type Standard = ReturnType<typeof standardRefs>[number];
-type Topic = { terms: string[]; region?: string[]; standard?: Standard; intent?: BusinessIntent; label: string };
+type Topic = { terms: string[]; region?: string[]; standard?: Standard; year?: string; intent?: BusinessIntent; label: string };
 export type EvidenceDecision = { topics: number[]; directTopics: number[]; quality: number; reason: 'empty-text' | 'no-topic' | 'related' | 'direct' | 'semantic-direct' | 'semantic-unrelated' };
+
+const compareQuery = /比较|对比|区别|差异|\b(?:compare|versus|differences?)\b/u;
+const comparisonWords = /比较|对比|区别|差异/gu;
+const broadQuery = /(?:哪些|有什么|有哪些|全部|所有|汇总|一览|梳理|列出|清单|分别|概览).{0,10}(?:要求|规定|条件|标准|步骤|流程|材料|条款|产品|事项)|(?:要求|规定|条件|步骤|流程|材料|条款|事项).{0,4}(?:有哪些|包括什么)|\b(?:all requirements|overview|what are the (?:requirements|steps))\b/u;
+const requestedList = /(?:需要|应提交|要提交|应提供|要准备)?(?:哪些|什么)(?:材料|资料|文件|手续|步骤|条款|要求|规定|条件|事项)(?=[?？!！。 ]*$)/u;
+export const requirementText = /应(?:当|该|用|配置|设置|符合|满足|进行|采取|使用|采用|保持|提交|达到|通过|提供|为|按|具备)|须|需(?:要|提供|满足)|不得|禁止|严禁|必须|要求|规定|提交|审核|审批|验收|采用|[≤≥]|\b(?:shall|must|required)\b/iu;
 
 function namedRegions(text: string) {
   const wordSet = new Set([...words.segment(text)].map(part => part.segment));
-  return [...regions.values()].filter(names => names.some(name =>
+  const countries = [...regions.values()].filter(names => names.some(name =>
     /\p{Script=Han}/u.test(name) ? wordSet.has(name) || (name.length >= 3 && text.includes(name)) : contains(text, name),
   ));
+  return countries.concat(provinces.filter(([name]) => wordSet.has(name) || text.includes('国网' + name)
+    || ['省', '市', '自治区', '壮族自治区', '回族自治区', '维吾尔自治区', '特别行政区'].some(suffix => text.includes(name + suffix))));
 }
 
 function regionEvidence(title: string, body: string, names: string[], terms: string[]) {
-  const titled = namedRegions(title);
+  const peers = (text: string) => namedRegions(text).filter(region => provincialNames.has(region) === provincialNames.has(names));
+  if (provincialNames.has(names)) {
+    const scopes = [...body.matchAll(/(?:^|\n|#{1,6}\s*)(?:用于|适用范围|适用地区|适用区域|适用对象)\s*[:：]?\s*([^\n#。]+)/gu)];
+    const explicit = scopes.flatMap(match => peers(match[1]));
+    if (explicit.length) return explicit.includes(names);
+    const titled = peers(title);
+    if (titled.length === 1 && names.some(name => new RegExp(`(?:国网|国家电网)${name}|${name}(?:省|市|地区|区域|项目|产品)`, 'u').test(title))) return true;
+    return body.split(/[。；;\n]/u).some(line => peers(line).includes(names) && names.some(name =>
+      new RegExp(`${name}(?:省|市|地区|区域|项目|电网)(?:的)?(?:项目|产品|要求|标准|须|应|适用)|(?:国网|国家电网)${name}(?:省|市)?(?:要求|规定|项目)`, 'u').test(line)));
+  }
+  const titled = peers(title);
   const heading = body.split(/[:：。！\n]/u, 1)[0];
-  const lead = titled.length ? titled : namedRegions(heading);
+  const lead = titled.length ? titled : peers(heading);
   if (lead.length === 1) return lead[0] === names;
   if (lead.length > 1) {
     return body.split(/[。！；;\n]/u).some(line => {
-      const subjects = namedRegions(line);
+      const subjects = peers(line);
       return subjects.length === 1 && subjects[0] === names && (!terms.length || terms.some(term => contains(line, term)));
     });
   }
-  return names.some(name => contains(body, name));
+  return peers(body).includes(names);
 }
 
 /** 检查正文中的主题词，并用正文或文件名核对显式国家和完整标准编号。 */
@@ -235,23 +256,38 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
     return content;
   }, text);
   const normalized = replaceAliases(original);
+  const comparison = compareQuery.test(normalized);
   const exact = compact(normalized);
   const quoted = exact.length >= 55 && !/[？?]|\b(?:how|what|compare|which)\b|多少|怎么|如何|请问|有哪些|是否/u.test(normalized);
   const scopes = quoted ? [] : namedRegions(normalized);
+  const regionalOverview = scopes.length > 0 && /(?:省别|国别)(?:要求|规定|条件)|(?:地区|产品)(?:的)?(?:要求|规定|条件).{0,4}(?:是什么|有什么|有哪些)/u.test(normalized);
+  const exploratory = broadQuery.test(normalized) || comparison || regionalOverview;
   const standards = standardRefs(normalized);
   const editionYear = normalized.match(/(?:版本|版次|生效日期|适用年份)\s*[:：为]?\s*(20\d\d)|\b(20\d\d)(?:年)?版/u);
-  const year = editionYear?.[1] ?? editionYear?.[2];
+  const editionYears = comparison ? [...new Set([...normalized.matchAll(/\b(20\d\d)(?=\s*(?:年?版|年\b|和|与|、))/gu)].map(match => match[1]))] : [];
+  const year = editionYears.length > 1 ? undefined : editionYear?.[1] ?? editionYear?.[2];
   const requestedDate = normalized.match(/(?:生效(?:日期)?|适用日期)\s*[:：为]?\s*(20\d\d)[年./-](\d{1,2})[月./-](\d{1,2})/u);
   const day = requestedDate?.slice(1).map(value => value.padStart(2, '0')).join('-');
   const pieces = quoted ? [normalized] : queryParts(normalized);
   const clarification = /^(?:请问|请帮我|帮我)?(?:怎么|如何)?报账(?:怎么弄|流程|怎么做|怎么办)?[?。!？]*$/u.test(normalized)
     ? '请先确认是员工费用报销、供应商结算，还是财务入账。' : undefined;
   const omit = new Set(scopes.flatMap(names => names.flatMap(name => [...words.segment(name)].map(part => part.segment))));
+  const administrativeSuffix = /^(?:壮族自治区|回族自治区|维吾尔自治区|特别行政区|自治区|省|市)/u;
+  const withoutProvince = (piece: string) => scopes.filter(scope => provincialNames.has(scope)).reduce((text, [name]) =>
+    text.replaceAll('国网' + name, name).split(name).map((part, index) => index ? part.replace(administrativeSuffix, '') : part).join(' '), piece);
+  if (exploratory && scopes.length) for (const term of ['产品', '项目', '公司', '国网', '省', '市', '自治区', '省别', '国别', '是什么']) omit.add(term);
   if (standards.length) for (const term of ['iec', 'ieee', 'iso', 'gb', 'dl', 'nb']) omit.add(term);
-  const parts = pieces.map(piece => ({
-    terms: keywords(piece.replace(/\b(?:iec|ieee|iso|gb(?:\s*\/\s*t)?|dl\s*\/\s*t|nb\s*\/\s*t)\s*\d+(?:[.-]\d+)*(?::\d{4})?/gu, ''), omit),
-    regions: quoted ? [] : namedRegions(piece), standards: standardRefs(piece), intent: businessIntent(piece),
-  }));
+  const sharedComparison = comparison && pieces.length > 1 ? pieces.at(-1)?.match(/的([^的]+)$/u)?.[1] : undefined;
+  const sharedTerms = sharedComparison ? keywords(sharedComparison.replace(comparisonWords, ''), omit) : [];
+  const parts = pieces.map((piece, index) => {
+    let subject = withoutProvince(piece).replace(/\b(?:iec|ieee|iso|gb(?:\s*\/\s*t)?|dl\s*\/\s*t|nb\s*\/\s*t)\s*\d+(?:[.-]\d+)*(?::\d{4})?/gu, '');
+    if (editionYears.length > 1) subject = subject.replace(/20\d\d\s*(?:年?版|年)?/gu, '');
+    if (exploratory) subject = subject.replace(requestedList, '');
+    if (comparison) subject = subject.replace(comparisonWords, '');
+    const terms = keywords(subject, omit);
+    if (terms.length && index < pieces.length - 1) terms.push(...sharedTerms.filter(term => !terms.includes(term)));
+    return { terms, regions: quoted ? [] : namedRegions(piece), standards: standardRefs(piece), intent: businessIntent(piece) };
+  });
   const topics: Topic[] = [];
   let currentRegions: string[][] = [];
   let currentStandards: Standard[] = [];
@@ -275,6 +311,12 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
       }
     }
   }
+  if (editionYears.length > 1) {
+    const common = topics.length ? topics.splice(0) : [{ terms: [], label: '' }];
+    for (const topic of common) for (const edition of editionYears) {
+      topics.push({ ...topic, year: edition, label: [`${edition}版`, topic.label].filter(Boolean).join(' · ') });
+    }
+  }
 
   function compatible({ text, documentName, documentVersion, effectiveDate }: EvidenceText) {
     const rawBody = normalize(text);
@@ -282,13 +324,15 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
     if (!body || clarification) return { body, title: '', indices: [] };
     const title = normalize(documentName);
     const source = title + '\n' + body;
-    if ((day && effectiveDate !== day) || (year && ![documentVersion, effectiveDate, title].some(value => value?.includes(year)) &&
-        !source.match(new RegExp(year + '(?:年)?(?:版|修订|生效)|(?:生效日期|版本)\\s*[:：]?\\s*' + year, 'u')))) {
+    const hasEdition = (edition: string) => [documentVersion, effectiveDate, title].some(value => value?.includes(edition)) ||
+      new RegExp(edition + '(?:年)?(?:版|修订|生效)|(?:生效日期|版本)\\s*[:：]?\\s*' + edition, 'u').test(body);
+    if ((day && effectiveDate !== day) || (year && !hasEdition(year))) {
       return { body, title, indices: [] };
     }
     const actualStandards = standards.length ? standardRefs(source) : [];
     const indices = topics.flatMap((topic, index) => {
-      if (topic.region && !regionEvidence(title, body, topic.region, topic.terms)) return [];
+      if (topic.year && !hasEdition(topic.year)) return [];
+      if (topic.region && !regionEvidence(title, provincialNames.has(topic.region) ? text : body, topic.region, topic.terms)) return [];
       const standard = topic.standard;
       if (standard && !actualStandards.some(actual => actual.id === standard.id && (!standard.year || actual.year === standard.year))) return [];
       return [index];
@@ -310,9 +354,10 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
         if (!match) continue;
         if (match === 'direct') directTopics.push(index);
       } else {
-        const found = topic.terms.filter(term => contains(body, term));
+        const found = topic.terms.filter(term => contains(body, term) || (exploratory && contains(title, term)));
         const required = topic.terms.length <= 3 ? topic.terms.length : Math.ceil(topic.terms.length * 0.7);
         if (!exactMatch && found.length < required) continue;
+        if (exploratory && !topic.terms.some(term => contains(body, term)) && !requirementText.test(body) && !/[\d][\d.]*\s*(?:kv|mm|mpa|℃|%)/iu.test(body)) continue;
         directTopics.push(index);
       }
       accepted.push(index);
@@ -335,7 +380,7 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
     .filter(term => !original.includes(normalize(term))))];
   const focused = topics.length === 1 ? topics[0].intent?.supplement : undefined;
   return {
-    matches, evaluate, summarize: (items: readonly EvidenceText[]) => summarizeDecisions(items.map(evaluate)), summarizeDecisions, clarification,
+    matches, evaluate, summarize: (items: readonly EvidenceText[]) => summarizeDecisions(items.map(evaluate)), summarizeDecisions, clarification, exploratory,
     // Known business anchors also keep a semantic decision from upgrading a different procedure.
     semanticTopics: (item: EvidenceText) => {
       const { body, title, indices } = compatible(item);
@@ -356,9 +401,15 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
       });
     },
     semanticQueryTopics: topics.length ? topics.map((topic, index) => ({ index, label: topic.label })) : [{ index: 0, label: '原问题' }],
-    diagnosticTopics: topics.map((topic, index) => ({ index, country: topic.region?.[0], standard: topic.standard?.id, intent: topic.intent?.canonical })),
+    focusedTerms: (decisions: readonly EvidenceDecision[]) => {
+      const covered = new Set(decisions.flatMap(decision => decision.directTopics));
+      return topics.flatMap((topic, index) => covered.has(index) ? [] : [[topic.region?.[0], topic.standard?.id,
+        (topic.year ?? topic.standard?.year) && `${topic.year ?? topic.standard?.year}版`, topic.intent?.canonical ?? topic.terms.join(' ')].filter(Boolean).join(' ')]);
+    },
+    diagnosticTopics: topics.map((topic, index) => ({ index, region: topic.region?.[0], standard: topic.standard?.id, year: topic.year ?? topic.standard?.year, intent: topic.intent?.canonical })),
     supplement: focused ? (normalize(focused) === original ? undefined : focused)
       : alternativeTerms.length ? [query, ...alternativeTerms].join(' ') : undefined,
-    libraryPriority: (library: { name: string; description?: string }) => intents.some(intent => intent.libraryHint.test(normalize(library.name + ' ' + (library.description ?? '')))),
+    libraryPriority: (library: { name: string; description?: string }) => (scopes.length > 0 && /国别|省别|区域要求/u.test(library.name))
+      || intents.some(intent => intent.libraryHint.test(normalize(library.name + ' ' + (library.description ?? '')))),
   };
 }

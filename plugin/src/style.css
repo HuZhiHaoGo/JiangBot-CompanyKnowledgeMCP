@@ -40,16 +40,7 @@ body[data-ds-dark-theme] :where(.tbea-sources,.tbea-selection,.tbea-prefetched,.
 .tbea-sources svg,.tbea-selection svg,.tbea-image-modal svg { flex:none; stroke-width:1.7; }
 
 /* 与原生 PlanChip / Button.sm 共用 28px 高度和 8px 圆角层级。 */
-.tbea-selection { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; padding:4px 0; }
-/* 复用输入卡片的两侧留白和宽度上限，内缩至编辑区的文字起点。 */
-[data-composer-seat] .tbea-selection-dock {
-  padding-inline:var(--dsh-composer-side-clearance,0px);
-}
-[data-composer-seat] .tbea-selection {
-  max-inline-size:var(--dsh-composer-card-max-width,100%);
-  margin-inline:auto;
-  padding-inline:14px;
-}
+.tbea-selection { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-width:0; }
 .tbea-selection-chip { display:inline-flex; align-items:center; flex:none; gap:4px; height:28px; padding:0 4px 0 8px; border:0; border-radius:var(--dsw-radius-sm,8px); font-size:13px; font-weight:500; line-height:20px; color:var(--tbea-accent); background:var(--tbea-accent-bg); }
 .tbea-selection-chip button { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:var(--dsw-radius-xs,4px); background:transparent; color:inherit; }
 .tbea-selection-status,.tbea-selection-error { display:inline-flex; align-items:center; gap:6px; min-width:0; font-size:12px; line-height:18px; color:var(--tbea-muted); overflow-wrap:anywhere; }

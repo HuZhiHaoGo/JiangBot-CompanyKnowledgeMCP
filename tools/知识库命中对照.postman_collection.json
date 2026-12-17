@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "特变知识库命中对照",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const crypto = require('crypto-js');",
+          "const read = k => String(pm.environment.get(k) || '').trim();",
+          "const accessKey=read('accessKey'), secretKey=read('secretKey'), projectId=read('projectId');",
+          "if (!accessKey || !secretKey || !projectId) throw Error('请在本地环境填写 accessKey、secretKey、projectId');",
+          "const listing=pm.info.requestName.startsWith('1.');",
+          "const query=read('query'), library=read('libraryId'), top=Number(read('top')||20), skip=Number(read('skip')||0), threshold=Number(read('threshold')||0.2);",
+          "if (!listing && (!query || !library || !Number.isInteger(top) || top<1 || !Number.isInteger(skip) || skip<0 || !Number.isFinite(threshold) || threshold<0 || threshold>1)) throw Error('检查检索环境参数');",
+          "const body=JSON.stringify(listing ? {projectId,pageNo:Number(read('pageNo')||1),pageSize:10} : {type:'hybrid',query,knowledgebase_ids:[library],projectId,rerankModelName:read('rerankModelName')||'bce-reranker-base-v1',top,rank_score_threshold:threshold,expand_chunk:true,enable_cache:false,skip});",
+          "const id=pm.variables.replaceIn('{{$guid}}');",
+          "const time=new Date(Date.now()+28800000).toISOString().slice(0,19).replace('T',' ');",
+          "pm.request.body.update(body);",
+          "const headers={'Content-Type':'application/json','x-bce-request-id':id,'Access-Key':accessKey,'Sign-Time':time,Token:crypto.SHA256(body+secretKey+id+time).toString()};",
+          "Object.entries(headers).forEach(([key,value])=>pm.request.headers.upsert({key,value}));"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('HTTP 2xx',()=>pm.expect(pm.response.code).to.be.within(200,299));",
+          "const response=pm.response.json(), data=response.data && !Array.isArray(response.data) ? response.data : response;",
+          "if (pm.info.requestName.startsWith('1.')) {",
+          "  console.log('TBEA 库目录',JSON.stringify({total:data.total,libraries:(Array.isArray(data.data)?data.data:[]).map(x=>({id:x.id,name:x.name}))},null,2));",
+          "} else {",
+          "  pm.test('响应包含 chunks 数组',()=>pm.expect(data.chunks).to.be.an('array'));",
+          "  if(Array.isArray(data.chunks)) console.log('TBEA 命中摘要',JSON.stringify({",
+          "    query:pm.environment.get('query'), libraryId:pm.environment.get('libraryId'),top:Number(pm.environment.get('top')||20),skip:Number(pm.environment.get('skip')||0),threshold:Number(pm.environment.get('threshold')||0.2),platformTotal:data.total_count ?? null,returned:data.chunks.length,",
+          "    chunks:data.chunks.map((c,i)=>({rank:i+1,chunkId:c.chunk_id??c.chunkId??c.id,libraryId:c.knowledgebase_id??c.knowledgeBaseId??c.dataset_id,document:c.document_name??c.title??c.meta?.title,score:c.rank_score??c.rerank_score??c.score}))",
+          "  },null,2));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. 查知识库 ID",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "https://ai.tbea.com/api/ai_apaas/v1/knowledgeBase?Action=DescribeKnowledgeBases",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. 测试实际命中切片",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "url": "https://ai.tbea.com/openapi/v1/knowledgeBase?Action=QueryKnowledge",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

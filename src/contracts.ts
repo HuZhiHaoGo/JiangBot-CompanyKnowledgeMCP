@@ -35,6 +35,8 @@ export interface PlatformConfig {
 
 export interface RetrievalConfig {
   perLibraryTop: number;
+  expandedPerLibraryTop?: number;
+  expandedEvidenceChunks?: number;
   libraryTimeoutMs: number;
   roundTimeoutMs: number;
   evidenceScoreThreshold?: number;
@@ -92,6 +94,7 @@ export interface Coverage {
   completed: number;
   requested: number;
   available?: number;
+  limits?: ('candidate-cap' | 'source-cap' | 'deadline' | 'supplement-failed')[];
 }
 
 export interface TableCell {
@@ -151,6 +154,8 @@ export interface Snapshot {
   coverage?: Coverage;
   retrievalSkipped?: boolean;
   semanticClarification?: boolean;
+  exploratory?: boolean;
+  modelEvidenceLimit?: number;
   citations: Citation[];
 }
 

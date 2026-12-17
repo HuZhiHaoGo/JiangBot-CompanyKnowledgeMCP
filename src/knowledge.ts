@@ -8,7 +8,7 @@ import { mockChunks, mockImage } from './mock.ts';
 import { SearchGate } from './gate.ts';
 import { SharedTasks } from './shared-tasks.ts';
 import { RETRIEVAL_DEFAULTS } from './config.ts';
-import { diagnosticDocumentName, retrieveLibraries, selectEvidence } from './retrieval.ts';
+import { diagnosticDocumentName, retrieveLibraries, sectionName, selectEvidence } from './retrieval.ts';
 import type { CandidateDecision, CandidateReport, LibrarySearchTrace } from './retrieval.ts';
 import { summarizeKnowledgeBases } from './catalog-summary.ts';
 import { checkEvidence, evidenceScore, standaloneCalculation } from './evidence.ts';
@@ -45,9 +45,11 @@ export interface KnowledgeResult {
     schema: 'tbea-view/v1';
     snapshotId: string;
     count: number;
+    candidateCount?: number;
     query: string;
     mode: Mode;
     coverage?: Coverage;
+    referenceOnlyCount?: number;
     evidenceStatus?: ReturnType<typeof modelResult>['evidenceStatus'];
     clarification?: string;
   };
@@ -123,7 +125,7 @@ export class KnowledgeService {
         trigger: manuallySelected ? 'manual' : origin?.sessionId ? 'model' : 'mcp', ...trace,
         ...(result && {
           status: result.model.clarification ? 'clarification' : result.model.evidenceStatus ?? 'completed',
-          coverage: result.view.coverage, selected: result.view.count, sent: result.model.hitCount,
+          coverage: result.view.coverage, candidatesCollected: result.model.totalCount, selected: result.view.count, sent: result.model.hitCount,
         }),
         errorCode, ms: Math.round(performance.now() - started),
       });
@@ -179,7 +181,9 @@ export class KnowledgeService {
       signal?.throwIfAborted();
       return this.result(snapshot);
     }
-    const limit = Math.min(top, this.config.limits.maxEvidenceChunks ?? 5);
+    const exploratory = evidence?.exploratory === true;
+    const limit = exploratory ? Math.max(this.config.limits.maxEvidenceChunks, settings.expandedEvidenceChunks)
+      : Math.min(top, this.config.limits.maxEvidenceChunks ?? 5);
     const threshold = live ? this.evidenceThreshold() : 0;
     let review: Awaited<ReturnType<typeof reviewCandidates>>;
     let semanticClarification = false;
@@ -204,7 +208,7 @@ export class KnowledgeService {
         : local;
     }
     const select = (chunks: readonly JsonRecord[], report?: CandidateReport) =>
-      selectEvidence(chunks, catalog, ids, id, limit, threshold, evidence && evaluate, report);
+      selectEvidence(chunks, catalog, ids, id, limit, threshold, evidence && evaluate, report, exploratory);
     const ranked = evidence ? catalog.filter(library => ids.has(library.id) && evidence.libraryPriority(library)).map(library => library.id) : [];
     const shortlist = (chunks: readonly JsonRecord[]) => chunks.filter(raw => ids.has(citationKnowledgeBaseId(raw)) && evidenceScore(raw.rank_score) >= threshold)
       .sort((a, b) => evidenceScore(b.rank_score) - evidenceScore(a.rank_score)).slice(0, 8)
@@ -212,10 +216,22 @@ export class KnowledgeService {
     const result = this.config.mode === 'mock'
       ? { chunks: query.includes('无结果') ? [] : mockChunks([...ids]), coverage: undefined }
       : await retrieveLibraries({
-        config: this.config, gate: this.searchGate, settings, query, ids, top, roundSignal, signal, fetcher: this.fetcher,
+        config: this.config, gate: this.searchGate, settings, query, ids, top, roundSignal, signal, fetcher: this.fetcher, exploratory,
         priorityIds: ranked,
         supplement: evidence?.supplement && evidence.supplement.length <= this.config.limits.maxQueryCharacters ? evidence.supplement : undefined,
         enough: evidence && (chunks => evidence.summarize(select(chunks).map(c => ({ ...c, text: c.modelText }))).status === 'matched'),
+        focusedQueries: exploratory && evidence ? (chunks, widen) => {
+          const selected = select(chunks);
+          const focus = evidence.focusedTerms(selected.map(c => evaluate(item(c))));
+          const documents = new Set(selected.map(c => c.documentGroupId ?? `${c.knowledgeBaseId}:${c.documentId || c.documentName}`));
+          if (widen || documents.size === 1) {
+            for (const citation of selected) {
+              const section = sectionName(citation.source);
+              if (section && !query.includes(section)) focus.push(section);
+            }
+          }
+          return [...new Set(focus.filter(Boolean))].map(term => `${query} ${term}`);
+        } : undefined,
         semanticSupplement: evidence && semanticModel && settings.semanticReview !== false ? async chunks => {
           const original = select(chunks).map(item);
           if (evidence.summarize(original.filter(evidence.confident)).status === 'matched') return undefined;
@@ -252,7 +268,10 @@ export class KnowledgeService {
     signal?.throwIfAborted();
     const credentials = trace ? diagnosticCredentials(this.config) : [];
     let excerpts = 0;
-    const citations = select(result.chunks, trace && ((candidate, raw, normalized) => {
+    let sourceLimited = false;
+    const citations = select(result.chunks, (exploratory || trace) ? (candidate, raw, normalized) => {
+      if (candidate.reason === 'result-limit') sourceLimited = true;
+      if (!trace) return;
       if (trace.candidates.length >= 2000) { trace.omittedCandidates++; return; }
       trace.candidates.push(candidate);
       if (!ids.has(citationKnowledgeBaseId(raw))) return;
@@ -273,7 +292,7 @@ export class KnowledgeService {
         candidate.excerpt = excerpt;
         candidate.excerptTruncated = text.length > 1600 || (!normalized && source.length > 8192);
       }
-    }));
+    } : undefined);
     if (review) for (const citation of citations.flatMap(c => [c, ...(c.equivalentSources ?? [])])) {
       const input = item(citation);
       const decision = evaluate(input);
@@ -283,8 +302,11 @@ export class KnowledgeService {
         citation.semanticEvidence = { fingerprint, topics: decision.directTopics, quote: reviewed.quote };
       }
     }
+    const coverage = result.coverage;
+    if (coverage && exploratory && sourceLimited) coverage.limits = [...(coverage.limits ?? []), 'source-cap'];
     const snapshot: Snapshot = { schema: 'tbea-snapshot/v1', id, mode: this.config.mode, query, createdAt: new Date().toISOString(), totalCount: result.chunks.length,
-      coverage: result.coverage, citations, ...(semanticClarification ? { semanticClarification } : {}) };
+      coverage, citations, ...(exploratory ? { exploratory, ...(args.top === undefined ? {} : { modelEvidenceLimit: top }) } : {}),
+      ...(semanticClarification ? { semanticClarification } : {}) };
     signal?.throwIfAborted();
     await this.store.save(snapshot, signal);
     signal?.throwIfAborted();
@@ -300,7 +322,9 @@ export class KnowledgeService {
     const model = modelResult(snapshot, this.config.limits.maxTextCharacters, citations, this.evidenceThreshold(), this.config.retrieval?.synonyms, report);
     return { model, view: {
       schema: 'tbea-view/v1', snapshotId: snapshot.id, count: snapshot.citations.length, query: snapshot.query, mode: snapshot.mode,
-      coverage: snapshot.coverage, evidenceStatus: model.evidenceStatus, ...(model.clarification ? { clarification: model.clarification } : {}),
+      candidateCount: typeof snapshot.totalCount === 'number' ? snapshot.totalCount : undefined,
+      coverage: snapshot.coverage, evidenceStatus: model.evidenceStatus, referenceOnlyCount: model.referenceOnlyCount,
+      ...(model.clarification ? { clarification: model.clarification } : {}),
     } };
   }
   async snapshot(id: unknown, signal?: AbortSignal) {

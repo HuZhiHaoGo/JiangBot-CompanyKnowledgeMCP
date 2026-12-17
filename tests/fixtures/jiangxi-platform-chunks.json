@@ -1,0 +1,3100 @@
+{
+    "chunks": [
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "3e86f961-bcf7-4338-97bc-e753627143f3",
+                    "chunk_type": "sentence",
+                    "content": "## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n刘金波\r\n\r\n\r\n## 创建时间\r\n\r\n2024-05-14",
+                    "create_time": "2026-12-16T20:40:23.058+08:00",
+                    "document_id": "1e9b8d63-a214-4a3f-9817-ec975c9156fd",
+                    "document_name": "103.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "103.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.530673879097865,
+                    "retrieval_score": 43.0135,
+                    "update_time": "2026-12-16T20:40:23.058+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "bd735de2-8540-4d77-8bb3-25a8edf5dd2e",
+                    "chunk_type": "sentence",
+                    "content": "# 103\r\n\r\n## 内容\r\n\r\n江西地区500kV主旁柱结构自耦变压器，需要在旁柱上缠半导体粘带，旁柱地屏取消。所有未发图开始实施，如H30068需要更改。",
+                    "create_time": "2026-12-16T20:40:23.058+08:00",
+                    "document_id": "1e9b8d63-a214-4a3f-9817-ec975c9156fd",
+                    "document_name": "103.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "103.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4916265315854881,
+                    "retrieval_score": 21.837364,
+                    "update_time": "2026-12-16T20:40:23.058+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "b21adc63-a20e-4150-909a-61242770c7be",
+                    "chunk_type": "custom_sentence",
+                    "content": "江西地区500kV主旁柱结构自耦变压器, 用于, 国家电网江西省\n江西地区500kV主旁柱结构自耦变压器, 创建者, 刘金波",
+                    "create_time": "2026-12-16T23:56:20.437+08:00",
+                    "document_id": "1e9b8d63-a214-4a3f-9817-ec975c9156fd",
+                    "document_name": "103.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "103.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.46401983130241076,
+                    "retrieval_score": 48.342026,
+                    "update_time": "2026-12-16T23:56:20.437+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "d4d2faa2-7712-41cf-9fb7-f08ada9f7d7a",
+                    "chunk_type": "custom_sentence",
+                    "content": "江西地区500kV主旁柱结构自耦变压器, 创建时间, 2024-05-14",
+                    "create_time": "2026-12-16T23:56:20.437+08:00",
+                    "document_id": "1e9b8d63-a214-4a3f-9817-ec975c9156fd",
+                    "document_name": "103.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "103.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4447517766488997,
+                    "retrieval_score": 25.02064,
+                    "update_time": "2026-12-16T23:56:20.437+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "2815abfa-a246-4e83-aace-af3686681a09",
+                    "chunk_type": "custom_sentence",
+                    "content": "江西500kV主旁柱自耦变压器需缠半导体粘带，地屏取消。",
+                    "create_time": "2026-12-16T23:56:20.437+08:00",
+                    "document_id": "1e9b8d63-a214-4a3f-9817-ec975c9156fd",
+                    "document_name": "103.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "103.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.42537667323860634,
+                    "retrieval_score": 25.021109,
+                    "update_time": "2026-12-16T23:56:20.437+08:00"
+                }
+            ],
+            "chunk_id": "c2e5b0ea-c6c1-4ce0-b6c7-4dfe1e64c69b",
+            "chunk_type": "paragraph",
+            "content": "# 103\r\n\r\n## 内容\r\n\r\n江西地区500kV主旁柱结构自耦变压器，需要在旁柱上缠半导体粘带，旁柱地屏取消。所有未发图开始实施，如H30068需要更改。\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n刘金波\r\n\r\n\r\n## 创建时间\r\n\r\n2024-05-14",
+            "create_time": "2026-12-16T20:40:23.058+08:00",
+            "document_id": "1e9b8d63-a214-4a3f-9817-ec975c9156fd",
+            "document_name": "103.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":35,\"col\":10,\"offset\":203}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "c2e5b0ea-c6c1-4ce0-b6c7-4dfe1e64c69b",
+                "title": "103.md",
+                "tokens": 156,
+                "word_count": 203
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.5468362040072641,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:40:23.058+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "19af7927-f166-45e9-a3d1-b8bae9c46ebd",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网江西省, 用于, 部分产品要求\n国家电网江西省, 用于, 解决措施",
+                    "create_time": "2026-12-17T00:30:16.188+08:00",
+                    "document_id": "e31e5714-af02-45da-a323-ba95beb8af8f",
+                    "document_name": "469.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "469.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.5561435629121998,
+                    "retrieval_score": 56.777893,
+                    "update_time": "2026-12-17T00:30:16.188+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "e92b111f-b5d4-4e9d-a54c-0a7ac16f96c4",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网江西省, 用于, 质量案例\n欧阳斌, 创建者, 部分产品要求",
+                    "create_time": "2026-12-17T00:30:16.188+08:00",
+                    "document_id": "e31e5714-af02-45da-a323-ba95beb8af8f",
+                    "document_name": "469.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "469.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4947028970919074,
+                    "retrieval_score": 48.437847,
+                    "update_time": "2026-12-17T00:30:16.188+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "57d40663-c32a-4b2c-b06d-fca8f7c133c8",
+                    "chunk_type": "sentence",
+                    "content": "# 469\r\n\r\n## 内容\r\n\r\n部分产品要求本体端子箱箱内面板上应有二次接线图，部分产品要求不锈钢的二次接线原理图、端子图。\r\n\r\n\r\n## 解决措施\r\n\r\n除技术协议或会议纪要有要求，不要求即不执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n总装、二次\r\n\r\n\r\n## 质量案例\r\n\r\n以往省别手册\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:42:30.367+08:00",
+                    "document_id": "e31e5714-af02-45da-a323-ba95beb8af8f",
+                    "document_name": "469.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "469.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4851654272533316,
+                    "retrieval_score": 41.101665,
+                    "update_time": "2026-12-16T20:42:30.367+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "4e4c15e1-bd3a-43ad-80f4-414956282c68",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网江西省要求部分产品提供特定二次接线图，欧阳斌2022年创建。",
+                    "create_time": "2026-12-17T00:30:16.188+08:00",
+                    "document_id": "e31e5714-af02-45da-a323-ba95beb8af8f",
+                    "document_name": "469.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "469.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4726979620315906,
+                    "retrieval_score": 47.58019,
+                    "update_time": "2026-12-17T00:30:16.188+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "df381fb9-b118-44d2-a1d6-cef89b5e5802",
+                    "chunk_type": "custom_sentence",
+                    "content": "部分产品要求, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-17T00:30:16.188+08:00",
+                    "document_id": "e31e5714-af02-45da-a323-ba95beb8af8f",
+                    "document_name": "469.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "469.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3659269378931735,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-17T00:30:16.188+08:00"
+                }
+            ],
+            "chunk_id": "4599f7f3-082d-4c88-a84b-cbe52fac222b",
+            "chunk_type": "paragraph",
+            "content": "# 469\r\n\r\n## 内容\r\n\r\n部分产品要求本体端子箱箱内面板上应有二次接线图，部分产品要求不锈钢的二次接线原理图、端子图。\r\n\r\n\r\n## 解决措施\r\n\r\n除技术协议或会议纪要有要求，不要求即不执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n总装、二次\r\n\r\n\r\n## 质量案例\r\n\r\n以往省别手册\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:42:30.367+08:00",
+            "document_id": "e31e5714-af02-45da-a323-ba95beb8af8f",
+            "document_name": "469.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":274}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "4599f7f3-082d-4c88-a84b-cbe52fac222b",
+                "title": "469.md",
+                "tokens": 210,
+                "word_count": 274
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.5373685980974806,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:42:30.367+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "cc44219a-d8e1-485f-a1d5-de74c0b332c8",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目, 区域数量, 1\n国网江西项目, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4932774189181024,
+                    "retrieval_score": 29.559824,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "e465c698-4119-45b6-9e36-1a37b661bc8c",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目, 采用电缆类型, 铠装、屏蔽电缆\n国网江西项目, 二次图执行要求, 按要求执行",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.48608781295653036,
+                    "retrieval_score": 32.618465,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "69f50982-7cfe-48bd-877c-6f49846e4c67",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目, 显示状态, true\n国网江西项目, 有效状态, true",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.48497655223192193,
+                    "retrieval_score": 29.9771,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "e89462cc-0961-4fb4-a319-98a3713025f5",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.47801005125512297,
+                    "retrieval_score": 26.41593,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "22123214-4976-4383-9014-cf153fb176de",
+                    "chunk_type": "sentence",
+                    "content": "# 863\r\n\r\n## 内容\r\n\r\n国网江西项目，二次控制电缆全部采用铠装、屏蔽电缆。\r\n\r\n\r\n## 解决措施\r\n\r\n二次图按要求执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n二次\r\n\r\n\r\n## 质量案例\r\n\r\n10397.C,10421\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n东乡变、石钟山变更换铠装控制电缆事宜信息联络单（含请示报告2021-024号）\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:13.192+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4562939245652558,
+                    "retrieval_score": 39.034897,
+                    "update_time": "2026-12-16T20:44:13.192+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "1836da00-0886-4b8a-8a7b-cf78ee0c2251",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目, 影响的图纸部件, 二次\n国网江西项目, 质量案例编号, 10397.C，10421",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4499757782439864,
+                    "retrieval_score": 29.236614,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "546f1095-8da6-47f7-a997-1ba1cdf1f9dd",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目, 来源, 东乡变、石钟山变更换铠装控制电缆事宜信息联络单（含请示报告2021-024号）\n国网江西项目, 使用单位, 国家电网江西省",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.43263299226475704,
+                    "retrieval_score": 47.877174,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "7963c181-b781-49c8-9a37-2a6502c07b64",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江西项目二次控制电缆采用铠装屏蔽电缆，欧阳斌2022年创建。",
+                    "create_time": "2026-12-16T22:56:18.403+08:00",
+                    "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+                    "document_name": "863.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "863.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.37761509510174135,
+                    "retrieval_score": 24.061798,
+                    "update_time": "2026-12-16T22:56:18.403+08:00"
+                }
+            ],
+            "chunk_id": "4698ac3c-b0fa-407d-9dfb-8edc83d90b0f",
+            "chunk_type": "paragraph",
+            "content": "# 863\r\n\r\n## 内容\r\n\r\n国网江西项目，二次控制电缆全部采用铠装、屏蔽电缆。\r\n\r\n\r\n## 解决措施\r\n\r\n二次图按要求执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n二次\r\n\r\n\r\n## 质量案例\r\n\r\n10397.C,10421\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n东乡变、石钟山变更换铠装控制电缆事宜信息联络单（含请示报告2021-024号）\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:13.192+08:00",
+            "document_id": "e2354ae4-f5f3-4fab-aecf-6a2ecd4457b4",
+            "document_name": "863.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":55,\"col\":10,\"offset\":297}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "4698ac3c-b0fa-407d-9dfb-8edc83d90b0f",
+                "title": "863.md",
+                "tokens": 228,
+                "word_count": 297
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.489806383191343,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:13.192+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "b453e047-c1dd-42f4-ad0f-1c8150bd20cb",
+                    "chunk_type": "sentence",
+                    "content": "# 864\r\n\r\n## 内容\r\n\r\n有载开关配档位显示器，输出BCD码信号，并要求有机械限位功能，垂直连杆加防雨罩，有载开关控制电缆铠装。\r\n\r\n\r\n## 解决措施\r\n\r\n开关订单进行要求\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单、二次\r\n\r\n\r\n## 质量案例\r\n\r\n以往省别手册\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:29.672+08:00",
+                    "document_id": "7b30d310-92d5-472e-bbe2-fcb2ee9b39c1",
+                    "document_name": "864.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "864.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.48443225232890497,
+                    "retrieval_score": 41.24824,
+                    "update_time": "2026-12-16T20:44:29.672+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "8c131ead-bd09-4d64-8419-d581308b5e67",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网江西省项目，欧阳斌2022-07-23创建，有载开关配BCD码信号等要求。",
+                    "create_time": "2026-12-16T23:19:49.497+08:00",
+                    "document_id": "7b30d310-92d5-472e-bbe2-fcb2ee9b39c1",
+                    "document_name": "864.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "864.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4720536145890831,
+                    "retrieval_score": 47.666332,
+                    "update_time": "2026-12-16T23:19:49.497+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "1b758340-678d-4bb1-9449-6713baeafa77",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网江西省, 用于, 有载开关\n欧阳斌, 创建者, 有载开关",
+                    "create_time": "2026-12-16T23:19:49.497+08:00",
+                    "document_id": "7b30d310-92d5-472e-bbe2-fcb2ee9b39c1",
+                    "document_name": "864.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "864.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4386603857284534,
+                    "retrieval_score": 44.771416,
+                    "update_time": "2026-12-16T23:19:49.497+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "0fc72149-a1db-4a91-983c-74fa4b91281f",
+                    "chunk_type": "custom_sentence",
+                    "content": "有载开关, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T23:19:49.497+08:00",
+                    "document_id": "7b30d310-92d5-472e-bbe2-fcb2ee9b39c1",
+                    "document_name": "864.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "864.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.2678392272210627,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:19:49.497+08:00"
+                }
+            ],
+            "chunk_id": "de838019-ba55-4f5e-aa8d-49e2d075418a",
+            "chunk_type": "paragraph",
+            "content": "# 864\r\n\r\n## 内容\r\n\r\n有载开关配档位显示器，输出BCD码信号，并要求有机械限位功能，垂直连杆加防雨罩，有载开关控制电缆铠装。\r\n\r\n\r\n## 解决措施\r\n\r\n开关订单进行要求\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单、二次\r\n\r\n\r\n## 质量案例\r\n\r\n以往省别手册\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:29.672+08:00",
+            "document_id": "7b30d310-92d5-472e-bbe2-fcb2ee9b39c1",
+            "document_name": "864.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":266}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "de838019-ba55-4f5e-aa8d-49e2d075418a",
+                "title": "864.md",
+                "tokens": 204,
+                "word_count": 266
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.48541827155121337,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:29.672+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "fdbd4c50-d6ec-4aa2-a1a7-70b061be25fc",
+                    "chunk_type": "custom_sentence",
+                    "content": "用于, 项目, 国家电网江西省\n创建者, 姓名, 田国华",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4595981448895224,
+                    "retrieval_score": 46.273376,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "33bdf2ce-566b-4c24-be14-fa8756c4777e",
+                    "chunk_type": "sentence",
+                    "content": "## 解决措施\r\n\r\n从投标阶段就要避免选择大连新安越，\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单、二次图纸\r\n\r\n\r\n## 质量案例\r\n\r\nH20230J 江西吉安神政桥变_x000D_\r\nH20233D 江西吉安葛山变_x000D_\r\n都是温控器到现场后又更换温控器。\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 附件\r\n\r\niG92qi9oki6nF74af1pG\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n田国华\r\n\r\n\r\n## 创建时间\r\n\r\n2026-07-31",
+                    "create_time": "2026-12-16T20:40:03.361+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4401871057446659,
+                    "retrieval_score": 36.06295,
+                    "update_time": "2026-12-16T20:40:03.361+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "9f2a0f1e-037d-47d1-8683-470105d9a6a7",
+                    "chunk_type": "custom_sentence",
+                    "content": "二次图纸, 受影响, 温控器更换\nH20230J, 质量案例, 江西吉安神政桥变_x000D_",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.37927118632673157,
+                    "retrieval_score": 15.827893,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "7813049a-c6c4-467a-8c4d-e8c224f22547",
+                    "chunk_type": "custom_sentence",
+                    "content": "H20233D, 质量案例, 江西吉安葛山变_x000D_\n温控器, 更换原因, 到现场后更换",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.37895829326665137,
+                    "retrieval_score": 16.198875,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "9ca2dbd6-f234-4e1c-a147-ecde20bd8b46",
+                    "chunk_type": "sentence",
+                    "content": "# 7\r\n\r\n## 内容\r\n\r\n温控器要外置式温度变送器，目前大连新安越无法满足要求。杭州华立可以满足。",
+                    "create_time": "2026-12-16T20:40:03.361+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.36006316238375285,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:40:03.361+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "86795827-d6ab-4d90-a461-2e56d2d9ce0b",
+                    "chunk_type": "custom_sentence",
+                    "content": "温控器, 要求, 外置式温度变送器\n大连新安越, 无法满足, 温控器要求",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.35300663324897313,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "4fbf9aee-55b8-45e6-99de-994113352c7f",
+                    "chunk_type": "custom_sentence",
+                    "content": "创建时间, 日期, 2026-07-31",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.34542851127309115,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "2682644c-1001-4fa8-b3e4-4b2a1f058bcf",
+                    "chunk_type": "custom_sentence",
+                    "content": "杭州华立, 可以满足, 温控器要求\n采购单, 受影响, 温控器更换",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.33503122590344125,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "9d5f47bf-2060-40b4-9539-a1151807d57d",
+                    "chunk_type": "custom_sentence",
+                    "content": "温控器需外置式温度变送器，选杭州华立，避免大连新安越。",
+                    "create_time": "2026-12-16T22:58:23.433+08:00",
+                    "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+                    "document_name": "7.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "7.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.284346706739365,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:58:23.433+08:00"
+                }
+            ],
+            "chunk_id": "e7cb7791-c5ef-466f-8d66-bb989c346009",
+            "chunk_type": "paragraph",
+            "content": "# 7\r\n\r\n## 内容\r\n\r\n温控器要外置式温度变送器，目前大连新安越无法满足要求。杭州华立可以满足。\r\n\r\n\r\n## 解决措施\r\n\r\n从投标阶段就要避免选择大连新安越，\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单、二次图纸\r\n\r\n\r\n## 质量案例\r\n\r\nH20230J 江西吉安神政桥变_x000D_\r\nH20233D 江西吉安葛山变_x000D_\r\n都是温控器到现场后又更换温控器。\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 附件\r\n\r\niG92qi9oki6nF74af1pG\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n田国华\r\n\r\n\r\n## 创建时间\r\n\r\n2026-07-31",
+            "create_time": "2026-12-16T20:40:03.361+08:00",
+            "document_id": "74d86d3f-e138-4656-adb3-dc768a67ecbe",
+            "document_name": "7.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":57,\"col\":10,\"offset\":356}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "e7cb7791-c5ef-466f-8d66-bb989c346009",
+                "title": "7.md",
+                "tokens": 273,
+                "word_count": 356
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.47034046714182653,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:40:03.361+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "7c642ae4-9749-41cc-a1b7-7fb5201c047b",
+                    "chunk_type": "custom_sentence",
+                    "content": "原省别手册（詹小彬）, 来源, 国家电网福建省\n原省别手册（詹小彬）, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T22:15:16.648+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4701022180376499,
+                    "retrieval_score": 20.618675,
+                    "update_time": "2026-12-16T22:15:16.648+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "58943918-fd1f-4e9c-8aec-5e0886b9f7d6",
+                    "chunk_type": "sentence",
+                    "content": "# 709\r\n\r\n## 内容\r\n\r\n福建地区要求开关压力释放阀到现场后要拆下来单独送第三方检测，因此，福建地区产品运输图中必须标明：开关压力释放阀拆除运输，开关压力释放阀和突发压力继电器要求拆下来放入待检箱\r\n\r\n\r\n## 解决措施\r\n\r\n开关压力释放阀和突发压力继电器拆下来放入待检箱，开关压力释放阀头部给蒙板和密封件\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n总装、包装\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n原省别手册（詹小彬）\r\n\r\n\r\n## 用于\r\n\r\n国家电网福建省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:15.992+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.42419690695544976,
+                    "retrieval_score": 14.883104,
+                    "update_time": "2026-12-16T20:44:15.992+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "028f63c9-f3e2-49b7-9e36-2e574e169ba3",
+                    "chunk_type": "custom_sentence",
+                    "content": "原省别手册（詹小彬）, 创建时间, 2022-07-23\n开关压力释放阀, 运输要求, 拆除运输",
+                    "create_time": "2026-12-16T22:15:16.648+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.41169954604534653,
+                    "retrieval_score": 20.190882,
+                    "update_time": "2026-12-16T22:15:16.648+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "99c9c836-6cfa-4d5c-bae8-c18b8e7d1c02",
+                    "chunk_type": "custom_sentence",
+                    "content": "福建地区产品运输需拆开关压力释放阀等送检，总装包装受影响。",
+                    "create_time": "2026-12-16T22:15:16.648+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3256214729643776,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:15:16.648+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "a119b906-04e1-4fa4-9a23-2555ae8f4ba9",
+                    "chunk_type": "custom_sentence",
+                    "content": "突发压力继电器, 运输要求, 拆除运输\n突发压力继电器, 运输后处理, 放入待检箱",
+                    "create_time": "2026-12-16T22:15:16.648+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.27587997009821913,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:15:16.648+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "46fa0763-4711-465e-8c28-fd235fcd4e23",
+                    "chunk_type": "custom_sentence",
+                    "content": "总装, 受影响部件, 开关压力释放阀、突发压力继电器\n包装, 受影响部件, 开关压力释放阀、突发压力继电器",
+                    "create_time": "2026-12-16T22:15:16.648+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.24674578132360014,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:15:16.648+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "6740dae3-4e5b-4e3d-8315-16ec9862312e",
+                    "chunk_type": "custom_sentence",
+                    "content": "开关压力释放阀, 运输后处理, 放入待检箱\n开关压力释放阀, 头部处理, 蒙板和密封件",
+                    "create_time": "2026-12-16T22:15:16.648+08:00",
+                    "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+                    "document_name": "709.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "709.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.2295367583957109,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:15:16.648+08:00"
+                }
+            ],
+            "chunk_id": "d4a03466-6d7a-462e-acfd-079ff9267c45",
+            "chunk_type": "paragraph",
+            "content": "# 709\r\n\r\n## 内容\r\n\r\n福建地区要求开关压力释放阀到现场后要拆下来单独送第三方检测，因此，福建地区产品运输图中必须标明：开关压力释放阀拆除运输，开关压力释放阀和突发压力继电器要求拆下来放入待检箱\r\n\r\n\r\n## 解决措施\r\n\r\n开关压力释放阀和突发压力继电器拆下来放入待检箱，开关压力释放阀头部给蒙板和密封件\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n总装、包装\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n原省别手册（詹小彬）\r\n\r\n\r\n## 用于\r\n\r\n国家电网福建省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:15.992+08:00",
+            "document_id": "c5c2face-7e35-4d4a-8fd1-7b78de730655",
+            "document_name": "709.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":333}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "d4a03466-6d7a-462e-acfd-079ff9267c45",
+                "title": "709.md",
+                "tokens": 256,
+                "word_count": 333
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.4656636747015199,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:15.992+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "f5d7dc58-35e2-49a7-856a-35dcc6ab9959",
+                    "chunk_type": "sentence",
+                    "content": "# 865\r\n\r\n## 内容\r\n\r\n自耦变中性点要求用铜排引下，铜排规格80*10，接地处上一段应为软连接\r\n\r\n\r\n## 解决措施\r\n\r\n自耦变中性点铜排引下，铜排规格80*10\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n布置图、油箱、总装\r\n\r\n\r\n## 质量案例\r\n\r\n以往省别手册\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:43:49.745+08:00",
+                    "document_id": "2151ea3e-f2b8-4b9b-906a-7b4b17113691",
+                    "document_name": "865.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "865.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.46186261304017534,
+                    "retrieval_score": 41.34213,
+                    "update_time": "2026-12-16T20:43:49.745+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "f950c50e-6c0e-4af1-8f7f-f187fdf8df60",
+                    "chunk_type": "custom_sentence",
+                    "content": "自耦变中性点铜排, 接地处连接方式, 软连接\n自耦变中性点, 用于, 国家电网江西省",
+                    "create_time": "2026-12-16T21:32:23.65+08:00",
+                    "document_id": "2151ea3e-f2b8-4b9b-906a-7b4b17113691",
+                    "document_name": "865.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "865.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3940185149720335,
+                    "retrieval_score": 43.15274,
+                    "update_time": "2026-12-16T21:32:23.65+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ed3c1c13-901e-4875-acec-23655ce6b752",
+                    "chunk_type": "custom_sentence",
+                    "content": "自耦变中性点用80*10铜排引下，接地处用软连接，用于国家电网江西。",
+                    "create_time": "2026-12-16T21:32:23.65+08:00",
+                    "document_id": "2151ea3e-f2b8-4b9b-906a-7b4b17113691",
+                    "document_name": "865.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "865.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.37577006124806406,
+                    "retrieval_score": 24.147038,
+                    "update_time": "2026-12-16T21:32:23.65+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "38cb8442-6546-4c7a-beef-4972d30512bf",
+                    "chunk_type": "custom_sentence",
+                    "content": "自耦变中性点铜排, 规格, 80*10\n自耦变中性点铜排, 引下方式, 用铜排引下",
+                    "create_time": "2026-12-16T21:32:23.65+08:00",
+                    "document_id": "2151ea3e-f2b8-4b9b-906a-7b4b17113691",
+                    "document_name": "865.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "865.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.2512982676750194,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:32:23.65+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "f8e3e5c4-5e26-407b-ae34-9a3e42b83064",
+                    "chunk_type": "custom_sentence",
+                    "content": "自耦变中性点, 创建者, 欧阳斌\n自耦变中性点, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T21:32:23.65+08:00",
+                    "document_id": "2151ea3e-f2b8-4b9b-906a-7b4b17113691",
+                    "document_name": "865.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "865.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.23296547265847553,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:32:23.65+08:00"
+                }
+            ],
+            "chunk_id": "adf97f02-7776-4630-a816-0fe945da9699",
+            "chunk_type": "paragraph",
+            "content": "# 865\r\n\r\n## 内容\r\n\r\n自耦变中性点要求用铜排引下，铜排规格80*10，接地处上一段应为软连接\r\n\r\n\r\n## 解决措施\r\n\r\n自耦变中性点铜排引下，铜排规格80*10\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n布置图、油箱、总装\r\n\r\n\r\n## 质量案例\r\n\r\n以往省别手册\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:43:49.745+08:00",
+            "document_id": "2151ea3e-f2b8-4b9b-906a-7b4b17113691",
+            "document_name": "865.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":265}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "adf97f02-7776-4630-a816-0fe945da9699",
+                "title": "865.md",
+                "tokens": 203,
+                "word_count": 265
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.46330521755955834,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:43:49.745+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "c4d24bf2-983e-4490-8f54-949066f1a21e",
+                    "chunk_type": "sentence",
+                    "content": "# 852\r\n\r\n## 内容\r\n\r\n江苏产品均存在产品抽检的风险，甚至可能进行抗短路承受能力试验抽检，设计前需与销售沟通落实，产品是否会抽检\r\n\r\n\r\n## 解决措施\r\n\r\n先与销售落实是否会抽检，如果会抽检，则按按满足抽检要求进行设计\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n计算单\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n国网江苏省电力有限公司主变压器短路承受能力试验抽检协议\r\n\r\n\r\n## 用于\r\n\r\n国家电网江苏省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:10.101+08:00",
+                    "document_id": "23bb3ffa-72d0-4d21-9d84-60643e9fae64",
+                    "document_name": "852.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "852.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.45484861104730256,
+                    "retrieval_score": 18.221075,
+                    "update_time": "2026-12-16T20:44:10.101+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "0c03b169-5c00-4948-a973-8594025dab6e",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江苏省电力有限公司主变压器短路承受能力试验抽检协议, 区域数, 1\n国网江苏省电力有限公司主变压器短路承受能力试验抽检协议, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T21:32:38.097+08:00",
+                    "document_id": "23bb3ffa-72d0-4d21-9d84-60643e9fae64",
+                    "document_name": "852.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "852.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.37918733465247345,
+                    "retrieval_score": 18.302624,
+                    "update_time": "2026-12-16T21:32:38.097+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "3d11854f-8da1-4b90-8e57-70a85c68a633",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江苏省电力有限公司主变压器短路承受能力试验抽检协议, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T21:32:38.097+08:00",
+                    "document_id": "23bb3ffa-72d0-4d21-9d84-60643e9fae64",
+                    "document_name": "852.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "852.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3693608286492676,
+                    "retrieval_score": 16.567924,
+                    "update_time": "2026-12-16T21:32:38.097+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "694f8a8c-3187-4c41-8d70-5faa2d86c317",
+                    "chunk_type": "custom_sentence",
+                    "content": "国网江苏省电力有限公司主变压器短路承受能力试验抽检协议, 来源, 无\n国网江苏省电力有限公司主变压器短路承受能力试验抽检协议, 用于, 国家电网江苏省",
+                    "create_time": "2026-12-16T21:32:38.097+08:00",
+                    "document_id": "23bb3ffa-72d0-4d21-9d84-60643e9fae64",
+                    "document_name": "852.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "852.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.36162498267957066,
+                    "retrieval_score": 20.491997,
+                    "update_time": "2026-12-16T21:32:38.097+08:00"
+                }
+            ],
+            "chunk_id": "fb5a98b2-237e-4314-b372-f76eff2617b2",
+            "chunk_type": "paragraph",
+            "content": "# 852\r\n\r\n## 内容\r\n\r\n江苏产品均存在产品抽检的风险，甚至可能进行抗短路承受能力试验抽检，设计前需与销售沟通落实，产品是否会抽检\r\n\r\n\r\n## 解决措施\r\n\r\n先与销售落实是否会抽检，如果会抽检，则按按满足抽检要求进行设计\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n计算单\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n国网江苏省电力有限公司主变压器短路承受能力试验抽检协议\r\n\r\n\r\n## 用于\r\n\r\n国家电网江苏省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:10.101+08:00",
+            "document_id": "23bb3ffa-72d0-4d21-9d84-60643e9fae64",
+            "document_name": "852.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":306}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "fb5a98b2-237e-4314-b372-f76eff2617b2",
+                "title": "852.md",
+                "tokens": 235,
+                "word_count": 306
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.46110207851062923,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:10.101+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "6cfdfd67-35ac-4250-b576-f57c65f3f6e8",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网浙江省, 用于, 浙江产品\n浙江产品, 联络会要求, 出图前咨询销售公司是否需开联络会，按联络会会议纪要执行",
+                    "create_time": "2026-12-17T00:40:54.719+08:00",
+                    "document_id": "800b2956-e28d-4839-8c3b-fa8ebb38a88e",
+                    "document_name": "532.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "532.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4536977557588095,
+                    "retrieval_score": 21.141521,
+                    "update_time": "2026-12-17T00:40:54.719+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "1703cf39-fdb8-4f8f-8cbb-ac4a7bd51d39",
+                    "chunk_type": "sentence",
+                    "content": "# 532\r\n\r\n## 内容\r\n\r\n浙江产品每台均会开联络会，出图前务必咨询销售公司是否需开联络会，务必按联络会会议纪要执行。\r\n\r\n\r\n## 解决措施\r\n\r\n找销售询要会议纪要\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n所有部件\r\n\r\n\r\n## 参考项目\r\n\r\n31320.P，31227.Q\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网浙江省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:42:31.304+08:00",
+                    "document_id": "800b2956-e28d-4839-8c3b-fa8ebb38a88e",
+                    "document_name": "532.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "532.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4178999088163199,
+                    "retrieval_score": 13.677721,
+                    "update_time": "2026-12-16T20:42:31.304+08:00"
+                }
+            ],
+            "chunk_id": "328be0f1-fdc2-4be0-b880-26dd76037b3f",
+            "chunk_type": "paragraph",
+            "content": "# 532\r\n\r\n## 内容\r\n\r\n浙江产品每台均会开联络会，出图前务必咨询销售公司是否需开联络会，务必按联络会会议纪要执行。\r\n\r\n\r\n## 解决措施\r\n\r\n找销售询要会议纪要\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n所有部件\r\n\r\n\r\n## 参考项目\r\n\r\n31320.P，31227.Q\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网浙江省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:42:31.304+08:00",
+            "document_id": "800b2956-e28d-4839-8c3b-fa8ebb38a88e",
+            "document_name": "532.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":269}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "328be0f1-fdc2-4be0-b880-26dd76037b3f",
+                "title": "532.md",
+                "tokens": 206,
+                "word_count": 269
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.45531988324309036,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:42:31.304+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "4879c3e9-3c2c-4be4-8b85-ba304c36a317",
+                    "chunk_type": "sentence",
+                    "content": "# 855\r\n\r\n## 内容\r\n\r\n江苏产品每台均会开联络会，出图前务必咨询销售公司是否需开联络会，务必按联络会会议纪要执行。\r\n\r\n\r\n## 解决措施\r\n\r\n找销售询要会议纪要\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n所有部件\r\n\r\n\r\n## 参考项目\r\n\r\n20971，H20017\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江苏省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:22.205+08:00",
+                    "document_id": "10a56d6a-6e8f-4aee-b3c7-4da5703c4faf",
+                    "document_name": "855.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "855.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.441515779218638,
+                    "retrieval_score": 14.032837,
+                    "update_time": "2026-12-16T20:44:22.205+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "5951b804-2998-4500-a808-5397abaeeff5",
+                    "chunk_type": "custom_sentence",
+                    "content": "江苏产品出图前需咨询销售公司开联络会，按会议纪要执行。",
+                    "create_time": "2026-12-16T23:19:49.796+08:00",
+                    "document_id": "10a56d6a-6e8f-4aee-b3c7-4da5703c4faf",
+                    "document_name": "855.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "855.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4117399593856104,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:19:49.796+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "1e3c0457-2a01-42e1-8675-6671b4b5deec",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网江苏省, 用于, 江苏产品\n20971, 参考项目, 无",
+                    "create_time": "2026-12-16T23:19:49.796+08:00",
+                    "document_id": "10a56d6a-6e8f-4aee-b3c7-4da5703c4faf",
+                    "document_name": "855.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "855.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3958449725421983,
+                    "retrieval_score": 19.293125,
+                    "update_time": "2026-12-16T23:19:49.796+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "7a78cf76-2ed8-46a2-b5f2-96c6fbaf4aaf",
+                    "chunk_type": "custom_sentence",
+                    "content": "2022-07-23, 创建时间, 无",
+                    "create_time": "2026-12-16T23:19:49.796+08:00",
+                    "document_id": "10a56d6a-6e8f-4aee-b3c7-4da5703c4faf",
+                    "document_name": "855.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "855.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3524631922285667,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:19:49.796+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ad71e26a-efd0-4489-b8c4-ab04ece6b267",
+                    "chunk_type": "custom_sentence",
+                    "content": "H20017, 参考项目, 无\n欧阳斌, 创建者, 无",
+                    "create_time": "2026-12-16T23:19:49.796+08:00",
+                    "document_id": "10a56d6a-6e8f-4aee-b3c7-4da5703c4faf",
+                    "document_name": "855.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "855.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3330038323885859,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:19:49.796+08:00"
+                }
+            ],
+            "chunk_id": "7ad371d0-0cd3-4587-8e61-ca975b021007",
+            "chunk_type": "paragraph",
+            "content": "# 855\r\n\r\n## 内容\r\n\r\n江苏产品每台均会开联络会，出图前务必咨询销售公司是否需开联络会，务必按联络会会议纪要执行。\r\n\r\n\r\n## 解决措施\r\n\r\n找销售询要会议纪要\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n所有部件\r\n\r\n\r\n## 参考项目\r\n\r\n20971，H20017\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n国家电网江苏省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:22.205+08:00",
+            "document_id": "10a56d6a-6e8f-4aee-b3c7-4da5703c4faf",
+            "document_name": "855.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":265}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "7ad371d0-0cd3-4587-8e61-ca975b021007",
+                "title": "855.md",
+                "tokens": 203,
+                "word_count": 265
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.45401541736655515,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:22.205+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "3bd0b08d-f696-431a-963c-59a1c34c56cb",
+                    "chunk_type": "sentence",
+                    "content": "## 解决措施\r\n\r\n二次图按要求执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n二次\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n九江西500kV变电站工程及马回岭扩建工程\r\n第一次设计联络会会议纪要\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:05.64+08:00",
+                    "document_id": "b69bf688-28b6-4002-ae98-237ba06654e3",
+                    "document_name": "862.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "862.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4516492049231175,
+                    "retrieval_score": 42.564247,
+                    "update_time": "2026-12-16T20:44:05.64+08:00"
+                }
+            ],
+            "chunk_id": "e677fb4a-a8e5-4f58-9e9f-4272b95238b8",
+            "chunk_type": "paragraph",
+            "content": "# 862\r\n\r\n## 内容\r\n\r\n主变风冷控制器在风机停止后需要提供告警接点和跳闸出口，即冷控失电延时20 分钟告警及60分钟跳闸的功能，时间可整定。 风机全停延时60分钟跳闸需串油温计的油温高报警节点。\r\n\r\n\r\n## 解决措施\r\n\r\n二次图按要求执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n二次\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n九江西500kV变电站工程及马回岭扩建工程\r\n第一次设计联络会会议纪要\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:05.64+08:00",
+            "document_id": "b69bf688-28b6-4002-ae98-237ba06654e3",
+            "document_name": "862.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":51,\"col\":10,\"offset\":323}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "e677fb4a-a8e5-4f58-9e9f-4272b95238b8",
+                "title": "862.md",
+                "tokens": 248,
+                "word_count": 323
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.45358953108179206,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:05.64+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "614a9bad-4511-4f1a-bee0-da6a3e8bdc50",
+                    "chunk_type": "custom_sentence",
+                    "content": "广东省反措要求20160301, 有效, true\n广东省反措要求20160301, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T23:43:11.868+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4589943314366549,
+                    "retrieval_score": 17.38936,
+                    "update_time": "2026-12-16T23:43:11.868+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "50d82747-c7f9-4685-9730-55f7fecd6e9b",
+                    "chunk_type": "custom_sentence",
+                    "content": "广东省反措要求20160301, 要求, 胶囊储油柜带爬梯\n广东省反措要求20160301, 不要求, 波纹储油柜带爬梯",
+                    "create_time": "2026-12-16T23:43:11.868+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.456995945535187,
+                    "retrieval_score": 17.273506,
+                    "update_time": "2026-12-16T23:43:11.868+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "580af74e-5a8d-4149-8b51-c94b74c25afe",
+                    "chunk_type": "custom_sentence",
+                    "content": "广东省反措要求20160301, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T23:43:11.868+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.44439785464521697,
+                    "retrieval_score": 15.403298,
+                    "update_time": "2026-12-16T23:43:11.868+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "0ec75790-6e9a-477a-8898-531171761025",
+                    "chunk_type": "custom_sentence",
+                    "content": "广东省反措要求20160301, 影响的图纸部件, 采购单，组件\n广东省反措要求20160301, 显示, true",
+                    "create_time": "2026-12-16T23:43:11.868+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.42286612595357,
+                    "retrieval_score": 17.180288,
+                    "update_time": "2026-12-16T23:43:11.868+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ab5721a4-593f-4744-8dd6-c450c333824a",
+                    "chunk_type": "custom_sentence",
+                    "content": "广东省反措要求20160301, 来源, 南方电网\n广东省反措要求20160301, 用于, 胶囊储油柜",
+                    "create_time": "2026-12-16T23:43:11.868+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4001027382453919,
+                    "retrieval_score": 17.192005,
+                    "update_time": "2026-12-16T23:43:11.868+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "7fb1583d-e8bf-4d63-9cd2-b391b8327a2c",
+                    "chunk_type": "sentence",
+                    "content": "# 482\r\n\r\n## 内容\r\n\r\n南网要求胶囊储油柜带爬梯，必须按照协议要求执行，波纹储油柜不执行\r\n\r\n\r\n## 解决措施\r\n\r\n胶囊储油柜要求给爬梯\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单，组件\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n广东省反措要求20160301\r\n\r\n\r\n## 用于\r\n\r\n南方电网\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:42:20.543+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.38861164678820304,
+                    "retrieval_score": 11.926438,
+                    "update_time": "2026-12-16T20:42:20.543+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "164a18ca-af4f-44a7-9d22-c188848e621d",
+                    "chunk_type": "custom_sentence",
+                    "content": "南方电网要求胶囊储油柜带爬梯，波纹储油柜不执行。",
+                    "create_time": "2026-12-16T23:43:11.868+08:00",
+                    "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+                    "document_name": "482.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "482.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.34849169536273233,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:11.868+08:00"
+                }
+            ],
+            "chunk_id": "e89fb021-b758-4f8a-8a7d-572663888bef",
+            "chunk_type": "paragraph",
+            "content": "# 482\r\n\r\n## 内容\r\n\r\n南网要求胶囊储油柜带爬梯，必须按照协议要求执行，波纹储油柜不执行\r\n\r\n\r\n## 解决措施\r\n\r\n胶囊储油柜要求给爬梯\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单，组件\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n广东省反措要求20160301\r\n\r\n\r\n## 用于\r\n\r\n南方电网\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:42:20.543+08:00",
+            "document_id": "2da781f2-ad34-4dc0-bd2c-6ef49f77e423",
+            "document_name": "482.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":253}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "e89fb021-b758-4f8a-8a7d-572663888bef",
+                "title": "482.md",
+                "tokens": 194,
+                "word_count": 253
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.44988347696970404,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:42:20.543+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "fc927671-8838-4b1b-89d4-3dddf3ebe7a8",
+                    "chunk_type": "custom_sentence",
+                    "content": "来源, 要求来源, 31218用户启动会特殊要求，销售外勤要求所有阳江产品按此执行\n用于, 地区, 南方电网广东省",
+                    "create_time": "2026-12-16T21:33:48.244+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.43819872046662395,
+                    "retrieval_score": 20.867283,
+                    "update_time": "2026-12-16T21:33:48.244+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "0536c2ed-8626-47ab-987c-af94b325a01b",
+                    "chunk_type": "sentence",
+                    "content": "# 670\r\n\r\n## 内容\r\n\r\n阳江地区：油样口径（外径）4-5mm，与100ml玻璃注射器的口径匹配。\r\n\r\n\r\n## 解决措施\r\n\r\n油箱设计需进行特殊说明，总装图纸也进行提示\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n油箱\r\n\r\n\r\n## 参考项目\r\n\r\n31218，31377.A\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n31218用户启动会特殊要求，销售外勤要求所有阳江产品按此执行\r\n\r\n\r\n## 用于\r\n\r\n南方电网广东省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:43:46.021+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.43788693634931924,
+                    "retrieval_score": 16.307758,
+                    "update_time": "2026-12-16T20:43:46.021+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "a0c09cc3-2cff-407b-8e0d-2e256e29c302",
+                    "chunk_type": "custom_sentence",
+                    "content": "阳江地区, 油样口径（外径）, 4-5mm\n阳江地区, 油样口径（外径）匹配, 100ml玻璃注射器的口径",
+                    "create_time": "2026-12-16T21:33:48.244+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.36490996929548775,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:33:48.244+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ddbd3bfc-4a32-40c4-83d9-859a07013936",
+                    "chunk_type": "custom_sentence",
+                    "content": "创建者, 姓名, 欧阳斌\n创建时间, 日期, 2022-07-23",
+                    "create_time": "2026-12-16T21:33:48.244+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3423778329242515,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:33:48.244+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ce81631d-2607-485a-bc97-a07463e5db8c",
+                    "chunk_type": "custom_sentence",
+                    "content": "阳江地区油箱口径4-5mm，需特殊说明，用于南方电网广东区域。",
+                    "create_time": "2026-12-16T21:33:48.244+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.33920806489338295,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:33:48.244+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ebbb7d6c-b530-4d9a-b043-c31d99c9aab3",
+                    "chunk_type": "custom_sentence",
+                    "content": "油箱, 设计说明, 特殊说明\n油箱, 图纸提示, 总装图纸",
+                    "create_time": "2026-12-16T21:33:48.244+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.2807873588770607,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:33:48.244+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "e3661ab2-596c-4cae-a9ac-e686efc5656d",
+                    "chunk_type": "custom_sentence",
+                    "content": "油箱, 影响部件, 油箱\n参考项目, 编号, 31218，31377.A",
+                    "create_time": "2026-12-16T21:33:48.244+08:00",
+                    "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+                    "document_name": "670.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "670.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.2687472906718335,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T21:33:48.244+08:00"
+                }
+            ],
+            "chunk_id": "d11e93c8-82d9-4deb-9d0d-d5d902dbba96",
+            "chunk_type": "paragraph",
+            "content": "# 670\r\n\r\n## 内容\r\n\r\n阳江地区：油样口径（外径）4-5mm，与100ml玻璃注射器的口径匹配。\r\n\r\n\r\n## 解决措施\r\n\r\n油箱设计需进行特殊说明，总装图纸也进行提示\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n油箱\r\n\r\n\r\n## 参考项目\r\n\r\n31218，31377.A\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n31218用户启动会特殊要求，销售外勤要求所有阳江产品按此执行\r\n\r\n\r\n## 用于\r\n\r\n南方电网广东省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:43:46.021+08:00",
+            "document_id": "242284ca-e551-409a-b1fa-befe4cdbc79e",
+            "document_name": "670.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":55,\"col\":10,\"offset\":313}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "d11e93c8-82d9-4deb-9d0d-d5d902dbba96",
+                "title": "670.md",
+                "tokens": 240,
+                "word_count": 313
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.44573221854193296,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:43:46.021+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "9acedda4-240f-4d79-8047-e9316e849a77",
+                    "chunk_type": "sentence",
+                    "content": "# 470\r\n\r\n## 内容\r\n\r\n部分产品要求：考虑到高阻抗变压器低压侧后备保护需独立配置电流互感器需求，220kV II 型高阻抗主变压器主变压器增加两组低压侧套管 CT\r\n\r\n\r\n## 解决措施\r\n\r\n除技术协议或会议纪要有要求，不要求即不执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n布置图、采购单、油箱、升高座、总装、二次\r\n\r\n\r\n## 质量案例\r\n\r\nH20018\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\nH20018-210719ABC会议纪要；基建技术【2021】2号 国网基建部关于发布输变电工程通用设计通用设备应用目录（2021年版）的通知\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:42:30.957+08:00",
+                    "document_id": "c9f1faa9-8fd7-4194-846e-12fdffd171b6",
+                    "document_name": "470.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "470.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.43799432768384233,
+                    "retrieval_score": 27.543219,
+                    "update_time": "2026-12-16T20:42:30.957+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "a659830e-84ee-48cb-85b0-6e6aff825fd3",
+                    "chunk_type": "custom_sentence",
+                    "content": "220kV II型变压器增加低压侧套管CT，用于江西电网，欧阳斌创建。",
+                    "create_time": "2026-12-16T21:17:28.865+08:00",
+                    "document_id": "c9f1faa9-8fd7-4194-846e-12fdffd171b6",
+                    "document_name": "470.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "470.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.37718975183103626,
+                    "retrieval_score": 16.048412,
+                    "update_time": "2026-12-16T21:17:28.865+08:00"
+                }
+            ],
+            "chunk_id": "4aa77715-93d8-439a-843a-7a3d826a4aff",
+            "chunk_type": "paragraph",
+            "content": "# 470\r\n\r\n## 内容\r\n\r\n部分产品要求：考虑到高阻抗变压器低压侧后备保护需独立配置电流互感器需求，220kV II 型高阻抗主变压器主变压器增加两组低压侧套管 CT\r\n\r\n\r\n## 解决措施\r\n\r\n除技术协议或会议纪要有要求，不要求即不执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n布置图、采购单、油箱、升高座、总装、二次\r\n\r\n\r\n## 质量案例\r\n\r\nH20018\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\nH20018-210719ABC会议纪要；基建技术【2021】2号 国网基建部关于发布输变电工程通用设计通用设备应用目录（2021年版）的通知\r\n\r\n\r\n## 用于\r\n\r\n国家电网江西省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:42:30.957+08:00",
+            "document_id": "c9f1faa9-8fd7-4194-846e-12fdffd171b6",
+            "document_name": "470.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":55,\"col\":10,\"offset\":399}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "4aa77715-93d8-439a-843a-7a3d826a4aff",
+                "title": "470.md",
+                "tokens": 306,
+                "word_count": 399
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.44112044205286327,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:42:30.957+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "955c7ef0-aa81-450c-af38-0f78162e8c58",
+                    "chunk_type": "sentence",
+                    "content": "# 222\r\n\r\n## 内容\r\n\r\n报审图要求：每次提供的图纸要有图纸清单；\r\n所有电子版必须要有电子签名，报审图每经过一次修改，版本号和时间就要修改一次；\r\n必须严格按用户要求的图框及LOGO进行设计；在外形图中应标出套管带电部分对地及套管带电部分之间的距离\r\n\r\n\r\n## 解决措施\r\n\r\n按国际部要求执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n前期图、总装\r\n\r\n\r\n## 参考项目\r\n\r\n30900\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n国别手册\r\n\r\n\r\n## 用于\r\n\r\n印度尼西亚\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-08-04",
+                    "create_time": "2026-12-16T20:40:18.822+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4323651244112021,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:40:18.822+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "87c569e4-a8aa-4f04-b40b-49a8f82d8bbf",
+                    "chunk_type": "custom_sentence",
+                    "content": "国别手册, 影响的图纸部件, 前期图、总装\n国别手册, 报审图要求, 每次提供的图纸要有图纸清单；所有电子版必须要有电子签名，报审图每经过一次修改，版本号和时间就要修改一次；必须严格按用户要求的图框及LOGO进行设计；在外形图中应标出套管带电部分对地及套管带电部分之间的距离",
+                    "create_time": "2026-12-16T23:43:49.302+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4275101204009435,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:49.302+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "32a3db37-54eb-4e6f-b1b1-a9ff39b6dd81",
+                    "chunk_type": "custom_sentence",
+                    "content": "国别手册, 创建者, 欧阳斌\n国别手册, 创建时间, 2022-08-04",
+                    "create_time": "2026-12-16T23:43:49.302+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4118286121954883,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:49.302+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "0b1e0987-970c-45c9-87ba-52233701857d",
+                    "chunk_type": "custom_sentence",
+                    "content": "国别手册, 区域数, 1\n国别手册, 显示, true",
+                    "create_time": "2026-12-16T23:43:49.302+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.38927589093212744,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:49.302+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "72593818-9583-4137-b211-912bdb4f86fa",
+                    "chunk_type": "custom_sentence",
+                    "content": "国别手册, 来源, 印度尼西亚\n国别手册, 用于, 印度尼西亚",
+                    "create_time": "2026-12-16T23:43:49.302+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.365097660365293,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:49.302+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "1717f405-a8df-4ba9-b930-4b065ccb0b1c",
+                    "chunk_type": "custom_sentence",
+                    "content": "国别手册, 有效, true\n国别手册, 参考项目, 30900",
+                    "create_time": "2026-12-16T23:43:49.302+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3650545744344907,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:49.302+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "b2ab36f3-895d-4e7f-a962-a97bf773c153",
+                    "chunk_type": "custom_sentence",
+                    "content": "报审图需清单、电子签名、按图框设计，用于印尼，欧阳斌创建。",
+                    "create_time": "2026-12-16T23:43:49.302+08:00",
+                    "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+                    "document_name": "222.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "222.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3416453635144394,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:49.302+08:00"
+                }
+            ],
+            "chunk_id": "22c8fe71-af9c-4778-8a30-2dc28a4f9cda",
+            "chunk_type": "paragraph",
+            "content": "# 222\r\n\r\n## 内容\r\n\r\n报审图要求：每次提供的图纸要有图纸清单；\r\n所有电子版必须要有电子签名，报审图每经过一次修改，版本号和时间就要修改一次；\r\n必须严格按用户要求的图框及LOGO进行设计；在外形图中应标出套管带电部分对地及套管带电部分之间的距离\r\n\r\n\r\n## 解决措施\r\n\r\n按国际部要求执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n前期图、总装\r\n\r\n\r\n## 参考项目\r\n\r\n30900\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n国别手册\r\n\r\n\r\n## 用于\r\n\r\n印度尼西亚\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-08-04",
+            "create_time": "2026-12-16T20:40:18.822+08:00",
+            "document_id": "ef8c3bec-5af0-4bd9-8a54-1c667593f0f0",
+            "document_name": "222.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":57,\"col\":10,\"offset\":343}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "22c8fe71-af9c-4778-8a30-2dc28a4f9cda",
+                "title": "222.md",
+                "tokens": 263,
+                "word_count": 343
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.4401860895878386,
+            "retrieval_score": 0.650893,
+            "update_time": "2026-12-16T20:40:18.822+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "359d9668-ec07-478e-aa84-527dad8b6dd7",
+                    "chunk_type": "sentence",
+                    "content": "# 672\r\n\r\n## 内容\r\n\r\n云浮地区：为确保主变与有载串油时能及时发现，有载调压的油枕需独立设置，不允许依附在本体油枕上，且有载油枕最高油位需低于本体油枕的最低油位，此条要求开关储油柜单独布置于箱盖上；主变各连通阀门需有明确的指示标识，标明在运行中应处于打开或关闭状态，此条需按要求配阀位牌\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单、油箱、联管、总装\r\n\r\n\r\n## 参考项目\r\n\r\n31381、31377.C\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n南方电网广东省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:43:48.578+08:00",
+                    "document_id": "67b9c136-3296-43b9-96fd-ff0b3ba6ab1a",
+                    "document_name": "672.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "672.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4233008388307429,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:43:48.578+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "72871838-5c84-4772-b6c2-22a8f86be8c2",
+                    "chunk_type": "custom_sentence",
+                    "content": "云浮地区, 有载调压油枕设置要求, 独立设置，不允许依附在本体油枕上，且最高油位需低于本体油枕的最低油位，开关储油柜单独布置于箱盖上\n云浮地区, 主变连通阀门标识要求, 需有明确的指示标识，标明在运行中应处于打开或关闭状态，需按要求配阀位牌",
+                    "create_time": "2026-12-16T22:12:49.488+08:00",
+                    "document_id": "67b9c136-3296-43b9-96fd-ff0b3ba6ab1a",
+                    "document_name": "672.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "672.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4179499458741185,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:12:49.488+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "5bcf3093-e90c-462a-80d5-23ebc47adf89",
+                    "chunk_type": "custom_sentence",
+                    "content": "云浮地区, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T22:12:49.488+08:00",
+                    "document_id": "67b9c136-3296-43b9-96fd-ff0b3ba6ab1a",
+                    "document_name": "672.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "672.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.36597041958089715,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:12:49.488+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "98058f87-2627-4222-b915-43136053c19b",
+                    "chunk_type": "custom_sentence",
+                    "content": "云浮地区主变有载调压油枕需独立设置，阀门需有标识。",
+                    "create_time": "2026-12-16T22:12:49.488+08:00",
+                    "document_id": "67b9c136-3296-43b9-96fd-ff0b3ba6ab1a",
+                    "document_name": "672.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "672.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3580631525875403,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:12:49.488+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "68f2c483-5892-4975-8a53-b7b28894d0e8",
+                    "chunk_type": "custom_sentence",
+                    "content": "云浮地区, 用于, 南方电网广东省\n云浮地区, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T22:12:49.488+08:00",
+                    "document_id": "67b9c136-3296-43b9-96fd-ff0b3ba6ab1a",
+                    "document_name": "672.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "672.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3470860998993061,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:12:49.488+08:00"
+                }
+            ],
+            "chunk_id": "abdb4eef-e191-49a0-a80b-e721e2c3c562",
+            "chunk_type": "paragraph",
+            "content": "# 672\r\n\r\n## 内容\r\n\r\n云浮地区：为确保主变与有载串油时能及时发现，有载调压的油枕需独立设置，不允许依附在本体油枕上，且有载油枕最高油位需低于本体油枕的最低油位，此条要求开关储油柜单独布置于箱盖上；主变各连通阀门需有明确的指示标识，标明在运行中应处于打开或关闭状态，此条需按要求配阀位牌\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单、油箱、联管、总装\r\n\r\n\r\n## 参考项目\r\n\r\n31381、31377.C\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n南方电网广东省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:43:48.578+08:00",
+            "document_id": "67b9c136-3296-43b9-96fd-ff0b3ba6ab1a",
+            "document_name": "672.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":45,\"col\":10,\"offset\":334}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "abdb4eef-e191-49a0-a80b-e721e2c3c562",
+                "title": "672.md",
+                "tokens": 256,
+                "word_count": 334
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.43650518559181617,
+            "retrieval_score": 0.65621895,
+            "update_time": "2026-12-16T20:43:48.578+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "5e5d2579-b897-430a-bfc3-4a21dc5c3aca",
+                    "chunk_type": "sentence",
+                    "content": "# 527\r\n\r\n## 内容\r\n\r\n所有法兰面和结构件的连接应考虑等电位措施，连接线截面不小于16mm2（湖州局要求截面不小于50mm2）\r\n\r\n\r\n## 解决措施\r\n\r\n连接线截面不小于16mm2（湖州局要求截面不小于50mm2）\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n油箱、总装\r\n\r\n\r\n## 参考项目\r\n\r\n31320.P，31227.Q\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n31320.P，31227.Q等产品会议纪要\r\n\r\n\r\n## 用于\r\n\r\n国家电网浙江省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:42:17.856+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.41978225970303484,
+                    "retrieval_score": 13.671013,
+                    "update_time": "2026-12-16T20:42:17.856+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "8591afd8-87ab-4561-919b-3bb577c288f1",
+                    "chunk_type": "custom_sentence",
+                    "content": "法兰面和结构件连接, 连接线截面要求, 不小于16mm2（湖州局要求截面不小于50mm2）\n法兰面和结构件连接, 影响的图纸部件, 油箱、总装",
+                    "create_time": "2026-12-16T20:56:20.282+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3943404196647089,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:56:20.282+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "d8df7751-7e48-4a3c-b823-758b4b77d542",
+                    "chunk_type": "custom_sentence",
+                    "content": "法兰面和结构件连接需等电位，连接线截面≥16mm²，湖州局要求≥50mm²。",
+                    "create_time": "2026-12-16T20:56:20.282+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.35802447501620943,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:56:20.282+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ed07efcd-7f6c-42fc-bb3e-4a9be996af86",
+                    "chunk_type": "custom_sentence",
+                    "content": "法兰面和结构件连接, 使用区域, 国家电网浙江省\n法兰面和结构件连接, 区域数量, 1",
+                    "create_time": "2026-12-16T20:56:20.282+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.35265060575692764,
+                    "retrieval_score": 15.96563,
+                    "update_time": "2026-12-16T20:56:20.282+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "cc63b071-1b75-48ce-b60c-8074db09e18d",
+                    "chunk_type": "custom_sentence",
+                    "content": "法兰面和结构件连接, 参考项目, 31320.P，31227.Q\n法兰面和结构件连接, 显示状态, false",
+                    "create_time": "2026-12-16T20:56:20.282+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.30292750313059846,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:56:20.282+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "997b4194-1cd7-4a5d-b68b-9b83c710e36f",
+                    "chunk_type": "custom_sentence",
+                    "content": "法兰面和结构件连接, 有效性, true\n法兰面和结构件连接, 来源, 31320.P，31227.Q等产品会议纪要",
+                    "create_time": "2026-12-16T20:56:20.282+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.2881809367413308,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:56:20.282+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "90cf9dad-3fbf-4bb7-967e-4b638eb8ce56",
+                    "chunk_type": "custom_sentence",
+                    "content": "法兰面和结构件连接, 创建者, 欧阳斌\n法兰面和结构件连接, 创建时间, 2022-07-23",
+                    "create_time": "2026-12-16T20:56:20.282+08:00",
+                    "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+                    "document_name": "527.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "527.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.25315670000528545,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:56:20.282+08:00"
+                }
+            ],
+            "chunk_id": "83ad2a54-fd00-4f21-a904-de70d79ad11c",
+            "chunk_type": "paragraph",
+            "content": "# 527\r\n\r\n## 内容\r\n\r\n所有法兰面和结构件的连接应考虑等电位措施，连接线截面不小于16mm2（湖州局要求截面不小于50mm2）\r\n\r\n\r\n## 解决措施\r\n\r\n连接线截面不小于16mm2（湖州局要求截面不小于50mm2）\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n油箱、总装\r\n\r\n\r\n## 参考项目\r\n\r\n31320.P，31227.Q\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n31320.P，31227.Q等产品会议纪要\r\n\r\n\r\n## 用于\r\n\r\n国家电网浙江省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:42:17.856+08:00",
+            "document_id": "eeab2b65-9422-4594-bf16-87c4304f5581",
+            "document_name": "527.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":55,\"col\":10,\"offset\":334}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "83ad2a54-fd00-4f21-a904-de70d79ad11c",
+                "title": "527.md",
+                "tokens": 256,
+                "word_count": 334
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.42677673120503745,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:42:17.856+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "422b39a5-f44b-413c-a25e-380e051a1b17",
+                    "chunk_type": "sentence",
+                    "content": "# 280\r\n\r\n## 内容\r\n\r\n阀门要求\r\n阀门材质为炮铜（gun metal）（TNB规范要求）\r\n所有阀门应有开关位置显示（“CLOSE/OPEN”字样,不接受ON/OFF），闸阀有限位装置；根据阀位图编号，所有阀门制作不锈钢编号牌子；\r\n取油样阀是2个25的波纹管截止阀；\r\n除片散和导油管处采用蝶阀外其余均要采用闸阀（注意：如果片散挂主体采用闸阀）\r\n\r\n\r\n## 解决措施\r\n\r\n按技术协议执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n投标、报审、采购、总装、油箱\r\n\r\n\r\n## 参考项目\r\n\r\n50888、50823\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n马来西亚\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-08-04",
+                    "create_time": "2026-12-16T20:41:29.316+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4141275436676177,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T20:41:29.316+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ae1cc061-f1bb-48b6-919a-419accb0771a",
+                    "chunk_type": "custom_sentence",
+                    "content": "取油样阀, 类型, 2个25的波纹管截止阀\n阀门, 采用类型, 除片散和导油管处采用蝶阀外其余均要采用闸阀",
+                    "create_time": "2026-12-16T22:50:46.782+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3273962626281359,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:50:46.782+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "a9fbc8aa-42f1-4444-b73e-478a116f1597",
+                    "chunk_type": "custom_sentence",
+                    "content": "阀门, 材质, 炮铜（gun metal）（TNB规范要求）\n阀门, 开关位置显示, “CLOSE/OPEN”字样（不接受ON/OFF）",
+                    "create_time": "2026-12-16T22:50:46.782+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.32603811045832376,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:50:46.782+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "cfd1355b-2b0f-4f92-8188-6a7a57521e98",
+                    "chunk_type": "custom_sentence",
+                    "content": "阀门, 闸阀装置, 有限位装置\n阀门, 不锈钢编号牌子, 根据阀位图编号制作",
+                    "create_time": "2026-12-16T22:50:46.782+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.312093245932791,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:50:46.782+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "ac71c4c2-ca13-44fb-aaab-f5fe4bc0d499",
+                    "chunk_type": "custom_sentence",
+                    "content": "阀门材质为炮铜，需开关位置显示及编号，按技术协议执行，用于马来西亚。",
+                    "create_time": "2026-12-16T22:50:46.782+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.31174931643950193,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:50:46.782+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "5e691140-79a2-4977-aa82-9ff3ae3795ba",
+                    "chunk_type": "custom_sentence",
+                    "content": "阀门, 参考项目, 50888、50823\n阀门, 用于, 马来西亚",
+                    "create_time": "2026-12-16T22:50:46.782+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3006492939478146,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:50:46.782+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "01908c00-cd4a-4262-8943-781aea94ddd6",
+                    "chunk_type": "custom_sentence",
+                    "content": "阀门, 创建者, 欧阳斌\n阀门, 创建时间, 2022-08-04",
+                    "create_time": "2026-12-16T22:50:46.782+08:00",
+                    "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+                    "document_name": "280.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "280.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.28861785897763853,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T22:50:46.782+08:00"
+                }
+            ],
+            "chunk_id": "54c03336-341f-421b-a788-1e6988c3a9eb",
+            "chunk_type": "paragraph",
+            "content": "# 280\r\n\r\n## 内容\r\n\r\n阀门要求\r\n阀门材质为炮铜（gun metal）（TNB规范要求）\r\n所有阀门应有开关位置显示（“CLOSE/OPEN”字样,不接受ON/OFF），闸阀有限位装置；根据阀位图编号，所有阀门制作不锈钢编号牌子；\r\n取油样阀是2个25的波纹管截止阀；\r\n除片散和导油管处采用蝶阀外其余均要采用闸阀（注意：如果片散挂主体采用闸阀）\r\n\r\n\r\n## 解决措施\r\n\r\n按技术协议执行\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n投标、报审、采购、总装、油箱\r\n\r\n\r\n## 参考项目\r\n\r\n50888、50823\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 用于\r\n\r\n马来西亚\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-08-04",
+            "create_time": "2026-12-16T20:41:29.316+08:00",
+            "document_id": "482f8036-81ea-4ef9-a593-e323f06a2f05",
+            "document_name": "280.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":54,\"col\":10,\"offset\":386}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "54c03336-341f-421b-a788-1e6988c3a9eb",
+                "title": "280.md",
+                "tokens": 296,
+                "word_count": 386
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.4245943223027048,
+            "retrieval_score": 0.6476662,
+            "update_time": "2026-12-16T20:41:29.316+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "f385def0-66bd-4cf3-8aef-1079a0b2d223",
+                    "chunk_type": "custom_sentence",
+                    "content": "部分产品要求本体油管的油流方向应有标识, 影响的图纸部件, 油箱、总装\n部分产品要求本体油管的油流方向应有标识, 来源, 09-24 生产号140906ABC，国网湖北省淝河变设联会会议纪要及配置更改请示报告",
+                    "create_time": "2026-12-16T23:43:05.498+08:00",
+                    "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+                    "document_name": "629.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "629.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.41454855115866635,
+                    "retrieval_score": 12.559103,
+                    "update_time": "2026-12-16T23:43:05.498+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "11e34171-2016-424a-bd3c-8c4abc33d5c8",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网湖北省, 用于, 部分产品要求本体油管的油流方向应有标识的解决措施\n国家电网湖北省, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T23:43:05.498+08:00",
+                    "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+                    "document_name": "629.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "629.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.41376321322507104,
+                    "retrieval_score": 15.185913,
+                    "update_time": "2026-12-16T23:43:05.498+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "24c92e65-67cd-47dc-b0c0-9cc0a36b2533",
+                    "chunk_type": "custom_sentence",
+                    "content": "国家电网湖北省, 创建时间, 2022-07-23\n部分产品要求本体油管的油流方向应有标识, 参考项目, 21029",
+                    "create_time": "2026-12-16T23:43:05.498+08:00",
+                    "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+                    "document_name": "629.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "629.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.40853548943088713,
+                    "retrieval_score": 13.544055,
+                    "update_time": "2026-12-16T23:43:05.498+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "2a7ffd5f-6060-4d31-abe0-f299f04d17d7",
+                    "chunk_type": "sentence",
+                    "content": "# 629\r\n\r\n## 内容\r\n\r\n部分产品要求本体油管的油流方向应有标识\r\n\r\n\r\n## 解决措施\r\n\r\n油箱、总装体现\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n油箱、总装\r\n\r\n\r\n## 参考项目\r\n\r\n21029\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n09-24 生产号140906ABC,国网湖北省淝河变设联会会议纪要及配置更改请示报告\r\n\r\n\r\n## 用于\r\n\r\n国家电网湖北省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:14.964+08:00",
+                    "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+                    "document_name": "629.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "629.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.40771348329965257,
+                    "retrieval_score": 12.778484,
+                    "update_time": "2026-12-16T20:44:14.964+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "f184a690-c7e0-4840-a2d6-54e35df582d4",
+                    "chunk_type": "custom_sentence",
+                    "content": "部分产品要求本体油管的油流方向应有标识, 显示, false\n部分产品要求本体油管的油流方向应有标识, 有效, true",
+                    "create_time": "2026-12-16T23:43:05.498+08:00",
+                    "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+                    "document_name": "629.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "629.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.39405331270335264,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:05.498+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "32003e08-1945-4070-8265-458c86200553",
+                    "chunk_type": "custom_sentence",
+                    "content": "部分产品要求本体油管油流方向标识，涉及油箱、总装，欧阳斌2022-07-23创建。",
+                    "create_time": "2026-12-16T23:43:05.498+08:00",
+                    "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+                    "document_name": "629.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "short_summary",
+                        "title": "629.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.3486324866694274,
+                    "retrieval_score": 0,
+                    "update_time": "2026-12-16T23:43:05.498+08:00"
+                }
+            ],
+            "chunk_id": "ceb892f3-b34b-47c1-bdaf-93837156fdfb",
+            "chunk_type": "paragraph",
+            "content": "# 629\r\n\r\n## 内容\r\n\r\n部分产品要求本体油管的油流方向应有标识\r\n\r\n\r\n## 解决措施\r\n\r\n油箱、总装体现\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n油箱、总装\r\n\r\n\r\n## 参考项目\r\n\r\n21029\r\n\r\n\r\n## 显示\r\n\r\nfalse\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n09-24 生产号140906ABC,国网湖北省淝河变设联会会议纪要及配置更改请示报告\r\n\r\n\r\n## 用于\r\n\r\n国家电网湖北省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:14.964+08:00",
+            "document_id": "01031b33-e4ff-4d21-a1b4-164b3ad4f14d",
+            "document_name": "629.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":55,\"col\":10,\"offset\":290}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "ceb892f3-b34b-47c1-bdaf-93837156fdfb",
+                "title": "629.md",
+                "tokens": 223,
+                "word_count": 290
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.42440684727175193,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:14.964+08:00"
+        },
+        {
+            "children": [
+                {
+                    "children": [],
+                    "chunk_id": "c4bc108e-2bc7-4e27-81b2-4f8557590ca5",
+                    "chunk_type": "custom_sentence",
+                    "content": "要求, 用于, 国家电网福建省\n要求, 创建者, 欧阳斌",
+                    "create_time": "2026-12-16T22:22:17.7+08:00",
+                    "document_id": "872b2952-ce94-4083-8c09-3db472c0aaaf",
+                    "document_name": "705.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "spo",
+                        "title": "705.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.4309190349841292,
+                    "retrieval_score": 15.289972,
+                    "update_time": "2026-12-16T22:22:17.7+08:00"
+                },
+                {
+                    "children": [],
+                    "chunk_id": "781a254e-187a-4e1f-9a3e-79a3819bbac0",
+                    "chunk_type": "sentence",
+                    "content": "# 705\r\n\r\n## 内容\r\n\r\n厦门局：调压开关机构箱内应无面板或配灵活开启的面板，便于日常巡视和维护，文斌落实\r\n\r\n\r\n## 解决措施\r\n\r\n开关订单增加此要求\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n厦门局、泉州局会议纪要\r\n\r\n\r\n## 用于\r\n\r\n国家电网福建省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+                    "create_time": "2026-12-16T20:44:10.151+08:00",
+                    "document_id": "872b2952-ce94-4083-8c09-3db472c0aaaf",
+                    "document_name": "705.md",
+                    "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+                    "locations": {
+                        "box": [],
+                        "page_num": []
+                    },
+                    "meta": {
+                        "source": "",
+                        "title": "705.md"
+                    },
+                    "neighbour_chunks": null,
+                    "position": 0,
+                    "rank_score": 0.35892843428020926,
+                    "retrieval_score": 9.723917,
+                    "update_time": "2026-12-16T20:44:10.151+08:00"
+                }
+            ],
+            "chunk_id": "89bb9db0-d5d4-4db4-8a70-99ae5e242045",
+            "chunk_type": "paragraph",
+            "content": "# 705\r\n\r\n## 内容\r\n\r\n厦门局：调压开关机构箱内应无面板或配灵活开启的面板，便于日常巡视和维护，文斌落实\r\n\r\n\r\n## 解决措施\r\n\r\n开关订单增加此要求\r\n\r\n\r\n## 影响的图纸部件\r\n\r\n采购单\r\n\r\n\r\n## 显示\r\n\r\ntrue\r\n\r\n\r\n## 有效\r\n\r\ntrue\r\n\r\n\r\n## 来源\r\n\r\n厦门局、泉州局会议纪要\r\n\r\n\r\n## 用于\r\n\r\n国家电网福建省\r\n\r\n\r\n## 区域数\r\n\r\n1\r\n\r\n\r\n## 创建者\r\n\r\n欧阳斌\r\n\r\n\r\n## 创建时间\r\n\r\n2022-07-23",
+            "create_time": "2026-12-16T20:44:10.151+08:00",
+            "document_id": "872b2952-ce94-4083-8c09-3db472c0aaaf",
+            "document_name": "705.md",
+            "knowledgebase_id": "6979b680-175c-4d51-9cb1-c0db0d778598",
+            "locations": {
+                "box": [],
+                "page_num": null
+            },
+            "meta": {
+                "chart_img_key_id": "",
+                "coord": "{\"offset_box\":{\"start\":{\"line\":1,\"col\":1,\"offset\":1},\"end\":{\"line\":50,\"col\":10,\"offset\":256}},\"page_num\":null,\"parent_list\":[],\"parent_last\":-1}",
+                "left_neighbors": [],
+                "page_nums": [],
+                "para_format": "markdown",
+                "para_type": "text",
+                "position": 1,
+                "right_neighbors": [],
+                "segment_id": "89bb9db0-d5d4-4db4-8a70-99ae5e242045",
+                "title": "705.md",
+                "tokens": 196,
+                "word_count": 256
+            },
+            "neighbour_chunks": null,
+            "position": 1,
+            "rank_score": 0.42155952194057733,
+            "retrieval_score": 0,
+            "update_time": "2026-12-16T20:44:10.151+08:00"
+        }
+    ],
+    "total_count": 20
+}

@@ -51,10 +51,12 @@ try {
     const common = { ...citation('same', '检修作业规范.pdf'), citationId, chunkId: 'target-chunk', content: '命中的切片原文。', tables: [], images: [] };
     const earliest = citation('old', '首轮现场记录.pdf');
     window.requests = [];
+    let selected = false;
     window.fetch = async (_url, options) => {
       const { endpoint, args } = JSON.parse(options.body);
       window.requests.push({ endpoint, args });
-      if (endpoint === 'selection') return Response.json({ ok: true, value: { selected: false } });
+      if (endpoint === 'select') selected = args.selected;
+      if (endpoint === 'selection' || endpoint === 'select') return Response.json({ ok: true, value: { selected } });
       if (endpoint === 'snapshot') {
         if (args.snapshotId === 'denied') return Response.json({ ok: false, error: { message: '权限已变更' } });
         const citations = args.snapshotId === 'earliest' ? [common, earliest] : args.snapshotId === 'empty' ? [] : [common];
@@ -66,20 +68,22 @@ try {
       if (endpoint === 'library-preview-result') return Response.json({ ok: true, value: { recorded: true } });
       throw new Error(endpoint);
     };
-    let entry, dock, tail;
+    let entry, dock, accessory, tail, knowledgeCommand;
     plugin.apply({
       effect: callback => callback(),
-      commandUi: { register() {} },
+      commandUi: { register(command) { knowledgeCommand = command; } },
       uiConversation: { events: { register() {} } },
       sessions: { binding: sessionId => ({ sessionId, session, eventSource }) },
       slots: { inject: (_name, callback) => callback(), register(spec, component) {
         if (spec.name === 'conversation.view') entry = { spec, component };
         if (spec.name === 'conversation.input.dock') dock = { spec, component };
+        if (spec.name === 'conversation.input.accessory') accessory = { spec, component };
         if (spec.name === 'conversation.chat.turnTail') tail = { spec, component };
       } }
     });
     const injected = entry.spec.inject('session-1');
     const dockProps = dock.spec.inject('session-1');
+    const accessoryProps = accessory.spec.inject('session-1');
     function App() {
       const [chat, setChat] = React.useState(false);
       const content = chat
@@ -91,10 +95,22 @@ try {
         : E(entry.component, { ...injected, openView(id, focus) { window.jump = [id, focus]; setChat(true); } });
       return E(React.Fragment, null,
         E('div', { 'data-slot': 'conversation.session' }, E('div', { 'data-slot': 'conversation.view' }, content)),
-        E('div', { 'data-composer-seat': '' }, E(dock.component, dockProps)));
+        E('div', { 'data-composer-seat': '' },
+          E(dock.component, dockProps),
+          E('div', { 'aria-label': '输入框' },
+            E(accessory.component, accessoryProps),
+            E('textarea', { 'aria-label': '问题草稿', defaultValue: '青海省的产品有什么要求？' }),
+            E('button', { type: 'button', onClick: () => knowledgeCommand.ui.run({ sessionId: 'session-1' }) }, knowledgeCommand.label()))));
     }
     ReactDOM.createRoot(document.getElementById('app')).render(E(App));
   });
+  const composer = page.getByLabel('输入框', { exact: true });
+  await composer.getByRole('button', { name: '公司知识库', exact: true }).click();
+  await composer.getByText('/公司知识库', { exact: true }).waitFor();
+  assert.equal(await page.getByText('/公司知识库', { exact: true }).count(), 1);
+  assert.equal(await composer.getByRole('textbox', { name: '问题草稿' }).inputValue(), '青海省的产品有什么要求？');
+  await composer.getByRole('button', { name: '取消公司知识库' }).click();
+  await composer.getByText('/公司知识库', { exact: true }).waitFor({ state: 'detached' });
   const common = page.getByRole('button', { name: '检修作业规范.pdf' });
   await page.getByRole('button', { name: '首轮现场记录.pdf' }).waitFor();
   assert.equal(await common.count(), 1);
@@ -128,5 +144,5 @@ try {
   assert.equal(await page.evaluate(() => window.nativeFileOpened), undefined);
   assert.equal(await page.evaluate(() => window.pages), 2);
   assert.deepEqual(errors, []);
-  console.log('Chrome 验证通过：历史翻页、权限校验、补充来源、正文精确定位切片、查看原文和轮次跳转。');
+  console.log('Chrome 验证通过：输入框内选择和取消、历史翻页、权限校验、补充来源、正文切片定位、原文和轮次跳转。');
 } finally { await browser.close(); }
