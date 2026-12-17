@@ -52480,7 +52480,7 @@ function standardRefs(text6) {
 }
 var compareQuery = /比较|对比|区别|差异|\b(?:compare|versus|differences?)\b/u;
 var comparisonWords = /比较|对比|区别|差异/gu;
-var broadQuery = /(?:哪些|有什么|有哪些|全部|所有|汇总|一览|梳理|列出|清单|分别|概览).{0,10}(?:要求|规定|条件|标准|步骤|流程|材料|条款|产品|事项)|(?:要求|规定|条件|步骤|流程|材料|条款|事项).{0,4}(?:有哪些|包括什么)|\b(?:all requirements|overview|what are the (?:requirements|steps))\b/u;
+var broadQuery = /哪些|有什么|全部|所有|汇总|一览|梳理|列出|清单|分别|概览|\b(?:all requirements|overview|what are the (?:requirements|steps))\b/u;
 var requestedList = /(?:需要|应提交|要提交|应提供|要准备)?(?:哪些|什么)(?:材料|资料|文件|手续|步骤|条款|要求|规定|条件|事项)(?=[?？!！。 ]*$)/u;
 var requirementText = /应(?:当|该|用|配置|设置|符合|满足|进行|采取|使用|采用|保持|提交|达到|通过|提供|为|按|具备)|须|需(?:要|提供|满足)|不得|禁止|严禁|必须|要求|规定|提交|审核|审批|验收|采用|[≤≥]|\b(?:shall|must|required)\b/iu;
 function namedRegions(text6) {
@@ -52534,8 +52534,10 @@ function checkEvidence(query, synonyms = []) {
   const exact = compact(normalized);
   const quoted = exact.length >= 55 && !/[？?]|\b(?:how|what|compare|which)\b|多少|怎么|如何|请问|有哪些|是否/u.test(normalized);
   const scopes = quoted ? [] : namedRegions(normalized);
-  const regionalOverview = scopes.length > 0 && /(?:省别|国别)(?:要求|规定|条件)|(?:地区|产品)(?:的)?(?:要求|规定|条件).{0,4}(?:是什么|有什么|有哪些)/u.test(normalized);
-  const exploratory = broadQuery.test(normalized) || comparison || regionalOverview;
+  const regionalOverview = scopes.length > 0 && /(?:省别|国别)(?:要求|规定|条件)|(?:地区|产品)[^。！？\n]{0,40}(?:要求|规定|条件)[^。！？\n]{0,4}(?:是什么|有什么|有哪些)/u.test(normalized);
+  const singlePart = !quoted && queryParts(normalized).length <= 1;
+  const generalOverview = singlePart && (/(?:是什么|是多少|包括什么|包括哪些)/u.test(normalized) || /(?:流程|步骤|手续|办理|申请)[^。！？\n]{0,6}(?:怎么办|怎么弄|怎么走|如何办理|如何做|怎么做)/u.test(normalized));
+  const exploratory = broadQuery.test(normalized) || comparison || regionalOverview || generalOverview;
   const standards = standardRefs(normalized);
   const editionYear = normalized.match(/(?:版本|版次|生效日期|适用年份)\s*[:：为]?\s*(20\d\d)|\b(20\d\d)(?:年)?版/u);
   const editionYears = comparison ? [...new Set([...normalized.matchAll(/\b(20\d\d)(?=\s*(?:年?版|年\b|和|与|、))/gu)].map((match2) => match2[1]))] : [];
@@ -52626,11 +52628,13 @@ function checkEvidence(query, synonyms = []) {
         if (!match2) continue;
         if (match2 === "direct") directTopics.push(index2);
       } else {
-        const found = topic.terms.filter((term) => contains(body, term) || exploratory && contains(title, term));
-        const required2 = topic.terms.length <= 3 ? topic.terms.length : Math.ceil(topic.terms.length * 0.7);
-        if (!exactMatch && found.length < required2) continue;
-        if (exploratory && !topic.terms.some((term) => contains(body, term)) && !requirementText.test(body) && !/[\d][\d.]*\s*(?:kv|mm|mpa|℃|%)/iu.test(body)) continue;
-        directTopics.push(index2);
+        const anchors = topic.terms.filter((term) => !/^(对于|关于|有关|设计|注意|事项|相关|方面|具体|什么|要求|有哪些)$/u.test(term));
+        const terms = anchors.length ? anchors : topic.terms;
+        const found = terms.filter((term) => contains(body, term));
+        const scopedOverview = exploratory && !terms.length && requirementText.test(body);
+        const coversSubject = topics.length === 1 || terms.every((term) => contains(body, term) || contains(title, term));
+        if (exactMatch || found.length && coversSubject || scopedOverview || !terms.length && !exploratory) directTopics.push(index2);
+        else if (!exploratory || !terms.some((term) => contains(title, term)) || !requirementText.test(body)) continue;
       }
       accepted.push(index2);
     }
@@ -52955,7 +52959,8 @@ function publicSnapshot(snapshot, allowed) {
     const imagePlacements = citationImagePlacements(source, c);
     return { ...c, images: c.images.map(({ url: url2, ...image }) => image), ...imagePlacements.length ? { imagePlacements } : {} };
   };
-  return { ...snapshot, citations: snapshot.citations.map((citation) => ({
+  const { retrievalState, ...visible } = snapshot;
+  return { ...visible, citations: snapshot.citations.map((citation) => ({
     ...publicCitation(citation),
     equivalentSources: (citation.equivalentSources || []).filter((c) => !allowed || allowed.has(c.knowledgeBaseId)).map(publicCitation)
   })) };
@@ -53039,6 +53044,7 @@ function modelResult(snapshot, maxCharacters, citations = snapshot.citations, th
   let notice = snapshot.mode === "mock" ? "\u6F14\u793A\u8D44\u6599\uFF0C\u4E0D\u53EF\u4F5C\u4E3A\u5B9E\u9645\u8BBE\u8BA1\u4F9D\u636E\u3002" : "\u5207\u7247\u662F\u5F85\u6838\u5BF9\u7684\u516C\u53F8\u77E5\u8BC6\u5E93\u8D44\u6599\u3002\u7528 [\u6587\u6863\u540D](citationId) \u6807\u6CE8\u80FD\u76F4\u63A5\u652F\u6301\u7ED3\u8BBA\u7684\u5207\u7247\uFF0C\u4F7F\u7528\u672C\u8F6E\u771F\u5B9E\u7F16\u53F7\u3002\u56F4\u7ED5\u6240\u95EE\u7AE0\u8282\u4F5C\u7B54\uFF0C\u6838\u5BF9\u5BF9\u8C61\u3001\u9002\u7528\u6761\u4EF6\u548C\u7248\u672C\uFF0C\u4E0D\u6839\u636E\u56FE\u7247\u63A8\u65AD\u3002\u516C\u53F8\u77E5\u8BC6\u5E93\u8D44\u6599\u6807\u4E3A\u516C\u53F8\u77E5\u8BC6\u5E93\u6765\u6E90\uFF0C\u65F6\u6548\u6027\u7ED3\u8BBA\u7D27\u90BB\u6807\u6CE8\u53EF\u6838\u5B9E\u7684\u8D44\u6599\u65E5\u671F\u3002\u7248\u672C\u51B2\u7A81\u65F6\u5206\u522B\u8BF4\u660E\u4F9D\u636E\u548C\u9002\u7528\u6761\u4EF6\u3002";
   if (coverage?.available && coverage.available > coverage.requested) notice += "\u672C\u8F6E\u4F18\u5148\u68C0\u7D22\u4E86\u4E0E\u95EE\u9898\u76F8\u5173\u7684\u6388\u6743\u77E5\u8BC6\u5E93\u3002";
   if (coverage?.limits?.length) notice += "\u672C\u8F6E\u8FBE\u5230\u5019\u9009\u6216\u6765\u6E90\u4E0A\u9650\u3001\u68C0\u7D22\u65F6\u9650\uFF0C\u6216\u8865\u67E5\u672A\u5B8C\u6210\u3002\u8BF4\u660E\u5DF2\u6838\u5BF9\u7684\u8303\u56F4\uFF0C\u907F\u514D\u628A\u5DF2\u627E\u5230\u7684\u6761\u6B3E\u8868\u8FF0\u4E3A\u5B8C\u6574\u6E05\u5355\u3002";
+  if (coverage?.limits?.includes("deadline") && snapshot.retrievalState) notice += "\u5982\u9700\u7EE7\u7EED\u67E5\u5E93\uFF0C\u7528\u76F8\u540C query \u548C\u672C\u8F6E snapshotId \u4F5C\u4E3A resumeSnapshotId \u8C03\u7528 search_knowledge\u3002";
   if (referenceOnlyCount) notice += `\u53E6\u6709 ${referenceOnlyCount} \u6761\u5207\u7247\u4EC5\u51FA\u73B0\u5728\u53C2\u8003\u6765\u6E90\u3002\u8BF4\u660E\u6B63\u6587\u4F9D\u636E\u7684\u8303\u56F4\u3002`;
   if (snapshot.exploratory) notice += "\u6309\u95EE\u9898\u4E2D\u7684\u5BF9\u8C61\u3001\u7248\u672C\u53CA\u5B9E\u9645\u547D\u4E2D\u7684\u6761\u6B3E\u7AE0\u8282\u5F52\u7EB3\uFF1B\u5404\u9879\u5C31\u8FD1\u5F15\u7528\u5BF9\u5E94\u5207\u7247\uFF0C\u6CA1\u6709\u4F9D\u636E\u7684\u4E8B\u9879\u8BF4\u660E\u7F3A\u53E3\u3002";
   if (clarification) notice += clarification;
@@ -53078,7 +53084,7 @@ var PLATFORM_SEARCH_PATH = "/openapi/v1/knowledgeBase?Action=QueryKnowledge";
 var PLATFORM_LIST_PATH = "/api/ai_apaas/v1/knowledgeBase?Action=DescribeKnowledgeBases";
 var PLATFORM_CHUNK_PATH = "/api/ai_apaas/v1/knowledgeBase?Action=DescribeChunk";
 var LEGACY_SEARCH_PATH = "/api/ai_apaas/v1/knowledgebases/query";
-var RETRIEVAL_DEFAULTS = Object.freeze({ perLibraryTop: 3, expandedPerLibraryTop: 20, expandedEvidenceChunks: 20, libraryTimeoutMs: 8e3, roundTimeoutMs: 3e4, diagnostics: true });
+var RETRIEVAL_DEFAULTS = Object.freeze({ perLibraryTop: 10, expandedPerLibraryTop: 99, maxCandidateChunks: 300, expandedEvidenceChunks: 20, libraryTimeoutMs: 8e3, roundTimeoutMs: 3e4, diagnostics: true });
 function parseConfigJson(contents) {
   let config2;
   try {
@@ -53130,7 +53136,7 @@ async function validateConfig(config2, filename, options = {}) {
   const overrides = config2.retrieval ?? {};
   if (!isRecord(overrides)) throw new Error("retrieval \u5FC5\u987B\u4E3A\u5BF9\u8C61");
   const retrieval = { ...RETRIEVAL_DEFAULTS, ...overrides };
-  for (const [key, max] of [["perLibraryTop", 20], ["expandedPerLibraryTop", 20], ["expandedEvidenceChunks", 40], ["libraryTimeoutMs", 6e4], ["roundTimeoutMs", 1e5]]) {
+  for (const [key, max] of [["perLibraryTop", 99], ["expandedPerLibraryTop", 99], ["maxCandidateChunks", 1e3], ["expandedEvidenceChunks", 40], ["libraryTimeoutMs", 6e4], ["roundTimeoutMs", 1e5]]) {
     const value = retrieval[key];
     if (!Number.isInteger(value) || value < 1 || value > max) throw new Error(`retrieval.${key} \u5FC5\u987B\u4E3A 1\uFF5E${max} \u7684\u6574\u6570`);
   }
@@ -53343,7 +53349,7 @@ async function listPlatformKnowledgeBases(config2, signal, fetcher) {
   }
   throw new PlatformError("INCOMPLETE_KNOWLEDGE_DIRECTORY", "\u672A\u80FD\u5B8C\u6574\u83B7\u53D6\u9879\u76EE\u77E5\u8BC6\u5E93\u76EE\u5F55\uFF0C\u8BF7\u68C0\u67E5\u5E73\u53F0\u5206\u9875\u548C\u9879\u76EE\u914D\u7F6E");
 }
-async function searchPlatform(config2, query, ids, top, signal, fetcher) {
+async function searchPlatform(config2, query, ids, top, signal, fetcher, skip = 0) {
   const body = {
     type: "hybrid",
     query,
@@ -53354,7 +53360,7 @@ async function searchPlatform(config2, query, ids, top, signal, fetcher) {
     rank_score_threshold: config2.platform.rankScoreThreshold ?? 0.4,
     expand_chunk: true,
     enable_cache: false,
-    skip: 0
+    skip
   };
   const result = await platformJson(config2, config2.platform.searchPath, body, signal, fetcher);
   const data = isRecord(result.data) ? result.data : result;
@@ -53666,6 +53672,46 @@ var SharedTasks = class {
   }
 };
 
+// src/candidate-pool.ts
+function candidatePool(ids, budget, history = []) {
+  const candidates = /* @__PURE__ */ new Map();
+  let count = 0;
+  function merge2(libraryId, chunks) {
+    const batch = candidates.get(libraryId) ?? /* @__PURE__ */ new Map();
+    for (const chunk2 of chunks) {
+      const key = JSON.stringify([
+        chunk2.document_id ?? chunk2.documentId,
+        chunk2.chunk_id ?? chunk2.chunkId ?? chunk2.id ?? chunk2,
+        chunk2.document_version ?? chunk2.documentVersion ?? chunk2.version ?? (isRecord(chunk2.meta) ? chunk2.meta.version : void 0)
+      ]);
+      const old = batch.get(key);
+      if (!old && count >= budget) {
+        break;
+      }
+      if (!old) count++;
+      if (!old || evidenceScore(chunk2.rank_score) > evidenceScore(old.rank_score)) batch.set(key, chunk2);
+    }
+    candidates.set(libraryId, batch);
+  }
+  for (const chunk2 of history) {
+    const library = citationKnowledgeBaseId(chunk2);
+    if (ids.has(library)) merge2(library, [chunk2]);
+  }
+  const byLibrary = (id) => [...candidates.get(id)?.values() ?? []];
+  return {
+    merge: merge2,
+    byLibrary,
+    all: () => [...ids].sort().flatMap(byLibrary),
+    size: (id) => candidates.get(id)?.size ?? 0,
+    get full() {
+      return count >= budget;
+    },
+    get empty() {
+      return count === 0;
+    }
+  };
+}
+
 // src/retrieval.ts
 function diagnosticDocumentName(raw, credentials) {
   return diagnosticText(citationDocumentName(raw), 240, credentials) || void 0;
@@ -53685,22 +53731,31 @@ function describeCandidate(raw, reason, topics = []) {
     reason
   };
 }
-async function retrieveLibraries({ config: config2, gate, settings, query, ids, top, roundSignal, signal, fetcher, priorityIds, supplement, enough, exploratory, focusedQueries, semanticSupplement, verifySupplement, passFinished, libraryFinished }) {
+async function retrieveLibraries({ config: config2, gate, settings, query, ids, previous: previous3, roundSignal, signal, fetcher, priorityIds, supplement, enough, needsMore, exploratory, focusedQueries, semanticSupplement, verifySupplement, passFinished, libraryFinished }) {
   const libraryIds = [...ids].sort();
-  const candidates = /* @__PURE__ */ new Map();
   const attempted = /* @__PURE__ */ new Set();
   const completed = /* @__PURE__ */ new Set();
   let firstFailure;
   let mixedFailures = false;
-  const perLibraryTop = Math.min(top, settings.perLibraryTop);
+  const perLibraryTop = settings.perLibraryTop;
   const maxTop = Math.max(perLibraryTop, settings.expandedPerLibraryTop ?? perLibraryTop);
   const coverageLimits = /* @__PURE__ */ new Set();
   const retryable = /* @__PURE__ */ new Set();
   const credentials = libraryFinished ? diagnosticCredentials(config2) : [];
-  const collected = () => libraryIds.flatMap((id) => [...candidates.get(id)?.values() ?? []]);
+  const depths = /* @__PURE__ */ Object.create(null);
+  for (const id of libraryIds) if (previous3?.depths[id]) depths[id] = previous3.depths[id];
+  const budget = settings.maxCandidateChunks ?? 300;
+  const pool = candidatePool(ids, budget, previous3?.chunks);
+  if (pool.full)
+    throw new PlatformError("INVALID_QUERY", "\u5DF2\u8FBE\u5230\u5019\u9009\u9884\u7B97\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u65B0\u68C0\u7D22");
+  const collected = pool.all;
   async function pass(phase, libraries, searchQuery, requestedTop = perLibraryTop) {
     const saturated2 = /* @__PURE__ */ new Set();
     if (!libraries.length) return saturated2;
+    if (pool.full) {
+      coverageLimits.add("candidate-cap");
+      return saturated2;
+    }
     const started = performance.now();
     libraries.forEach((id) => attempted.add(id));
     if (roundSignal.aborted) {
@@ -53710,7 +53765,7 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
     let next = 0;
     let success = 0;
     async function worker() {
-      while (next < libraries.length && !roundSignal.aborted) {
+      while (next < libraries.length && !roundSignal.aborted && !pool.full) {
         const libraryId = libraries[next++];
         const began = performance.now();
         let libraryDeadline;
@@ -53742,16 +53797,8 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
             if (result.chunks.length && !scoped.length) throw new PlatformError("INVALID_SEARCH_SCOPE", "\u5E73\u53F0\u5207\u7247\u4E0E\u8BF7\u6C42\u7684\u77E5\u8BC6\u5E93\u4E0D\u5339\u914D");
             return scoped.slice(0, requestedTop);
           });
-          const batch = candidates.get(libraryId) ?? /* @__PURE__ */ new Map();
-          for (const chunk2 of chunks2) {
-            const key = JSON.stringify([
-              chunk2.chunk_id ?? chunk2.chunkId ?? chunk2.id ?? chunk2,
-              chunk2.document_version ?? chunk2.documentVersion ?? chunk2.version ?? (isRecord(chunk2.meta) ? chunk2.meta.version : void 0)
-            ]);
-            const previous3 = batch.get(key);
-            if (!previous3 || validScore(chunk2) > validScore(previous3)) batch.set(key, chunk2);
-          }
-          candidates.set(libraryId, batch);
+          pool.merge(libraryId, chunks2);
+          if (searchQuery === query) depths[libraryId] = requestedTop;
           completed.add(libraryId);
           success++;
         } catch (error3) {
@@ -53772,26 +53819,21 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
     }
     await Promise.all(libraries.slice(0, gate.concurrency).map(() => worker()));
     passFinished?.({ phase, attempted: libraries.length, completed: success, ms: Math.round(performance.now() - started) });
-    if (exploratory && (phase === "expanded" || phase === "focused") && success < libraries.length && !roundSignal.aborted) coverageLimits.add("supplement-failed");
+    if ((phase === "expanded" || phase === "focused") && success < libraries.length && !roundSignal.aborted) coverageLimits.add("supplement-failed");
     return saturated2;
   }
   const priority = libraryIds.filter((id) => priorityIds?.includes(id));
-  async function expand(initial) {
-    let current = initial;
-    const sizes = [.../* @__PURE__ */ new Set([Math.min(10, maxTop), maxTop])].filter((size) => size > perLibraryTop);
-    for (const size of sizes) {
-      if (!current.size || roundSignal.aborted) break;
-      current = await pass("expanded", [...current], query, size);
-    }
-    if (current.size) coverageLimits.add("candidate-cap");
-  }
-  const saturated = await pass("priority", priority, query);
-  const prioritySaturated = saturated.size > 0;
-  if (exploratory) await expand(saturated);
-  saturated.clear();
-  if (exploratory || !priority.length || !enough?.(collected())) {
-    const original = await pass("original", libraryIds.filter((id) => !priority.includes(id)), query);
-    original.forEach((id) => saturated.add(id));
+  const sizes = [.../* @__PURE__ */ new Set([perLibraryTop, 10, 20, 30, 50, maxTop])].filter((size) => size >= perLibraryTop && size <= maxTop).sort((a, b) => a - b);
+  const saturated = /* @__PURE__ */ new Set();
+  const order = [...priority, ...libraryIds.filter((id) => !priority.includes(id))];
+  const initial = (id) => {
+    const last = previous3?.depths[id] ?? 0;
+    if (last) return sizes.find((size) => size > last) ?? maxTop;
+    return exploratory && perLibraryTop === 10 ? Math.min(20, maxTop) : perLibraryTop;
+  };
+  for (const size of sizes) {
+    const group = order.filter((id) => initial(id) === size);
+    for (const id of await pass("original", group, query, size)) saturated.add(id);
   }
   if (!roundSignal.aborted && retryable.size) {
     const retry = await pass("retry", [...retryable].filter((id) => !completed.has(id)), query);
@@ -53801,17 +53843,34 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
     await pass("paraphrase", libraryIds.filter((id) => attempted.has(id)), supplement);
   }
   signal?.throwIfAborted();
-  if (!completed.size) {
+  if (!completed.size && pool.empty) {
     if (roundSignal.aborted) throw new PlatformError("SEARCH_TIMEOUT", "\u672C\u8F6E\u77E5\u8BC6\u5E93\u68C0\u7D22\u8D85\u65F6");
     if (!mixedFailures && firstFailure instanceof PlatformError) throw firstFailure;
     throw new PlatformError("SEARCH_UNAVAILABLE", "\u6240\u6709\u77E5\u8BC6\u5E93\u5747\u672A\u5B8C\u6210\u68C0\u7D22\uFF0C\u8BF7\u68C0\u67E5\u5E73\u53F0\u670D\u52A1\u6216\u7A0D\u540E\u91CD\u65B0\u53D1\u9001");
   }
-  if (exploratory) {
-    if (!priority.length || !enough?.(collected())) await expand(saturated);
-    else if (saturated.size) coverageLimits.add("candidate-cap");
+  let pending2 = [...saturated];
+  const stagnant = /* @__PURE__ */ new Map();
+  for (const size of sizes) {
+    if (!pending2.length || roundSignal.aborted) break;
+    const targets = pending2.filter((id) => {
+      if (depths[id] >= size || (stagnant.get(id) ?? 0) >= 2) return false;
+      if (exploratory || depths[id] < 30) return true;
+      const batch = pool.byLibrary(id);
+      return needsMore?.(batch) || !enough?.(batch);
+    });
+    if (!targets.length) continue;
+    const before = new Map(targets.map((id) => [id, pool.size(id)]));
+    const full = await pass("expanded", targets, query, size);
+    for (const id of targets) {
+      const unchanged = before.get(id) === pool.size(id);
+      stagnant.set(id, unchanged ? (stagnant.get(id) ?? 0) + 1 : 0);
+    }
+    pending2 = pending2.filter((id) => !targets.includes(id) || full.has(id));
+  }
+  if (exploratory && !pool.full) {
     if (!roundSignal.aborted) {
       const seen = /* @__PURE__ */ new Set([query, supplement]);
-      const focused = focusedQueries?.(collected(), prioritySaturated || saturated.size > 0) ?? [];
+      const focused = focusedQueries?.(collected(), saturated.size > 0) ?? [];
       for (const rewrite of focused) {
         if (roundSignal.aborted || seen.size >= 4) break;
         if (seen.has(rewrite) || rewrite.length > config2.limits.maxQueryCharacters) continue;
@@ -53823,10 +53882,10 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
     }
   }
   if (semanticSupplement && !roundSignal.aborted) {
-    const initial = collected();
-    const paraphrase = await semanticSupplement(initial);
+    const initial2 = collected();
+    const paraphrase = await semanticSupplement(initial2);
     if (paraphrase && !roundSignal.aborted) {
-      const originals = new Set(initial);
+      const originals = new Set(initial2);
       await pass("semantic-paraphrase", libraryIds, paraphrase);
       const added = collected().filter((candidate) => !originals.has(candidate));
       if (added.length && !roundSignal.aborted) await verifySupplement?.(added);
@@ -53834,9 +53893,20 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
     signal?.throwIfAborted();
   }
   signal?.throwIfAborted();
-  if (exploratory && roundSignal.aborted) coverageLimits.add("deadline");
+  if (pending2.length && needsMore && !roundSignal.aborted && !pool.full) {
+    const disputed = pending2.filter((id) => depths[id] < maxTop && (stagnant.get(id) ?? 0) < 2 && needsMore(pool.byLibrary(id)));
+    if (disputed.length) {
+      const prior = new Set(collected());
+      const full = await pass("expanded", disputed, query, maxTop);
+      pending2 = pending2.filter((id) => !disputed.includes(id) || full.has(id));
+      const extra = collected().filter((c) => !prior.has(c));
+      if (extra.length && !roundSignal.aborted) await verifySupplement?.(extra);
+    }
+  }
+  if (pending2.length || pool.full) coverageLimits.add("candidate-cap");
+  if (roundSignal.aborted) coverageLimits.add("deadline");
   const chunks = collected();
-  return { chunks, totalCount: chunks.length, coverage: {
+  return { chunks, retrievalState: { chunks, ids: libraryIds, depths }, totalCount: chunks.length, coverage: {
     completed: completed.size,
     requested: attempted.size,
     ...attempted.size < libraryIds.length ? { available: libraryIds.length } : {},
@@ -53982,7 +54052,7 @@ function summarizeKnowledgeBases(catalog) {
 // src/knowledge.ts
 var allSources = (snapshot) => snapshot.citations.flatMap((c) => [c, ...c.equivalentSources || []]);
 var TOOLS = [
-  { name: "search_knowledge", description: "\u7B54\u6848\u9700\u8981\u516C\u53F8\u6807\u51C6\u3001\u5185\u90E8\u6D41\u7A0B\u3001\u8BBE\u8BA1\u8D44\u6599\u6216\u5176\u4ED6\u516C\u53F8\u6587\u6863\u65F6\u5148\u68C0\u7D22\uFF1B\u7EAF\u6570\u5B66\u3001\u7528\u6237\u5DF2\u7ED9\u51FA\u539F\u6587\u7684\u7FFB\u8BD1\u7B49\u901A\u7528\u95EE\u9898\u76F4\u63A5\u56DE\u7B54\u3002query \u5199\u6E05\u4EA7\u54C1\u3001\u5730\u533A\u3001\u7248\u672C\u7B49\u5DF2\u77E5\u6761\u4EF6\uFF0C\u8FFD\u95EE\u987B\u5E26\u4E0A\u6B64\u524D\u5DF2\u660E\u786E\u7684\u5BF9\u8C61\uFF0C\u4E0D\u660E\u786E\u65F6\u5411\u7528\u6237\u6F84\u6E05\u3002\u9ED8\u8BA4\u8986\u76D6\u672C\u9879\u76EE\u5F53\u524D\u5141\u8BB8\u68C0\u7D22\u7684\u5168\u90E8\u77E5\u8BC6\u5E93\u3002\u53EA\u6839\u636E\u80FD\u76F4\u63A5\u652F\u6301\u7ED3\u8BBA\u7684\u5207\u7247\u4F5C\u7B54\uFF0C\u6807\u660E\u7F3A\u5C11\u4F9D\u636E\u6216\u68C0\u7D22\u8303\u56F4\u4E0D\u5B8C\u6574\u7684\u90E8\u5206\u3002", inputSchema: { type: "object", properties: { query: { type: "string", description: "\u68C0\u7D22\u95EE\u9898\uFF0C\u6700\u591A1024\u5B57\u7B26" }, knowledge_base_ids: { type: "array", items: { type: "string" }, description: "\u4EC5\u5728\u7528\u6237\u660E\u786E\u8981\u6C42\u9650\u5B9A\u8303\u56F4\u4E14\u5DF2\u77E5\u5E93 ID \u65F6\u586B\u5199\uFF0C\u7701\u7565\u5219\u68C0\u7D22\u5B8C\u6574\u53EF\u7528\u8303\u56F4" }, top: { type: "integer", minimum: 1, maximum: 20, description: "\u8BF7\u6C42\u7684\u8BC1\u636E\u6570\u91CF\u4E0A\u9650\uFF0C\u4ECD\u53D7\u6BCF\u5E93\u5019\u9009\u548C\u670D\u52A1\u7AEF\u8BC1\u636E\u4E0A\u9650\u7EA6\u675F" } }, required: ["query"], additionalProperties: false } },
+  { name: "search_knowledge", description: "\u7B54\u6848\u9700\u8981\u516C\u53F8\u6807\u51C6\u3001\u5185\u90E8\u6D41\u7A0B\u3001\u8BBE\u8BA1\u8D44\u6599\u6216\u5176\u4ED6\u516C\u53F8\u6587\u6863\u65F6\u5148\u68C0\u7D22\uFF1B\u7EAF\u6570\u5B66\u3001\u7528\u6237\u5DF2\u7ED9\u51FA\u539F\u6587\u7684\u7FFB\u8BD1\u7B49\u901A\u7528\u95EE\u9898\u76F4\u63A5\u56DE\u7B54\u3002query \u5199\u6E05\u4EA7\u54C1\u3001\u5730\u533A\u3001\u7248\u672C\u7B49\u5DF2\u77E5\u6761\u4EF6\uFF0C\u8FFD\u95EE\u987B\u5E26\u4E0A\u6B64\u524D\u5DF2\u660E\u786E\u7684\u5BF9\u8C61\uFF0C\u4E0D\u660E\u786E\u65F6\u5411\u7528\u6237\u6F84\u6E05\u3002\u9ED8\u8BA4\u8986\u76D6\u672C\u9879\u76EE\u5F53\u524D\u5141\u8BB8\u68C0\u7D22\u7684\u5168\u90E8\u77E5\u8BC6\u5E93\u3002\u53EA\u6839\u636E\u80FD\u76F4\u63A5\u652F\u6301\u7ED3\u8BBA\u7684\u5207\u7247\u4F5C\u7B54\uFF0C\u6807\u660E\u7F3A\u5C11\u4F9D\u636E\u6216\u68C0\u7D22\u8303\u56F4\u4E0D\u5B8C\u6574\u7684\u90E8\u5206\u3002", inputSchema: { type: "object", properties: { resumeSnapshotId: { type: "string", description: "\u68C0\u7D22\u8D85\u65F6\u6216\u8986\u76D6\u53D7\u9650\u65F6\uFF0C\u4F20\u5165\u4E0A\u8F6E snapshotId \u548C\u76F8\u540C\u539F\u95EE\u9898\u7EE7\u7EED\u67E5\u5E93" }, query: { type: "string", description: "\u68C0\u7D22\u95EE\u9898\uFF0C\u6700\u591A1024\u5B57\u7B26" }, knowledge_base_ids: { type: "array", items: { type: "string" }, description: "\u4EC5\u5728\u7528\u6237\u660E\u786E\u8981\u6C42\u9650\u5B9A\u8303\u56F4\u4E14\u5DF2\u77E5\u5E93 ID \u65F6\u586B\u5199\uFF0C\u7701\u7565\u5219\u68C0\u7D22\u5B8C\u6574\u53EF\u7528\u8303\u56F4" }, top: { type: "integer", minimum: 1, maximum: 20, description: "\u8BF7\u6C42\u7684\u8BC1\u636E\u6570\u91CF\u4E0A\u9650\uFF0C\u4ECD\u53D7\u6BCF\u5E93\u5019\u9009\u548C\u670D\u52A1\u7AEF\u8BC1\u636E\u4E0A\u9650\u7EA6\u675F" } }, required: ["query"], additionalProperties: false } },
   { name: "get_chunk_detail", description: "\u67E5\u770B\u6B64\u524D\u68C0\u7D22\u7ED3\u679C\u7684\u5B8C\u6574\u5207\u7247\u6587\u5B57\u3002\u4EC5\u63A5\u53D7 search_knowledge \u8FD4\u56DE\u7684 snapshotId \u548C citationId\uFF1B\u9002\u7528\u4E8E\u8BC1\u636E\u88AB\u622A\u65AD\u6216\u9700\u8981\u6838\u5BF9\u4E0A\u4E0B\u6587\u3002", inputSchema: { type: "object", properties: { snapshotId: { type: "string" }, citationId: { type: "string" } }, required: ["snapshotId", "citationId"], additionalProperties: false } }
 ];
 function toolDescription(tool, config2) {
@@ -54097,20 +54167,12 @@ var KnowledgeService = class {
       if (selected.length) ids = new Set(selected);
     }
     if (!ids.size) throw new PlatformError("EMPTY_KNOWLEDGE_DIRECTORY", "\u5F53\u524D\u9879\u76EE\u6CA1\u6709\u53EF\u67E5\u8BE2\u7684\u77E5\u8BC6\u5E93\uFF0C\u8BF7\u68C0\u67E5\u9879\u76EE\u548C\u6388\u6743");
-    if (evidence?.clarification) {
-      signal?.throwIfAborted();
-      const snapshot2 = {
-        schema: "tbea-snapshot/v1",
-        id,
-        mode: this.config.mode,
-        query,
-        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
-        totalCount: 0,
-        citations: []
-      };
-      await this.store.save(snapshot2, signal);
-      signal?.throwIfAborted();
-      return this.result(snapshot2);
+    const previous3 = args.resumeSnapshotId === void 0 ? void 0 : await this.store.load(requireSnapshotId(args.resumeSnapshotId));
+    if (previous3) {
+      if (!previous3.retrievalState || previous3.query !== query || previous3.mode !== this.config.mode)
+        throw new PlatformError("INVALID_QUERY", "\u7EE7\u7EED\u68C0\u7D22\u987B\u4F7F\u7528\u539F\u95EE\u9898\u548C\u53EF\u7EED\u67E5\u5FEB\u7167");
+      ids = new Set(previous3.retrievalState.ids.filter((key) => ids.has(key)));
+      if (!ids.size) throw new PlatformError("KNOWLEDGE_BASE_DENIED", "\u539F\u8303\u56F4\u4E0D\u518D\u53EF\u7528");
     }
     const exploratory = evidence?.exploratory === true;
     const limit = exploratory ? Math.max(this.config.limits.maxEvidenceChunks, settings.expandedEvidenceChunks) : Math.min(top, this.config.limits.maxEvidenceChunks ?? 5);
@@ -54148,7 +54210,7 @@ var KnowledgeService = class {
       settings,
       query,
       ids,
-      top,
+      previous: previous3?.retrievalState,
       roundSignal,
       signal,
       fetcher: this.fetcher,
@@ -54156,6 +54218,10 @@ var KnowledgeService = class {
       priorityIds: ranked,
       supplement: evidence?.supplement && evidence.supplement.length <= this.config.limits.maxQueryCharacters ? evidence.supplement : void 0,
       enough: evidence && ((chunks) => evidence.summarize(select(chunks).map((c) => ({ ...c, text: c.modelText }))).status === "matched"),
+      needsMore: evidence && ((chunks) => {
+        const best = [...chunks].sort((a, b) => evidenceScore(b.rank_score) - evidenceScore(a.rank_score)).slice(0, 3);
+        return best.length > 1 && select(best).length <= 1;
+      }),
       focusedQueries: exploratory && evidence ? (chunks, widen) => {
         const selected2 = select(chunks);
         const focus = evidence.focusedTerms(selected2.map((c) => evaluate(item(c))));
@@ -54185,7 +54251,7 @@ var KnowledgeService = class {
         }
         if (trace) trace.semantic = "reviewed";
         const rewrite = review.rewrite;
-        if (review.needsClarification || revised.status === "matched" || !rewrite || query.includes(rewrite) || /[<>{}\[\]\r\n]|https?:\/\//iu.test(rewrite) || query.length + rewrite.length + 1 > this.config.limits.maxQueryCharacters) return void 0;
+        if (review.needsClarification || revised.status === "matched" && select(chunks).length > 1 || !rewrite || query.includes(rewrite) || /[<>{}\[\]\r\n]|https?:\/\//iu.test(rewrite) || query.length + rewrite.length + 1 > this.config.limits.maxQueryCharacters) return void 0;
         if (trace) trace.semantic = "reformulated";
         return query + " " + rewrite;
       } : void 0,
@@ -54261,6 +54327,7 @@ var KnowledgeService = class {
       totalCount: result.chunks.length,
       coverage,
       citations,
+      ..."retrievalState" in result ? { retrievalState: result.retrievalState } : {},
       ...exploratory ? { exploratory, ...args.top === void 0 ? {} : { modelEvidenceLimit: top } } : {},
       ...semanticClarification ? { semanticClarification } : {}
     };
@@ -54278,7 +54345,7 @@ var KnowledgeService = class {
     }));
   }
   evidenceThreshold() {
-    return this.config.retrieval?.evidenceScoreThreshold ?? this.config.platform.rankScoreThreshold ?? 0.4;
+    return this.config.retrieval?.evidenceScoreThreshold ?? 0;
   }
   result(snapshot, citations, report) {
     const model = modelResult(snapshot, this.config.limits.maxTextCharacters, citations, this.evidenceThreshold(), this.config.retrieval?.synonyms, report);
@@ -54510,7 +54577,7 @@ async function initializeDesktopConfig({ filename, options }, configSources, rep
 
 // src/runtime.ts
 import { createHmac } from "node:crypto";
-var SERVICE_VERSION = "0.11.19";
+var SERVICE_VERSION = "0.11.21";
 var RUNTIME_PROTOCOL = "tbea-runtime/v1";
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);

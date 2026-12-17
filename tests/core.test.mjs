@@ -85,7 +85,7 @@ test('正式检索读取完整分页、逐库发送 ID 与重排模型、过滤�
       return Response.json({ total: available.length, data: [{ id, name: id }] });
     }
     if (action === 'DescribeChunk') return Response.json({ id: body.chunkId, knowledgeBaseId: body.knowledgeBaseId, content: '设计标准正文详情' });
-    return Response.json({ total_count: 3, chunks: [
+    return Response.json({ total_count: body.knowledgebase_ids.includes('book-a') ? 2 : 1, chunks: [
       { knowledgebase_id: 'book-a', chunk_id: 'weak', content: '弱匹配', rank_score: 0.2 },
       { knowledgebase_id: 'book-b', chunk_id: 'strong', content: '设计标准正文', rank_score: 0.6 },
       { knowledgebase_id: 'book-a', chunk_id: 'more', content: '另一条设计标准正文', rank_score: 0.5 },
@@ -102,7 +102,7 @@ test('正式检索读取完整分页、逐库发送 ID 与重排模型、过滤�
   assert.equal(requests[2].path, '/openapi/v1/knowledgeBase');
   assert.deepEqual(requests.slice(2).map(call => call.body.knowledgebase_ids), [['book-a'], ['book-b']]);
   assert.equal(requests[2].body.rerankModelName, 'bce-reranker-base-v1');
-  assert.equal(requests[2].body.top, 3);
+  assert.equal(requests[2].body.top, 10);
   assert.deepEqual(view.coverage, { completed: 2, requested: 2 });
   assert.equal(model.hitCount, 1);
   assert.equal(model.citations[0].chunkId, 'strong');

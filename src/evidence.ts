@@ -202,7 +202,7 @@ export type EvidenceDecision = { topics: number[]; directTopics: number[]; quali
 
 const compareQuery = /比较|对比|区别|差异|\b(?:compare|versus|differences?)\b/u;
 const comparisonWords = /比较|对比|区别|差异/gu;
-const broadQuery = /(?:哪些|有什么|有哪些|全部|所有|汇总|一览|梳理|列出|清单|分别|概览).{0,10}(?:要求|规定|条件|标准|步骤|流程|材料|条款|产品|事项)|(?:要求|规定|条件|步骤|流程|材料|条款|事项).{0,4}(?:有哪些|包括什么)|\b(?:all requirements|overview|what are the (?:requirements|steps))\b/u;
+const broadQuery = /哪些|有什么|全部|所有|汇总|一览|梳理|列出|清单|分别|概览|\b(?:all requirements|overview|what are the (?:requirements|steps))\b/u;
 const requestedList = /(?:需要|应提交|要提交|应提供|要准备)?(?:哪些|什么)(?:材料|资料|文件|手续|步骤|条款|要求|规定|条件|事项)(?=[?？!！。 ]*$)/u;
 export const requirementText = /应(?:当|该|用|配置|设置|符合|满足|进行|采取|使用|采用|保持|提交|达到|通过|提供|为|按|具备)|须|需(?:要|提供|满足)|不得|禁止|严禁|必须|要求|规定|提交|审核|审批|验收|采用|[≤≥]|\b(?:shall|must|required)\b/iu;
 
@@ -260,8 +260,12 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
   const exact = compact(normalized);
   const quoted = exact.length >= 55 && !/[？?]|\b(?:how|what|compare|which)\b|多少|怎么|如何|请问|有哪些|是否/u.test(normalized);
   const scopes = quoted ? [] : namedRegions(normalized);
-  const regionalOverview = scopes.length > 0 && /(?:省别|国别)(?:要求|规定|条件)|(?:地区|产品)(?:的)?(?:要求|规定|条件).{0,4}(?:是什么|有什么|有哪些)/u.test(normalized);
-  const exploratory = broadQuery.test(normalized) || comparison || regionalOverview;
+  const regionalOverview = scopes.length > 0 && /(?:省别|国别)(?:要求|规定|条件)|(?:地区|产品)[^。！？\n]{0,40}(?:要求|规定|条件)[^。！？\n]{0,4}(?:是什么|有什么|有哪些)/u.test(normalized);
+  const singlePart = !quoted && queryParts(normalized).length <= 1;
+  const generalOverview = singlePart && (
+    /(?:是什么|是多少|包括什么|包括哪些)/u.test(normalized)
+    || /(?:流程|步骤|手续|办理|申请)[^。！？\n]{0,6}(?:怎么办|怎么弄|怎么走|如何办理|如何做|怎么做)/u.test(normalized));
+  const exploratory = broadQuery.test(normalized) || comparison || regionalOverview || generalOverview;
   const standards = standardRefs(normalized);
   const editionYear = normalized.match(/(?:版本|版次|生效日期|适用年份)\s*[:：为]?\s*(20\d\d)|\b(20\d\d)(?:年)?版/u);
   const editionYears = comparison ? [...new Set([...normalized.matchAll(/\b(20\d\d)(?=\s*(?:年?版|年\b|和|与|、))/gu)].map(match => match[1]))] : [];
@@ -354,11 +358,14 @@ export function checkEvidence(query: string, synonyms: readonly EvidenceSynonym[
         if (!match) continue;
         if (match === 'direct') directTopics.push(index);
       } else {
-        const found = topic.terms.filter(term => contains(body, term) || (exploratory && contains(title, term)));
-        const required = topic.terms.length <= 3 ? topic.terms.length : Math.ceil(topic.terms.length * 0.7);
-        if (!exactMatch && found.length < required) continue;
-        if (exploratory && !topic.terms.some(term => contains(body, term)) && !requirementText.test(body) && !/[\d][\d.]*\s*(?:kv|mm|mpa|℃|%)/iu.test(body)) continue;
-        directTopics.push(index);
+        // 提问措辞不应成为技术条款的必备词。地区、版本和标准约束由 compatible 校验。
+        const anchors = topic.terms.filter(term => !/^(对于|关于|有关|设计|注意|事项|相关|方面|具体|什么|要求|有哪些)$/u.test(term));
+        const terms = anchors.length ? anchors : topic.terms;
+        const found = terms.filter(term => contains(body, term));
+        const scopedOverview = exploratory && !terms.length && requirementText.test(body);
+        const coversSubject = topics.length === 1 || terms.every(term => contains(body, term) || contains(title, term));
+        if (exactMatch || (found.length && coversSubject) || scopedOverview || (!terms.length && !exploratory)) directTopics.push(index);
+        else if (!exploratory || !terms.some(term => contains(title, term)) || !requirementText.test(body)) continue;
       }
       accepted.push(index);
     }

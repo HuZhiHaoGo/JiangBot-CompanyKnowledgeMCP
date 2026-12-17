@@ -34,6 +34,7 @@ export interface PlatformConfig {
 }
 
 export interface RetrievalConfig {
+  maxCandidateChunks?: number;
   perLibraryTop: number;
   expandedPerLibraryTop?: number;
   expandedEvidenceChunks?: number;
@@ -152,6 +153,7 @@ export interface Snapshot {
   createdAt: string;
   totalCount: number | string;
   coverage?: Coverage;
+  retrievalState?: { ids: string[]; chunks: JsonRecord[]; depths: Record<string, number> };
   retrievalSkipped?: boolean;
   semanticClarification?: boolean;
   exploratory?: boolean;
@@ -164,7 +166,7 @@ export type PublicCitation = Omit<Citation, 'source' | 'modelText' | 'images' | 
   imagePlacements?: CitationImagePlacement[];
 };
 
-export type PublicSnapshot = Omit<Snapshot, 'citations'> & {
+export type PublicSnapshot = Omit<Snapshot, 'citations' | 'retrievalState'> & {
   citations: (PublicCitation & { equivalentSources: PublicCitation[] })[];
 };
 

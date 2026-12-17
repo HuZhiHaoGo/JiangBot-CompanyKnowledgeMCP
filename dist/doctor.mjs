@@ -7379,7 +7379,7 @@ var PLATFORM_SEARCH_PATH = "/openapi/v1/knowledgeBase?Action=QueryKnowledge";
 var PLATFORM_LIST_PATH = "/api/ai_apaas/v1/knowledgeBase?Action=DescribeKnowledgeBases";
 var PLATFORM_CHUNK_PATH = "/api/ai_apaas/v1/knowledgeBase?Action=DescribeChunk";
 var LEGACY_SEARCH_PATH = "/api/ai_apaas/v1/knowledgebases/query";
-var RETRIEVAL_DEFAULTS = Object.freeze({ perLibraryTop: 3, expandedPerLibraryTop: 20, expandedEvidenceChunks: 20, libraryTimeoutMs: 8e3, roundTimeoutMs: 3e4, diagnostics: true });
+var RETRIEVAL_DEFAULTS = Object.freeze({ perLibraryTop: 10, expandedPerLibraryTop: 99, maxCandidateChunks: 300, expandedEvidenceChunks: 20, libraryTimeoutMs: 8e3, roundTimeoutMs: 3e4, diagnostics: true });
 function parseConfigJson(contents) {
   let config2;
   try {
@@ -7431,7 +7431,7 @@ async function validateConfig(config2, filename, options = {}) {
   const overrides = config2.retrieval ?? {};
   if (!isRecord(overrides)) throw new Error("retrieval \u5FC5\u987B\u4E3A\u5BF9\u8C61");
   const retrieval = { ...RETRIEVAL_DEFAULTS, ...overrides };
-  for (const [key, max] of [["perLibraryTop", 20], ["expandedPerLibraryTop", 20], ["expandedEvidenceChunks", 40], ["libraryTimeoutMs", 6e4], ["roundTimeoutMs", 1e5]]) {
+  for (const [key, max] of [["perLibraryTop", 99], ["expandedPerLibraryTop", 99], ["maxCandidateChunks", 1e3], ["expandedEvidenceChunks", 40], ["libraryTimeoutMs", 6e4], ["roundTimeoutMs", 1e5]]) {
     const value = retrieval[key];
     if (!Number.isInteger(value) || value < 1 || value > max) throw new Error(`retrieval.${key} \u5FC5\u987B\u4E3A 1\uFF5E${max} \u7684\u6574\u6570`);
   }
@@ -7583,7 +7583,7 @@ function diagnosticFilename(config2) {
 
 // src/runtime.ts
 import { createHmac } from "node:crypto";
-var SERVICE_VERSION = "0.11.19";
+var SERVICE_VERSION = "0.11.21";
 var RUNTIME_PROTOCOL = "tbea-runtime/v1";
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);

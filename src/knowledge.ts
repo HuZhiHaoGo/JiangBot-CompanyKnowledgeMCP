@@ -56,7 +56,7 @@ export interface KnowledgeResult {
 }
 
 export const TOOLS = [
-  { name: 'search_knowledge', description: '答案需要公司标准、内部流程、设计资料或其他公司文档时先检索；纯数学、用户已给出原文的翻译等通用问题直接回答。query 写清产品、地区、版本等已知条件，追问须带上此前已明确的对象，不明确时向用户澄清。默认覆盖本项目当前允许检索的全部知识库。只根据能直接支持结论的切片作答，标明缺少依据或检索范围不完整的部分。', inputSchema: { type: 'object', properties: { query: { type: 'string', description: '检索问题，最多1024字符' }, knowledge_base_ids: { type: 'array', items: { type: 'string' }, description: '仅在用户明确要求限定范围且已知库 ID 时填写，省略则检索完整可用范围' }, top: { type: 'integer', minimum: 1, maximum: 20, description: '请求的证据数量上限，仍受每库候选和服务端证据上限约束' } }, required: ['query'], additionalProperties: false } },
+  { name: 'search_knowledge', description: '答案需要公司标准、内部流程、设计资料或其他公司文档时先检索；纯数学、用户已给出原文的翻译等通用问题直接回答。query 写清产品、地区、版本等已知条件，追问须带上此前已明确的对象，不明确时向用户澄清。默认覆盖本项目当前允许检索的全部知识库。只根据能直接支持结论的切片作答，标明缺少依据或检索范围不完整的部分。', inputSchema: { type: 'object', properties: { resumeSnapshotId: { type: 'string', description: '检索超时或覆盖受限时，传入上轮 snapshotId 和相同原问题继续查库' }, query: { type: 'string', description: '检索问题，最多1024字符' }, knowledge_base_ids: { type: 'array', items: { type: 'string' }, description: '仅在用户明确要求限定范围且已知库 ID 时填写，省略则检索完整可用范围' }, top: { type: 'integer', minimum: 1, maximum: 20, description: '请求的证据数量上限，仍受每库候选和服务端证据上限约束' } }, required: ['query'], additionalProperties: false } },
   { name: 'get_chunk_detail', description: '查看此前检索结果的完整切片文字。仅接受 search_knowledge 返回的 snapshotId 和 citationId；适用于证据被截断或需要核对上下文。', inputSchema: { type: 'object', properties: { snapshotId: { type: 'string' }, citationId: { type: 'string' } }, required: ['snapshotId', 'citationId'], additionalProperties: false } },
 ] satisfies Tool[];
 
@@ -173,13 +173,12 @@ export class KnowledgeService {
       if (selected.length) ids = new Set(selected);
     }
     if (!ids.size) throw new PlatformError('EMPTY_KNOWLEDGE_DIRECTORY', '当前项目没有可查询的知识库，请检查项目和授权');
-    if (evidence?.clarification) {
-      signal?.throwIfAborted();
-      const snapshot: Snapshot = { schema: 'tbea-snapshot/v1', id, mode: this.config.mode, query,
-        createdAt: new Date().toISOString(), totalCount: 0, citations: [] };
-      await this.store.save(snapshot, signal);
-      signal?.throwIfAborted();
-      return this.result(snapshot);
+    const previous = args.resumeSnapshotId === undefined ? undefined : await this.store.load(requireSnapshotId(args.resumeSnapshotId));
+    if (previous) {
+      if (!previous.retrievalState || previous.query !== query || previous.mode !== this.config.mode)
+        throw new PlatformError('INVALID_QUERY', '继续检索须使用原问题和可续查快照');
+      ids = new Set(previous.retrievalState.ids.filter(key => ids.has(key)));
+      if (!ids.size) throw new PlatformError('KNOWLEDGE_BASE_DENIED', '原范围不再可用');
     }
     const exploratory = evidence?.exploratory === true;
     const limit = exploratory ? Math.max(this.config.limits.maxEvidenceChunks, settings.expandedEvidenceChunks)
@@ -216,10 +215,15 @@ export class KnowledgeService {
     const result = this.config.mode === 'mock'
       ? { chunks: query.includes('无结果') ? [] : mockChunks([...ids]), coverage: undefined }
       : await retrieveLibraries({
-        config: this.config, gate: this.searchGate, settings, query, ids, top, roundSignal, signal, fetcher: this.fetcher, exploratory,
+        config: this.config, gate: this.searchGate, settings, query, ids, previous: previous?.retrievalState, roundSignal, signal, fetcher: this.fetcher, exploratory,
         priorityIds: ranked,
         supplement: evidence?.supplement && evidence.supplement.length <= this.config.limits.maxQueryCharacters ? evidence.supplement : undefined,
         enough: evidence && (chunks => evidence.summarize(select(chunks).map(c => ({ ...c, text: c.modelText }))).status === 'matched'),
+        needsMore: evidence && (chunks => {
+          // 单条回答不能代表已覆盖高分候选，尤其是规则或语义复核存在分歧时。
+          const best = [...chunks].sort((a, b) => evidenceScore(b.rank_score) - evidenceScore(a.rank_score)).slice(0, 3);
+          return best.length > 1 && select(best).length <= 1;
+        }),
         focusedQueries: exploratory && evidence ? (chunks, widen) => {
           const selected = select(chunks);
           const focus = evidence.focusedTerms(selected.map(c => evaluate(item(c))));
@@ -246,7 +250,7 @@ export class KnowledgeService {
           }
           if (trace) trace.semantic = 'reviewed';
           const rewrite = review.rewrite;
-          if (review.needsClarification || revised.status === 'matched' || !rewrite || query.includes(rewrite)
+          if (review.needsClarification || (revised.status === 'matched' && select(chunks).length > 1) || !rewrite || query.includes(rewrite)
               || /[<>{}\[\]\r\n]|https?:\/\//iu.test(rewrite) || query.length + rewrite.length + 1 > this.config.limits.maxQueryCharacters) return undefined;
           if (trace) trace.semantic = 'reformulated';
           return query + ' ' + rewrite;
@@ -305,7 +309,7 @@ export class KnowledgeService {
     const coverage = result.coverage;
     if (coverage && exploratory && sourceLimited) coverage.limits = [...(coverage.limits ?? []), 'source-cap'];
     const snapshot: Snapshot = { schema: 'tbea-snapshot/v1', id, mode: this.config.mode, query, createdAt: new Date().toISOString(), totalCount: result.chunks.length,
-      coverage, citations, ...(exploratory ? { exploratory, ...(args.top === undefined ? {} : { modelEvidenceLimit: top }) } : {}),
+      coverage, citations, ...("retrievalState" in result ? { retrievalState: result.retrievalState } : {}), ...(exploratory ? { exploratory, ...(args.top === undefined ? {} : { modelEvidenceLimit: top }) } : {}),
       ...(semanticClarification ? { semanticClarification } : {}) };
     signal?.throwIfAborted();
     await this.store.save(snapshot, signal);
@@ -316,7 +320,7 @@ export class KnowledgeService {
     }));
   }
   private evidenceThreshold() {
-    return this.config.retrieval?.evidenceScoreThreshold ?? this.config.platform.rankScoreThreshold ?? 0.4;
+    return this.config.retrieval?.evidenceScoreThreshold ?? 0;
   }
   private result(snapshot: Snapshot, citations?: readonly Citation[], report?: Parameters<typeof modelResult>[5]): KnowledgeResult {
     const model = modelResult(snapshot, this.config.limits.maxTextCharacters, citations, this.evidenceThreshold(), this.config.retrieval?.synonyms, report);

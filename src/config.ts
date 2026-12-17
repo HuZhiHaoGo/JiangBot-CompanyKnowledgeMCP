@@ -8,7 +8,7 @@ export const PLATFORM_SEARCH_PATH = '/openapi/v1/knowledgeBase?Action=QueryKnowl
 export const PLATFORM_LIST_PATH = '/api/ai_apaas/v1/knowledgeBase?Action=DescribeKnowledgeBases';
 export const PLATFORM_CHUNK_PATH = '/api/ai_apaas/v1/knowledgeBase?Action=DescribeChunk';
 const LEGACY_SEARCH_PATH = '/api/ai_apaas/v1/knowledgebases/query';
-export const RETRIEVAL_DEFAULTS = Object.freeze({ perLibraryTop: 3, expandedPerLibraryTop: 20, expandedEvidenceChunks: 20, libraryTimeoutMs: 8000, roundTimeoutMs: 30000, diagnostics: true });
+export const RETRIEVAL_DEFAULTS = Object.freeze({ perLibraryTop: 10, expandedPerLibraryTop: 99, maxCandidateChunks: 300, expandedEvidenceChunks: 20, libraryTimeoutMs: 8000, roundTimeoutMs: 30000, diagnostics: true });
 
 interface ConfigLocations {
   defaultDataDirectory?: string;
@@ -67,7 +67,7 @@ export async function validateConfig(config: Record<string, unknown>, filename: 
   const overrides = config.retrieval ?? {};
   if (!isRecord(overrides)) throw new Error('retrieval 必须为对象');
   const retrieval = { ...RETRIEVAL_DEFAULTS, ...overrides };
-  for (const [key, max] of [['perLibraryTop', 20], ['expandedPerLibraryTop', 20], ['expandedEvidenceChunks', 40], ['libraryTimeoutMs', 60000], ['roundTimeoutMs', 100000]] as const) {
+  for (const [key, max] of [['perLibraryTop', 99], ['expandedPerLibraryTop', 99], ['maxCandidateChunks', 1000], ['expandedEvidenceChunks', 40], ['libraryTimeoutMs', 60000], ['roundTimeoutMs', 100000]] as const) {
     const value = retrieval[key];
     if (!Number.isInteger(value) || value < 1 || value > max) throw new Error(`retrieval.${key} 必须为 1～${max} 的整数`);
   }

@@ -87,10 +87,10 @@ export async function listPlatformKnowledgeBases(config: ServiceConfig, signal?:
   throw new PlatformError('INCOMPLETE_KNOWLEDGE_DIRECTORY', '未能完整获取项目知识库目录，请检查平台分页和项目配置');
 }
 
-export async function searchPlatform(config: ServiceConfig, query: string, ids: string[], top: number, signal?: AbortSignal, fetcher?: Fetcher): Promise<{ chunks: unknown[]; totalCount: unknown }> {
+export async function searchPlatform(config: ServiceConfig, query: string, ids: string[], top: number, signal?: AbortSignal, fetcher?: Fetcher, skip = 0): Promise<{ chunks: unknown[]; totalCount: unknown }> {
   const body = { type: 'hybrid', query, knowledgebase_ids: ids, projectId: config.platform.projectId,
     rerankModelName: config.platform.rerankModelName, top, rank_score_threshold: config.platform.rankScoreThreshold ?? 0.4,
-    expand_chunk: true, enable_cache: false, skip: 0 };
+    expand_chunk: true, enable_cache: false, skip };
   const result = await platformJson(config, config.platform.searchPath, body, signal, fetcher);
   const data = isRecord(result.data) ? result.data : result;
   if (!Array.isArray(data.chunks)) throw new PlatformError('INVALID_SEARCH_RESPONSE', '检索响应缺少 chunks 数组，请核对接口路径');

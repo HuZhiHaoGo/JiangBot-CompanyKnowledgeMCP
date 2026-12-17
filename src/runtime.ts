@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto';
 import { isRecord } from './contracts.ts';
 import type { ServiceConfig } from './contracts.ts';
 import { RETRIEVAL_DEFAULTS } from './config.ts';
-export const SERVICE_VERSION = '0.11.19';
+export const SERVICE_VERSION = '0.11.21';
 export const RUNTIME_PROTOCOL = 'tbea-runtime/v1';
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical);

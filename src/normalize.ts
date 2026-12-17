@@ -188,7 +188,8 @@ export function publicSnapshot(snapshot: Snapshot, allowed?: ReadonlySet<string>
     const imagePlacements = citationImagePlacements(source, c);
     return { ...c, images: c.images.map(({ url, ...image }) => image), ...(imagePlacements.length ? { imagePlacements } : {}) };
   };
-  return { ...snapshot, citations: snapshot.citations.map(citation => ({
+  const { retrievalState, ...visible } = snapshot;
+  return { ...visible, citations: snapshot.citations.map(citation => ({
     ...publicCitation(citation),
     equivalentSources: (citation.equivalentSources || []).filter(c => !allowed || allowed.has(c.knowledgeBaseId)).map(publicCitation),
   })) };
@@ -272,6 +273,7 @@ export function modelResult(snapshot: Snapshot, maxCharacters: number, citations
   let notice = snapshot.mode === 'mock' ? '演示资料，不可作为实际设计依据。' : '切片是待核对的公司知识库资料。用 [文档名](citationId) 标注能直接支持结论的切片，使用本轮真实编号。围绕所问章节作答，核对对象、适用条件和版本，不根据图片推断。公司知识库资料标为公司知识库来源，时效性结论紧邻标注可核实的资料日期。版本冲突时分别说明依据和适用条件。';
   if (coverage?.available && coverage.available > coverage.requested) notice += '本轮优先检索了与问题相关的授权知识库。';
   if (coverage?.limits?.length) notice += '本轮达到候选或来源上限、检索时限，或补查未完成。说明已核对的范围，避免把已找到的条款表述为完整清单。';
+  if (coverage?.limits?.includes('deadline') && snapshot.retrievalState) notice += '如需继续查库，用相同 query 和本轮 snapshotId 作为 resumeSnapshotId 调用 search_knowledge。';
   if (referenceOnlyCount) notice += `另有 ${referenceOnlyCount} 条切片仅出现在参考来源。说明正文依据的范围。`;
   if (snapshot.exploratory) notice += '按问题中的对象、版本及实际命中的条款章节归纳；各项就近引用对应切片，没有依据的事项说明缺口。';
   if (clarification) notice += clarification;

@@ -11,7 +11,7 @@ import { PLATFORM_SEARCH_PATH, PLATFORM_CHUNK_PATH } from '../src/config.ts';
 const chunk = (libraryId, id, content, score, extra = {}) => ({
   knowledgebase_id: libraryId, chunk_id: id, document_name: '试点资料', content, rank_score: score, ...extra,
 });
-const response = (...chunks) => Response.json({ chunks, total_count: 99 });
+const response = (...chunks) => Response.json({ chunks, total_count: chunks.length });
 
 function fixture(libraries, fetcher, retrieval) {
   const config = {
@@ -207,7 +207,7 @@ test('现场 PLM 误召回回归，高分电力 PDF 被排除，直接证据先�
     chunk('mixed', 'create', '未创建配置型材料件。操作为创建配置型材料件，填写参数后发布。', 0.68, { document_name: '019_未创建配置型材料件.docx' }),
     chunk('other', 'foreign', '未授权的其他库切片。', 0.99),
     chunk('mixed', 'limit', '超出每库取数限制。', 0.91),
-  ), { perLibraryTop: 4 });
+  ), { perLibraryTop: 4, expandedPerLibraryTop: 4 });
   delete service.config.retrieval.diagnostics;
   service.config.diagnosticsDirectory = directory;
   const primary = await service.search({ query: '未创建配置型材料件，我该怎么办？' });
@@ -285,8 +285,8 @@ test('新授权制度库按主题优先查询，口语不足时补检，发票�
   requests.length = 0;
   const formal = await service.search({ query: '差旅费报销流程是什么？' });
   assert.deepEqual(formal.model.citations.map(item => item.chunkId), ['reimburse']);
-  assert.deepEqual(formal.view.coverage, { completed: 1, requested: 1, available: 3 });
-  assert.equal(requests.length, 1);
+  assert.deepEqual(formal.view.coverage, { completed: 3, requested: 3 });
+  assert.deepEqual([...new Set(requests.map(([id]) => id))].sort(), ['finance', 'rules', 'standards']);
   requests.length = 0;
   const colloquial = await service.search({ query: '出差回来怎么报账？' });
   assert.deepEqual(colloquial.model.citations.map(item => item.chunkId), ['reimburse']);
@@ -327,7 +327,7 @@ test('七库独立召回，库目录顺序改变后原文仍排第一，新授�
   const ids = ['travel', 'rules', 'plm', 'design', 'scans', 'book-custom', 'book-normal'];
   const requests = [];
   const { service } = fixture(ids, (_action, body) => {
-    assert.equal(body.top, 3);
+    assert.equal(body.top, 10);
     assert.equal(body.rerankModelName, 'bce-reranker-base-v1');
     assert.equal(body.knowledgebase_ids.length, 1);
     const [id] = body.knowledgebase_ids;
@@ -415,7 +415,7 @@ test('省级汇总按 3、10、20 扩大召回，保留后排条款并排除其�
   const { service } = fixture(['rules'], (_action, body) => {
     sizes.push(body.top);
     return Response.json({ chunks: rows.slice(0, body.top), total_count: rows.length });
-  });
+  }, { perLibraryTop: 3, expandedPerLibraryTop: 20 });
   const result = await service.search({ query: '青海省的产品有什么要求？' }, undefined, true);
   assert.deepEqual(sizes, [3, 10, 20]);
   assert.equal(result.model.totalCount, 12);
@@ -494,7 +494,7 @@ test('福建、江西和青海按实际适用范围查省别，优先扩查重�
       return Response.json({ chunks: chunks.slice(0, body.top), total_count: chunks.length });
     });
     const { model, view } = await service.search({ query });
-    assert.deepEqual(calls.slice(0, 2), [['prov', 3], ['prov', 10]]);
+    assert.deepEqual(calls.slice(0, 2), [['prov', 20], ['other', 20]]);
     assert.equal(secondaryCalls, 2);
     assert.deepEqual(view.coverage, { completed: 2, requested: 2 });
     assert.equal(view.candidateCount, 7);
@@ -515,7 +515,7 @@ test('江西原问题用平台真实 20 条切片完成整链：8 条进入快�
       calls.push({ library: body.knowledgebase_ids[0], top: body.top, query: body.query });
       if (body.knowledgebase_ids[0] !== 'prov') return Response.json({ chunks: [], total_count: 0 });
       return Response.json({ chunks: chunks.slice(0, body.top), total_count: chunks.length });
-    }, { perLibraryTop: 5, diagnostics: true });
+    }, { perLibraryTop: 5, expandedPerLibraryTop: 20, diagnostics: true });
   service.config.diagnosticsDirectory = directory;
   const { model, view } = await service.search({ query: '江西省的省别要求是什么？' });
   assert.equal(view.candidateCount, 20);
@@ -542,6 +542,59 @@ test('江西原问题用平台真实 20 条切片完成整链：8 条进入快�
   assert.ok(expanded.hits.every(hit => hit.chunkId));
 });
 
+test('湖南油箱要求扩查平台真实 20 条切片，保留后排湖南条款并排除储油柜与其他省份', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'tbea-hunan-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const chunks = JSON.parse(await fs.readFile(new URL('./fixtures/hunan-platform-chunks.json', import.meta.url), 'utf8')).chunks
+    .map(chunk => ({ ...chunk, knowledgebase_id: 'prov' }));
+  const expected = ['763.md', '771.md', '106.md'];
+  const calls = [];
+  const { service, snapshots } = fixture([{ id: 'prov', name: '005-国别省别' }, 'other-1', 'other-2', 'other-3', 'other-4'],
+    (_action, body) => {
+      calls.push({ library: body.knowledgebase_ids[0], top: body.top, query: body.query });
+      if (body.knowledgebase_ids[0] !== 'prov') return Response.json({ chunks: [], total_count: 0 });
+      return Response.json({ chunks: chunks.slice(0, body.top), total_count: chunks.length });
+    }, { perLibraryTop: 5, expandedPerLibraryTop: 20, diagnostics: true });
+  service.config.diagnosticsDirectory = directory;
+  const { model, view } = await service.search({ query: '湖南地区的油箱要求是什么？' });
+  assert.equal(view.candidateCount, 20);
+  assert.equal(view.count, 3);
+  assert.deepEqual(view.coverage, { completed: 5, requested: 5, limits: ['candidate-cap'] });
+  assert.equal(model.evidenceStatus, 'matched');
+  assert.deepEqual(model.citations.map(c => c.documentName), expected);
+  assert.ok(!model.citations.some(c => c.documentName === '757.md'), '储油柜条款不作为油箱要求');
+  const stored = snapshots.get(view.snapshotId);
+  assert.equal(stored.exploratory, true);
+  assert.deepEqual(stored.citations.map(c => c.documentName), expected);
+  assert.deepEqual(calls.filter(call => call.library === 'prov').map(call => call.top).slice(0, 3), [5, 10, 20]);
+  const trace = (await fs.readFile(path.join(directory, 'dsh-mcp-tbea-knowledge.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse)
+    .find(entry => entry.searchId === view.snapshotId);
+  assert.equal(trace.candidates.length, 20);
+  assert.ok(trace.candidates.every(c => c.chunkId));
+  assert.deepEqual(trace.candidates.filter(c => c.reason === 'kept-direct').map(c => c.documentName).sort(), [...expected].sort());
+  assert.deepEqual(trace.projection.filter(c => c.reason === 'sent').map(c => c.chunkId).sort(),
+    stored.citations.map(c => c.chunkId).sort());
+  const expanded = trace.libraries.find(library => library.phase === 'expanded' && library.requestedTop === 20 && library.returned === 20);
+  assert.equal(expanded.hits.length, 20);
+});
+
+test('非地区类的要求、流程和参数问题也按通用意图扩查并保留后排列', async () => {
+  const { service } = fixture(['design', 'finance', 'rules'], (_action, body) => {
+    const [id] = body.knowledgebase_ids;
+    if (id !== 'design') return response();
+    const rows = Array.from({ length: 8 }, (_, index) => chunk('design', `clause-${index + 1}`,
+      `变压器验收要求、流程、技术参数、试验项目和制度见第 ${index + 1} 项。`, 0.9 - index / 100, { document_name: '变压器验收规范.md' }));
+    return Response.json({ chunks: rows.slice(0, body.top), total_count: rows.length });
+  }, { perLibraryTop: 3 });
+  for (const query of ['变压器验收要求是什么？', '变压器验收流程是什么？', '变压器验收技术参数是什么？', '变压器验收项目有哪些？', '变压器验收制度是什么？', '变压器验收技术参数是多少？']) {
+    const { model, view } = await service.search({ query });
+    assert.equal(view.candidateCount, 8);
+    assert.equal(model.evidenceStatus, 'matched');
+    assert.equal(model.hitCount, 8);
+    assert.equal(model.citations.at(-1).chunkId, 'clause-8');
+  }
+});
+
 test('核对标准编号并阻止详情刷新绕过证据筛选', async () => {
   const { service } = fixture(['design'], (action) => {
     if (action === 'DescribeChunk') return Response.json({ id: 'standard', knowledgeBaseId: 'design', content: '费用报销流程。' });
@@ -557,6 +610,43 @@ test('核对标准编号并阻止详情刷新绕过证据筛选', async () => {
   assert.equal(detail.model.evidenceStatus, 'none');
   assert.deepEqual(detail.model.citations, []);
   assert.equal((await service.snapshot(view.snapshotId)).citations[0].content, '费用报销流程。', '界面仍可检查平台返回的详情');
+});
+
+test('湖北三种问法保留油箱相关措施，原始候选禁止通过公开快照泄露', async () => {
+  const rows = ['湖北', '湖南'].map(name => chunk('rules', name,
+    '事故排油管应有向下弯头\n## 影响的图纸部件\n油箱、总装\n## 用于\n国家电网' + name + '省', 0.39));
+  const { service, snapshots } = fixture(['rules'], () => response(...rows));
+  for (const query of ['湖北省对于油箱设计的要求是什么？', '湖北省油箱设计要求是什么？', '湖北省油箱要求是什么？']) {
+    const { model } = await service.search({ query });
+    assert.deepEqual(model.citations.map(c => c.chunkId), ['湖北']);
+    assert.equal(snapshots.get(model.snapshotId).retrievalState.chunks.length, 2);
+    assert.ok(!('retrievalState' in await service.snapshot(model.snapshotId)));
+  }
+});
+
+test('前三条只有一条相关时继续扩查到 99，模型 top 独立，续查校验问题与授权', async () => {
+  const rows = Array.from({ length: 100 }, (_, i) =>
+    chunk('rules', String(i), i === 0 || i === 97 ? '油箱底板' + i : '其他内容', 0.9 - i / 1000));
+  const sizes = [];
+  const libs = ['rules'];
+  const { service } = fixture(libs, (_, body) => {
+    sizes.push(body.top);
+    return response(...rows.slice(0, body.top));
+  });
+  const query = '油箱';
+  const { model } = await service.search({ query, top: 1 });
+  assert.deepEqual(sizes, [10, 20, 30, 50, 99]);
+  assert.equal(model.hitCount, 1);
+  assert.equal(model.totalCount, 99);
+  assert.ok(model.coverage.limits.includes('candidate-cap'));
+  const resumeSnapshotId = model.snapshotId;
+  await assert.rejects(service.search({ query: '其他', resumeSnapshotId }), { code: 'INVALID_QUERY' });
+  const resumed = await service.search({ query, resumeSnapshotId });
+  assert.equal(resumed.model.totalCount, 99);
+  assert.equal(resumed.model.hitCount, 2);
+  libs[0] = 'another';
+  service.directory.expiresAt = 0;
+  await assert.rejects(service.search({ query, resumeSnapshotId }), { code: 'KNOWLEDGE_BASE_DENIED' });
 });
 
 test('明显的独立算术误调用不发平台请求，手动查库仍真正调用平台', async () => {
@@ -633,14 +723,16 @@ test('整轮到期时返回已完成部分，用户主动停止时不落检索�
   const waiting = new Promise(resolve => { started = resolve; });
   const { service, snapshots } = fixture(['a', 'b', 'c'], async (_action, body, signal) => {
     const [id] = body.knowledgebase_ids;
+    if (resuming) return response(chunk(id, id, '核对图纸时检查' + id, 0.8));
     if (id === 'a' && body.query === '核对图纸') return response(chunk(id, 'a', '核对图纸时检查审批记录。', 0.8));
     if (body.query === '主动停止') started();
     await sleep(1000, undefined, { signal });
     return response();
   }, { libraryTimeoutMs: 70, roundTimeoutMs: 70 });
+  let resuming = false;
   const result = await service.search({ query: '核对图纸' });
   assert.equal(result.model.hitCount, 1);
-  assert.deepEqual(result.view.coverage, { completed: 1, requested: 3 });
+  assert.deepEqual(result.view.coverage, { completed: 1, requested: 3, limits: ['deadline'] });
   const controller = new AbortController();
   const running = service.search({ query: '主动停止' }, controller.signal);
   const rejected = assert.rejects(running, /用户停止/);
@@ -648,4 +740,9 @@ test('整轮到期时返回已完成部分，用户主动停止时不落检索�
   controller.abort(new Error('用户停止'));
   await rejected;
   assert.equal(snapshots.size, 1);
+  resuming = true;
+  service.config.retrieval.roundTimeoutMs = 2000;
+  const next = await service.search({ query: '核对图纸', resumeSnapshotId: result.model.snapshotId });
+  assert.equal(next.model.totalCount, 3);
+  assert.equal(snapshots.get(result.model.snapshotId).totalCount, 1);
 });
