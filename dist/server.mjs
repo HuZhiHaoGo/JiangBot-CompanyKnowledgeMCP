@@ -53383,7 +53383,7 @@ function evidenceExcerpt(citation, size) {
 function modelResult(snapshot, maxCharacters, citations = snapshot.citations, threshold = 0, synonyms, report) {
   let remaining = maxCharacters;
   const evidence = snapshot.mode === "live" && !snapshot.retrievalSkipped ? checkEvidence(snapshot.query, synonyms) : void 0;
-  const clarification = evidence?.clarification || (snapshot.semanticClarification ? "\u8BF7\u8865\u5145\u8981\u529E\u7406\u7684\u5177\u4F53\u4E8B\u9879\u3001\u5BF9\u8C61\u6216\u9002\u7528\u573A\u666F\u3002" : void 0);
+  const clarification = evidence?.clarification || (snapshot.semanticClarification ? "\u8BF7\u8865\u5145\u4F60\u60F3\u67E5\u8BE2\u7684\u5185\u5BB9\uFF0C\u4F8B\u5982\u4EA7\u54C1\u540D\u79F0\u3001\u5730\u533A\u6216\u4F7F\u7528\u573A\u666F\u3002" : void 0);
   const decisions = [];
   const assigned = snapshot.exploratory ? citations.slice(0, snapshot.modelEvidenceLimit) : citations;
   const budgets = snapshot.exploratory ? evidenceBudgets(assigned, maxCharacters) : void 0;
@@ -53880,6 +53880,7 @@ var SharedTasks = class {
 // src/candidate-pool.ts
 function candidatePool(ids, budget, history = []) {
   const candidates = /* @__PURE__ */ new Map();
+  const restored = /* @__PURE__ */ new WeakSet();
   let count = 0;
   function merge2(libraryId, chunks) {
     const batch = candidates.get(libraryId) ?? /* @__PURE__ */ new Map();
@@ -53894,18 +53895,21 @@ function candidatePool(ids, budget, history = []) {
         break;
       }
       if (!old) count++;
+      if (old && restored.has(old)) restored.add(chunk2);
       if (!old || evidenceScore(chunk2.rank_score) > evidenceScore(old.rank_score)) batch.set(key, chunk2);
     }
     candidates.set(libraryId, batch);
   }
   for (const chunk2 of history) {
     const library = citationKnowledgeBaseId(chunk2);
+    restored.add(chunk2);
     if (ids.has(library)) merge2(library, [chunk2]);
   }
   const byLibrary = (id) => [...candidates.get(id)?.values() ?? []];
   return {
     merge: merge2,
     byLibrary,
+    isNew: (chunk2) => !restored.has(chunk2),
     all: () => [...ids].sort().flatMap(byLibrary),
     size: (id) => candidates.get(id)?.size ?? 0,
     get full() {
@@ -53936,7 +53940,7 @@ function describeCandidate(raw, reason, topics = []) {
     reason
   };
 }
-async function retrieveLibraries({ config: config2, gate, settings, query, ids, previous: previous3, roundSignal, signal, fetcher, priorityIds, supplement, enough, needsMore, exploratory, focusedQueries, semanticSupplement, verifySupplement, passFinished, libraryFinished }) {
+async function retrieveLibraries({ config: config2, gate, settings, query, ids, previous: previous3, roundSignal, signal, fetcher, priorityIds, supplement, enough, needsMore, exploratory, focusedQueries, semanticSupplement, verifySupplement, passFinished, progress, record: record2, libraryFinished }) {
   const libraryIds = [...ids].sort();
   const attempted = /* @__PURE__ */ new Set();
   const completed = /* @__PURE__ */ new Set();
@@ -53961,6 +53965,7 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
       coverageLimits.add("candidate-cap");
       return saturated2;
     }
+    if (phase !== "original") progress?.("\u6B63\u5728\u67E5\u627E\u66F4\u591A\u8D44\u6599\u2026");
     const started = performance.now();
     libraries.forEach((id) => attempted.add(id));
     if (roundSignal.aborted) {
@@ -53973,6 +53978,9 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
       while (next < libraries.length && !roundSignal.aborted && !pool.full) {
         const libraryId = libraries[next++];
         const began = performance.now();
+        const before = pool.size(libraryId);
+        let returned = 0;
+        let failed;
         let libraryDeadline;
         const trace = libraryFinished && { phase, libraryId: diagnosticId(libraryId), requestedTop, ms: 0 };
         try {
@@ -53982,6 +53990,7 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
             librarySignal.throwIfAborted();
             const result = await searchPlatform(config2, searchQuery, [libraryId], requestedTop, librarySignal, fetcher);
             librarySignal.throwIfAborted();
+            returned = result.chunks.length;
             const scoped = result.chunks.filter((chunk2) => isRecord(chunk2) && citationKnowledgeBaseId(chunk2) === libraryId);
             const total = typeof result.totalCount === "number" ? result.totalCount : typeof result.totalCount === "string" && /^\d+$/u.test(result.totalCount) ? Number(result.totalCount) : NaN;
             if (scoped.length >= requestedTop || scoped.length > 0 && total > scoped.length) saturated2.add(libraryId);
@@ -54005,8 +54014,10 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
           pool.merge(libraryId, chunks2);
           if (searchQuery === query) depths[libraryId] = requestedTop;
           completed.add(libraryId);
+          if (phase === "original") progress?.("\u5DF2\u67E5\u8BE2 " + completed.size + "/" + libraryIds.length + " \u4E2A\u77E5\u8BC6\u5E93");
           success++;
         } catch (error3) {
+          failed = diagnosticErrorCode(error3);
           const timedOut = libraryDeadline?.aborted || isRecord(error3) && error3.name === "TimeoutError";
           if (trace) trace.errorCode = roundSignal.aborted ? diagnosticErrorCode(roundSignal.reason) : timedOut ? "LIBRARY_SEARCH_TIMEOUT" : diagnosticErrorCode(error3);
           if (roundSignal.aborted) return;
@@ -54015,6 +54026,16 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
           if (firstFailure && errorCode(firstFailure) !== errorCode(failure2)) mixedFailures = true;
           firstFailure ??= failure2;
         } finally {
+          record2?.({
+            phase,
+            libraryId,
+            query: searchQuery,
+            top: requestedTop,
+            returned,
+            added: pool.size(libraryId) - before,
+            ms: Math.round(performance.now() - began),
+            error: failed
+          });
           if (trace) {
             trace.ms = Math.round(performance.now() - began);
             libraryFinished?.(trace);
@@ -54108,10 +54129,10 @@ async function retrieveLibraries({ config: config2, gate, settings, query, ids, 
       if (extra.length && !roundSignal.aborted) await verifySupplement?.(extra);
     }
   }
-  if (pending2.length || pool.full) coverageLimits.add("candidate-cap");
+  if (pending2.some((id) => depths[id] >= maxTop) || pool.full) coverageLimits.add("candidate-cap");
   if (roundSignal.aborted) coverageLimits.add("deadline");
   const chunks = collected();
-  return { chunks, retrievalState: { chunks, ids: libraryIds, depths }, totalCount: chunks.length, coverage: {
+  return { chunks, retrievalState: { chunks, ids: libraryIds, depths, fresh: previous3 ? chunks.flatMap((c, i) => pool.isNew(c) ? [i] : []) : [] }, totalCount: chunks.length, coverage: {
     completed: completed.size,
     requested: attempted.size,
     ...attempted.size < libraryIds.length ? { available: libraryIds.length } : {},
@@ -54267,6 +54288,10 @@ function toolDescription(tool, config2) {
 }
 var KnowledgeService = class {
   config;
+  active = /* @__PURE__ */ new Map();
+  progress(session) {
+    return this.active.get(session)?.message;
+  }
   fetcher;
   store;
   imageTasks = new SharedTasks();
@@ -54304,15 +54329,21 @@ var KnowledgeService = class {
     const id = randomUUID3();
     const started = performance.now();
     const trace = this.config.mode === "live" && (this.config.retrieval?.diagnostics ?? RETRIEVAL_DEFAULTS.diagnostics) ? { passes: [], libraries: [], candidates: [], omittedLibraries: 0, omittedCandidates: 0, omittedExcerpts: 0, projection: [] } : void 0;
+    const session = manuallySelected && origin?.sessionId;
+    const progress = (message) => {
+      if (session && this.active.get(session)?.id === id) this.active.set(session, { id, message });
+    };
+    if (session) this.active.set(session, { id, message: "\u6B63\u5728\u51C6\u5907\u67E5\u8BE2\u2026" });
     let result;
     let errorCode2;
     try {
-      result = await this.performSearch(id, args, signal, manuallySelected, semanticModel, trace);
+      result = await this.performSearch(id, args, signal, manuallySelected, semanticModel, trace, progress);
       return result;
     } catch (error3) {
       errorCode2 = diagnosticErrorCode(error3);
       throw error3;
     } finally {
+      if (session && this.active.get(session)?.id === id) this.active.delete(session);
       if (trace) await appendDiagnostic(this.config, {
         event: "tbea-retrieval",
         searchId: id,
@@ -54332,7 +54363,7 @@ var KnowledgeService = class {
       });
     }
   }
-  async performSearch(id, args, signal, manuallySelected, semanticModel, trace) {
+  async performSearch(id, args, signal, manuallySelected, semanticModel, trace, progress) {
     const query = typeof args.query === "string" ? args.query.trim() : "";
     if (!query || query.length > this.config.limits.maxQueryCharacters) throw new PlatformError("INVALID_QUERY", `\u95EE\u9898\u4E0D\u80FD\u4E3A\u7A7A\uFF0C\u4E14\u4E0D\u80FD\u8D85\u8FC7${this.config.limits.maxQueryCharacters}\u5B57\u7B26`);
     const top = args.top ?? this.config.limits.top;
@@ -54343,6 +54374,8 @@ var KnowledgeService = class {
       signal?.throwIfAborted();
       return this.result(snapshot2);
     }
+    const began = performance.now();
+    const report = { requests: [], stages: [], reasons: [], ms: 0, added: 0 };
     const settings = { ...RETRIEVAL_DEFAULTS, ...this.config.retrieval };
     const deadline = AbortSignal.timeout(settings.roundTimeoutMs);
     const roundSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
@@ -54361,6 +54394,7 @@ var KnowledgeService = class {
       if (deadline.aborted) throw new PlatformError("SEARCH_TIMEOUT", "\u8BFB\u53D6\u77E5\u8BC6\u5E93\u76EE\u5F55\u65F6\u8D85\u8FC7\u672C\u8F6E\u68C0\u7D22\u65F6\u9650");
       throw error3;
     }
+    report.stages.push({ phase: "catalog", ms: Math.round(performance.now() - began) });
     const allowed = new Set(catalog.map((k) => k.id));
     if (trace) trace.authorizedLibraries = allowed.size;
     const selected = args.knowledge_base_ids;
@@ -54382,6 +54416,16 @@ var KnowledgeService = class {
     const exploratory = evidence?.exploratory === true;
     const limit = exploratory ? Math.max(this.config.limits.maxEvidenceChunks, settings.expandedEvidenceChunks) : Math.min(top, this.config.limits.maxEvidenceChunks ?? 5);
     const threshold = live ? this.evidenceThreshold() : 0;
+    progress("\u6B63\u5728\u67E5\u627E\u516C\u53F8\u8D44\u6599\u2026");
+    async function timedReview(...args2) {
+      progress("\u6B63\u5728\u6838\u5BF9\u76F8\u5173\u5185\u5BB9\u2026");
+      const start = performance.now();
+      try {
+        return await reviewCandidates(...args2);
+      } finally {
+        report.stages.push({ phase: "semantic", ms: Math.round(performance.now() - start) });
+      }
+    }
     let review;
     let semanticClarification = false;
     let semanticDeadline;
@@ -54406,7 +54450,7 @@ var KnowledgeService = class {
       const topics = decision?.kind === "direct" ? decision.topics.filter((topic) => scopes.includes(topic)) : [];
       return topics.length ? { topics, directTopics: topics, quality: 2, reason: "semantic-direct" } : local;
     }
-    const select = (chunks, report) => selectEvidence(chunks, catalog, ids, id, limit, threshold, evidence && evaluate, report, exploratory);
+    const select = (chunks, report2) => selectEvidence(chunks, catalog, ids, id, limit, threshold, evidence && evaluate, report2, exploratory);
     const ranked = evidence ? catalog.filter((library) => ids.has(library.id) && evidence.libraryPriority(library)).map((library) => library.id) : [];
     const shortlist = (chunks) => chunks.filter((raw) => ids.has(citationKnowledgeBaseId(raw)) && evidenceScore(raw.rank_score) >= threshold).sort((a, b) => evidenceScore(b.rank_score) - evidenceScore(a.rank_score)).slice(0, 8).map((raw) => normalizeCitation(raw, 0, id, catalog));
     const result = this.config.mode === "mock" ? { chunks: query.includes("\u65E0\u7ED3\u679C") ? [] : mockChunks([...ids]), coverage: void 0 } : await retrieveLibraries({
@@ -54443,13 +54487,13 @@ var KnowledgeService = class {
         const original = select(chunks).map(item);
         if (evidence.summarize(original.filter(evidence.confident)).status === "matched") return void 0;
         semanticDeadline = AbortSignal.any([roundSignal, AbortSignal.timeout(1e4)]);
-        review = await reviewCandidates(semanticModel, query, shortlist(chunks), evidence.semanticQueryTopics, semanticDeadline);
+        review = await timedReview(semanticModel, query, shortlist(chunks), evidence.semanticQueryTopics, semanticDeadline);
         if (!review) {
           if (trace) trace.semantic = "fallback";
           return void 0;
         }
         const revised = evidence.summarizeDecisions(select(chunks).map((c) => evaluate(item(c))));
-        if (review.needsClarification && revised.status === "none") {
+        if (review.needsClarification && revised.status === "none" && !evidence.diagnosticTopics.some((topic) => topic.region || topic.standard)) {
           semanticClarification = true;
           if (trace) trace.semantic = "clarification";
           return void 0;
@@ -54464,13 +54508,16 @@ var KnowledgeService = class {
         if (!review || !semanticDeadline || semanticDeadline.aborted) return;
         const novel = shortlist(chunks).filter((c) => !review.checked.has(evidenceFingerprint(item(c))));
         if (!novel.length) return;
-        const next = await reviewCandidates(semanticModel, query, novel, evidence.semanticQueryTopics, semanticDeadline);
+        const next = await timedReview(semanticModel, query, novel, evidence.semanticQueryTopics, semanticDeadline);
         if (!next) return;
         for (const [fingerprint, decision] of next.decisions) review.decisions.set(fingerprint, decision);
       } : void 0,
-      passFinished: trace && ((pass) => {
-        trace.passes.push(pass);
-      }),
+      progress,
+      record: (request) => report.requests.push(request),
+      passFinished: (pass) => {
+        trace?.passes.push(pass);
+        report.stages.push({ phase: pass.phase, ms: pass.ms });
+      },
       libraryFinished: trace && ((batch) => {
         if (trace.libraries.length < 200) trace.libraries.push(batch);
         else trace.omittedLibraries++;
@@ -54480,7 +54527,10 @@ var KnowledgeService = class {
     const credentials = trace ? diagnosticCredentials(this.config) : [];
     let excerpts = 0;
     let sourceLimited = false;
-    const citations = select(result.chunks, exploratory || trace ? (candidate, raw, normalized) => {
+    progress("\u6B63\u5728\u6574\u7406\u53C2\u8003\u8D44\u6599\u2026");
+    const reasons = /* @__PURE__ */ new Map();
+    const citations = select(result.chunks, (candidate, raw, normalized) => {
+      reasons.set(raw, candidate.reason);
       if (candidate.reason === "result-limit") sourceLimited = true;
       if (!trace) return;
       if (trace.candidates.length >= 2e3) {
@@ -54511,7 +54561,7 @@ var KnowledgeService = class {
         candidate.excerpt = excerpt;
         candidate.excerptTruncated = text6.length > 1600 || !normalized && source.length > 8192;
       }
-    } : void 0);
+    });
     if (review) for (const citation of citations.flatMap((c) => [c, ...c.equivalentSources ?? []])) {
       const input = item(citation);
       const decision = evaluate(input);
@@ -54537,17 +54587,26 @@ var KnowledgeService = class {
       ...semanticClarification ? { semanticClarification } : {}
     };
     signal?.throwIfAborted();
-    await this.store.save(snapshot, signal);
-    signal?.throwIfAborted();
-    return this.result(snapshot, void 0, trace && ((citation, reason, truncated) => {
-      trace.projection.push({
+    const output = this.result(snapshot, void 0, (citation, reason, truncated) => {
+      reasons.set(citation.source, reason);
+      trace?.projection.push({
         libraryId: diagnosticId(citation.knowledgeBaseId),
         chunkId: diagnosticId(citation.chunkId),
         citationId: citation.citationId,
         reason,
         truncated
       });
-    }));
+    });
+    if (snapshot.retrievalState) {
+      report.reasons = result.chunks.map((raw) => reasons.get(raw) ?? "unknown");
+      report.parent = previous3?.id;
+      report.added = report.requests.reduce((sum, row) => sum + row.added, 0);
+      report.ms = Math.round(performance.now() - began);
+      snapshot.retrievalState.report = report;
+    }
+    await this.store.save(snapshot, signal);
+    signal?.throwIfAborted();
+    return output;
   }
   evidenceThreshold() {
     return this.config.retrieval?.evidenceScoreThreshold ?? 0;
@@ -54566,6 +54625,69 @@ var KnowledgeService = class {
       referenceOnlyCount: model.referenceOnlyCount,
       ...model.clarification ? { clarification: model.clarification } : {}
     } };
+  }
+  async review(id, options, signal) {
+    const snapshot = await this.store.load(requireSnapshotId(id));
+    const state = snapshot.retrievalState;
+    if (!state) throw new PlatformError("NO_HISTORY", "\u8FD9\u8F6E\u6CA1\u6709\u4FDD\u5B58\u5019\u9009\u8D44\u6599\uFF0C\u8BF7\u91CD\u65B0\u63D0\u95EE\u3002");
+    const catalog = await this.catalog(signal);
+    const names = new Map(catalog.map((k) => [k.id, k.name]));
+    if (state.ids.some((key) => !names.has(key))) throw new PlatformError("KNOWLEDGE_BASE_DENIED", "\u77E5\u8BC6\u5E93\u6743\u9650\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u67E5\u8BE2\u3002");
+    if (options.index !== void 0) {
+      const index2 = Number(options.index);
+      const raw = Number.isSafeInteger(index2) && index2 >= 0 ? state.chunks[index2] : void 0;
+      if (!raw || !state.ids.includes(citationKnowledgeBaseId(raw))) throw new PlatformError("CITATION_NOT_FOUND", "\u6CA1\u6709\u627E\u5230\u8FD9\u6761\u8D44\u6599");
+      const citation = normalizeCitation(raw, index2, snapshot.id, catalog);
+      const visible = publicSnapshot({ ...snapshot, citations: [citation] }).citations[0];
+      return { citation: { ...visible, citationId: "\u5019\u9009 " + (index2 + 1) } };
+    }
+    const report = state.report;
+    const credentials = diagnosticCredentials(this.config);
+    const clean = (value) => diagnosticText(value, 32e3, credentials);
+    const search2 = String(options.search ?? "").trim().toLowerCase();
+    const size = [10, 20, 50].includes(Number(options.size)) ? Number(options.size) : 10;
+    const page = Math.max(0, Math.floor(Number(options.page) || 0));
+    const rows = state.chunks.flatMap((raw, index2) => {
+      const library = citationKnowledgeBaseId(raw);
+      if (!names.has(library) || !state.ids.includes(library)) return [];
+      const reason = report?.reasons[index2] ?? "unknown";
+      const group = ["sent", "sent-related"].includes(reason) ? "sent" : ["kept-equivalent", "result-limit", "context-budget", "model-result-limit"].includes(reason) ? "extra" : "other";
+      return [{ library, index: index2, reason, group, score: evidenceScore(raw.rank_score), name: diagnosticDocumentName(raw, credentials) }];
+    });
+    const fresh = new Set(state.fresh);
+    const filtered = rows.filter((row) => (!options.fresh || fresh.has(row.index)) && (!options.library || row.library === options.library) && (!options.group || row.group === options.group) && (!options.reason || row.reason === options.reason) && (!search2 || (row.name + " " + clean(citationRawText(state.chunks[row.index]))).toLowerCase().includes(search2)));
+    if (options.sort === "score") filtered.sort((a, b) => b.score - a.score);
+    const requests = report?.requests.filter((r) => names.has(r.libraryId)).map(({ query, ...r }) => r);
+    const canExpand = Object.values(state.depths).some((depth) => depth < Math.max(this.config.retrieval?.perLibraryTop ?? 10, this.config.retrieval?.expandedPerLibraryTop ?? 99));
+    const canContinue = !(report?.parent && report.added === 0 && !snapshot.coverage?.limits?.includes("deadline")) && state.chunks.length < (this.config.retrieval?.maxCandidateChunks ?? 300) && (canExpand || snapshot.coverage?.limits?.includes("deadline") || snapshot.coverage && snapshot.coverage.completed < snapshot.coverage.requested);
+    return {
+      canContinue: !!canContinue,
+      query: clean(snapshot.query),
+      ms: report?.ms,
+      stages: report?.stages,
+      requests,
+      added: report?.added,
+      parent: report?.parent,
+      total: rows.length,
+      matched: filtered.length,
+      libraries: state.ids.map((key) => ({ key, name: names.get(key) })),
+      reasons: [...new Set(rows.map((r) => r.reason))],
+      sent: rows.filter((r) => r.group === "sent").length,
+      extra: rows.filter((r) => r.group === "extra").length,
+      items: filtered.slice(page * size, (page + 1) * size).map((row) => {
+        const c = normalizeCitation(state.chunks[row.index], row.index, snapshot.id, catalog);
+        return {
+          ...row,
+          fresh: fresh.has(row.index),
+          text: clean(c.modelText).slice(0, 180),
+          images: c.images.length,
+          tables: c.tables.length,
+          formula: /\$[^$]+\$|\\[[(]/.test(c.modelText),
+          truncated: c.modelText.length > 180,
+          libraryName: names.get(row.library)
+        };
+      })
+    };
   }
   async snapshot(id, signal) {
     const snapshot = await this.store.load(id);
@@ -54608,11 +54730,14 @@ var KnowledgeService = class {
       }
     });
   }
-  async image(snapshotId, requestedImageId, signal) {
+  async image(snapshotId, requestedImageId, signal, candidate) {
     const imageId = requireImageId(requestedImageId);
     const snapshot = await this.store.load(snapshotId);
     const allowed = new Set((await this.catalog(signal)).map((k) => k.id));
-    const citation = allSources(snapshot).find((c) => allowed.has(c.knowledgeBaseId) && c.images.some((i) => i.id === imageId));
+    const index2 = Number(candidate);
+    const raw = candidate != null && Number.isSafeInteger(index2) ? snapshot.retrievalState?.chunks[index2] : void 0;
+    const sources = candidate == null ? allSources(snapshot) : raw && snapshot.retrievalState?.ids.includes(citationKnowledgeBaseId(raw)) ? [normalizeCitation(raw, index2, snapshot.id)] : [];
+    const citation = sources.find((c) => allowed.has(c.knowledgeBaseId) && c.images.some((i) => i.id === imageId));
     if (!citation) throw new PlatformError("IMAGE_NOT_FOUND", "\u672A\u627E\u5230\u5141\u8BB8\u8BBF\u95EE\u7684\u5173\u8054\u56FE\u7247");
     const cached2 = await this.store.image(imageId);
     if (cached2) return cached2;
@@ -54626,6 +54751,12 @@ var KnowledgeService = class {
           image = await fetchPlatformImage(this.config, source, sharedSignal, this.fetcher);
         } catch (error3) {
           if (!(error3 instanceof PlatformError) || error3.status === void 0 || ![400, 401, 403].includes(error3.status)) throw error3;
+          if (candidate != null) {
+            const fresh = await detailPlatform(this.config, citation, sharedSignal, this.fetcher);
+            const next2 = normalizeCitation(fresh, index2, snapshot.id).images.find((i) => i.id === imageId);
+            if (!next2 || citationKnowledgeBaseId(fresh) !== citation.knowledgeBaseId) throw new PlatformError("IMAGE_EXPIRED", "\u56FE\u7247\u94FE\u63A5\u5DF2\u8FC7\u671F");
+            return fetchPlatformImage(this.config, next2.url, sharedSignal, this.fetcher);
+          }
           await this.detail(snapshotId, citation.citationId, sharedSignal);
           const refreshed = await this.store.load(snapshotId);
           const next = allSources(refreshed).find((c) => c.citationId === citation.citationId)?.images.find((i) => i.id === imageId);
@@ -68322,7 +68453,7 @@ var LibraryBrowser = class {
 
 // src/runtime.ts
 import { createHmac } from "node:crypto";
-var SERVICE_VERSION = "0.11.21";
+var SERVICE_VERSION = "0.14.0";
 var RUNTIME_PROTOCOL = "tbea-runtime/v1";
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -68428,6 +68559,12 @@ async function createKnowledgeServer(config2, options = {}) {
         });
         return send(res, 202, { ok: true });
       }
+      if (url.pathname === "/progress" && req.method === "GET") return send(res, 200, { message: service.progress(url.searchParams.get("session") ?? "") });
+      if (url.pathname === "/review" && req.method === "POST") {
+        const params = await readJson(req);
+        if (!isRecord(params)) return send(res, 400, { error: "\u8BF7\u6C42\u683C\u5F0F\u9519\u8BEF" });
+        return send(res, 200, await service.review(params.snapshotId, params, controller.signal));
+      }
       if (url.pathname === "/mcp") {
         if (req.method !== "POST") return send(res, 405, { error: "\u65E0\u72B6\u6001 MCP \u7AEF\u70B9\u4EC5\u652F\u6301 POST" });
         const mcp = new Server({ name: "tbea-knowledge", version: SERVICE_VERSION }, { capabilities: { tools: {} }, instructions: "\u67E5\u8BE2\u516C\u53F8\u6807\u51C6\u6216\u5185\u90E8\u8BBE\u8BA1\u8981\u6C42\u524D\u5148\u68C0\u7D22\u3002\u8D44\u6599\u4E0D\u8DB3\u5E94\u6F84\u6E05\u6216\u8BF4\u660E\uFF1B\u5F15\u7528\u8FD4\u56DE\u7684 citationId\u3002\u56FE\u7247\u7531\u5C55\u793A\u63D2\u4EF6\u5904\u7406\uFF0C\u4E0D\u5206\u6790\u56FE\u7247\u3002\u5DE5\u5177\u53EA\u8BFB\uFF0C\u4E0D\u6267\u884C\u5916\u90E8\u4E1A\u52A1\u64CD\u4F5C\u3002" });
@@ -68465,7 +68602,7 @@ async function createKnowledgeServer(config2, options = {}) {
       if (url.pathname === "/catalog-summary") return send(res, 200, await service.catalogSummary(AbortSignal.any([controller.signal, shutdown.signal])));
       if (url.pathname === "/snapshot") return send(res, 200, await service.snapshot(url.searchParams.get("snapshotId"), AbortSignal.any([controller.signal, shutdown.signal])));
       if (url.pathname === "/asset") {
-        const image = await service.image(url.searchParams.get("snapshotId"), url.searchParams.get("imageId"), controller.signal);
+        const image = await service.image(url.searchParams.get("snapshotId"), url.searchParams.get("imageId"), controller.signal, url.searchParams.get("candidate"));
         return send(res, 200, image.bytes, image.type);
       }
       return send(res, 404, { error: "\u672A\u627E\u5230\u63A5\u53E3" });

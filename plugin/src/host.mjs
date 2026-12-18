@@ -191,11 +191,32 @@ export async function apply(ctx, config = {}) {
           ? await selections.set(args.sessionId, args.selected, args.selected === true ? () => service.ensure() : undefined)
           : await selections.get(args.sessionId);
         if (endpoint === 'select') status.delete(args.sessionId);
-        return { ok:true,value:{ selected,autoRetrieveKnowledge,...(status.get(args.sessionId)||{}),...service.snapshot() } };
+        const current = status.get(args.sessionId);
+        let message = current?.message;
+        if (current?.phase === 'searching') {
+          const url = new URL('/progress', base);
+          url.searchParams.set('session',args.sessionId);
+          try {
+            const response = await fetch(url,{headers:{Authorization:authorization},redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(900)])});
+            if (response.ok) message = (await response.json()).message || message;
+          } catch { /* 进度读取失败不影响查询 */ }
+        }
+        return {ok:true,value:{selected,autoRetrieveKnowledge,...current,message,...service.snapshot()} };
       }
       const libraryAction = ['catalog', 'documents', 'open', 'preview-progress', 'preview-result', 'pdf-range', 'sheet-range'].find(name => endpoint === `library-${name}`);
-      if (!libraryAction && !['snapshot', 'asset', 'refresh'].includes(endpoint)) throw new Error('未知知识展示操作');
+      if (!libraryAction && !['snapshot', 'asset', 'refresh', 'review', 'resume'].includes(endpoint)) throw new Error('未知知识展示操作');
       await service.ensure();
+      if (endpoint === 'resume') {
+        const result = await callTool('search_knowledge', {query:args.query, resumeSnapshotId:args.snapshotId}, signal, true);
+        return {ok:true, value:result.view};
+      }
+      if (endpoint === 'review') {
+        const response = await fetch(new URL('/review', base), {method:'POST', headers:{Authorization:authorization,'Content-Type':'application/json'},
+          body:JSON.stringify(args), signal:AbortSignal.any([signal,lifetime.signal,AbortSignal.timeout(30000)]),redirect:'error'});
+        const value = await response.json();
+        if (!response.ok) throw new Error(value.message || value.error || '无法读取本轮资料');
+        return {ok:true,value};
+      }
       if (endpoint === 'refresh') {
         await callTool('get_chunk_detail',{ snapshotId:args.snapshotId,citationId:args.citationId },signal);
       }
@@ -207,6 +228,7 @@ export async function apply(ctx, config = {}) {
         }
       } else {
         url.searchParams.set('snapshotId', String(args.snapshotId || ''));
+        if (endpoint === 'asset' && Number.isSafeInteger(args.candidate)) url.searchParams.set('candidate', String(args.candidate));
         if (endpoint === 'asset') url.searchParams.set('imageId', String(args.imageId || ''));
       }
       const response = await fetch(url, { headers: { Authorization: authorization }, signal: AbortSignal.any([signal, lifetime.signal, AbortSignal.timeout(libraryAction === 'open' ? 150000 : 65000)]), redirect: 'error' });

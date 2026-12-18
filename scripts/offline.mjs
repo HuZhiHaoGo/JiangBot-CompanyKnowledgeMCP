@@ -45,7 +45,7 @@ for (const legacy of ['tools/poppler', 'plugin/tools/poppler', 'tools/libreoffic
 }
 const payload = ['dist/server.mjs', 'dist/doctor.mjs', 'dist/service-control.mjs', 'dist/demo',
   'plugin/lib/index.js', 'plugin/lib/client.js', 'plugin/lib/pdfjs', 'plugin/package.json', 'plugin/README.md',
-  'docs/使用与维护手册.md', 'docs/THIRD-PARTY-LICENSES.txt', 'README.md', 'LICENSE-NOTICE.md'];
+  'docs/使用与维护手册.md', 'docs/THIRD-PARTY-LICENSES.txt', 'README.md', 'ELI5.md', 'LICENSE-NOTICE.md'];
 for (const name of payload) {
   await fs.mkdir(path.dirname(path.join(output, name)), { recursive: true });
   await fs.cp(path.join(root, name), path.join(output, name), { recursive: true });
@@ -59,6 +59,8 @@ await fs.cp(path.join(root, 'dist/demo'), path.join(output, 'plugin/dist/demo'),
 await fs.mkdir(path.join(output, 'scripts'), { recursive: true });
 for (const name of ['Initialize.ps1', 'Start-Service.ps1', 'Stop-Service.ps1', 'Set-ServiceAutoStart.ps1', 'Install-Plugin.ps1', 'Uninstall-Plugin.ps1', 'Clear-LocalData.ps1', 'Doctor.ps1', 'common.ps1']) await fs.copyFile(path.join(root, 'scripts', name), path.join(output, 'scripts', name));
 await build({ entryPoints: [path.join(root, 'scripts/init.mjs')], outfile: path.join(output, 'scripts/init.mjs'), bundle: true, platform: 'node', target: 'node24', format: 'esm' });
+await build({ entryPoints: [path.join(root, 'scripts/check-pagination.mjs')], outfile: path.join(output, 'scripts/check-pagination.mjs'), bundle: true, platform: 'node', target: 'node24', format: 'esm', banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" } });
+await build({ entryPoints: [path.join(root, 'scripts/export-retrieval.mjs')], outfile: path.join(output, 'scripts/export-retrieval.mjs'), bundle: true, platform: 'node', target: 'node24', format: 'esm', banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" } });
 await fs.mkdir(path.join(output, 'runtime'), { recursive: true });
 // 运行产物不依赖 node_modules；附带当前 Windows Node，内网无需下载运行时。
 await fs.copyFile(process.execPath, path.join(output, 'runtime/node.exe'));
@@ -76,7 +78,7 @@ try {
   const { stdout } = await run(tar, ['-tf', temporary], { windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
   const entries = new Set(stdout.trim().split(/\r?\n/));
   for (const name of [
-    DESKTOP_CONFIG_TEMPLATE, `plugin/${DESKTOP_CONFIG_TEMPLATE}`, 'dist/server.mjs', 'plugin/package.json', 'plugin/lib/index.js', 'plugin/lib/client.js',
+    'ELI5.md', 'scripts/export-retrieval.mjs', 'scripts/check-pagination.mjs', DESKTOP_CONFIG_TEMPLATE, `plugin/${DESKTOP_CONFIG_TEMPLATE}`, 'dist/server.mjs', 'plugin/package.json', 'plugin/lib/index.js', 'plugin/lib/client.js',
     'plugin/cordis.patch.yml', 'plugin/dist/demo/index.html', 'plugin/dist/demo/demo.js', 'scripts/init.mjs', 'runtime/node.exe',
     'plugin/lib/pdfjs/pdf.mjs', 'plugin/lib/pdfjs/pdf.worker.mjs', 'plugin/lib/pdfjs/sheet.worker.mjs', 'plugin/lib/pdfjs/LICENSE',
     'plugin/lib/pdfjs/cmaps/UniGB-UTF16-H.bcmap', 'plugin/lib/pdfjs/standard_fonts/FoxitFixed.pfb', 'plugin/lib/pdfjs/wasm/openjpeg.wasm',

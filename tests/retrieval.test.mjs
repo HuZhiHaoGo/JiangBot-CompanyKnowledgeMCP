@@ -612,6 +612,24 @@ test('核对标准编号并阻止详情刷新绕过证据筛选', async () => {
   assert.equal((await service.snapshot(view.snapshotId)).citations[0].content, '费用报销流程。', '界面仍可检查平台返回的详情');
 });
 
+test('未入选候选按需读取表格和图片，缓存命中仍检查索引及授权', async () => {
+  const libraries = ['rules'];
+  const {service} = fixture(libraries,()=>response(chunk('rules','extra','其他主题\n\n|参数|值|\n|---|---|\n|电压|110|',0.1,
+    {images:['https://ai.tbea.com/example.png?X-Amz-Signature=secret']})),{evidenceScoreThreshold:0.8});
+  service.store.image=async()=>({type:'image/png',bytes:Buffer.from('cache')});
+  const {model}=await service.search({query:'湖北省油箱要求'});
+  assert.equal(model.hitCount,0);
+  const {citation}=await service.review(model.snapshotId,{index:0});
+  assert.equal(citation.tables.length,1);
+  assert.ok(!JSON.stringify(citation).includes('Signature'));
+  const imageId=citation.images[0].id;
+  assert.equal((await service.image(model.snapshotId,imageId,undefined,'0')).type,'image/png');
+  await assert.rejects(service.image(model.snapshotId,imageId,undefined,'1'));
+  libraries[0]='other';service.directory.expiresAt=0;
+  await assert.rejects(service.image(model.snapshotId,imageId,undefined,'0'));
+  await assert.rejects(service.review(model.snapshotId,{index:0}));
+});
+
 test('湖北三种问法保留油箱相关措施，原始候选禁止通过公开快照泄露', async () => {
   const rows = ['湖北', '湖南'].map(name => chunk('rules', name,
     '事故排油管应有向下弯头\n## 影响的图纸部件\n油箱、总装\n## 用于\n国家电网' + name + '省', 0.39));
@@ -640,12 +658,21 @@ test('前三条只有一条相关时继续扩查到 99，模型 top 独立，续
   assert.equal(model.totalCount, 99);
   assert.ok(model.coverage.limits.includes('candidate-cap'));
   const resumeSnapshotId = model.snapshotId;
+  const page = await service.review(resumeSnapshotId,{size:10,page:1});
+  assert.equal(page.items.length,10);
+  assert.equal(page.sent,1);
+  assert.equal(page.total,99);
+  assert.equal(page.requests.at(-1).top,99);
+  assert.equal(page.requests[0].query,undefined);
+  assert.equal((await service.review(resumeSnapshotId,{search:'油箱'})).matched,2);
+  assert.equal((await service.review(resumeSnapshotId,{group:'sent'})).items[0].reason,'sent');
   await assert.rejects(service.search({ query: '其他', resumeSnapshotId }), { code: 'INVALID_QUERY' });
   const resumed = await service.search({ query, resumeSnapshotId });
   assert.equal(resumed.model.totalCount, 99);
   assert.equal(resumed.model.hitCount, 2);
   libs[0] = 'another';
   service.directory.expiresAt = 0;
+  await assert.rejects(service.review(resumeSnapshotId,{}),{code:'KNOWLEDGE_BASE_DENIED'});
   await assert.rejects(service.search({ query, resumeSnapshotId }), { code: 'KNOWLEDGE_BASE_DENIED' });
 });
 
@@ -680,6 +707,10 @@ test('相同证据合并，保留独立来源和详情，图片或版本不同�
   });
   const { model, view } = await service.search({ query: '乌拉圭' });
   assert.deepEqual(model.citations.map(c => c.chunkId), ['a', 'c', 'd']);
+  const picture = await service.review(view.snapshotId,{index:2});
+  assert.equal(picture.citation.images.length,1);
+  assert.ok(!JSON.stringify(picture).includes('Signature'));
+  await assert.rejects(service.review(view.snapshotId,{index:-1}),{code:'CITATION_NOT_FOUND'});
   const snapshot = await service.snapshot(view.snapshotId);
   const [primary] = snapshot.citations;
   assert.deepEqual(primary.equivalentSources.map(c => c.chunkId), ['b']);
@@ -744,5 +775,6 @@ test('整轮到期时返回已完成部分，用户主动停止时不落检索�
   service.config.retrieval.roundTimeoutMs = 2000;
   const next = await service.search({ query: '核对图纸', resumeSnapshotId: result.model.snapshotId });
   assert.equal(next.model.totalCount, 3);
+  assert.equal((await service.review(next.model.snapshotId,{fresh:true})).matched,2);
   assert.equal(snapshots.get(result.model.snapshotId).totalCount, 1);
 });

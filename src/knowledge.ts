@@ -68,6 +68,8 @@ export function toolDescription(tool: Pick<Tool, 'name' | 'description'> & { des
 
 export class KnowledgeService {
   readonly config: ServiceConfig;
+  private readonly active = new Map<string,{id:string; message:string}>();
+  progress(session:string) { return this.active.get(session)?.message; }
   private readonly fetcher?: Fetcher;
   private readonly store: Store;
   private readonly imageTasks = new SharedTasks<ImageData>();
@@ -111,15 +113,21 @@ export class KnowledgeService {
     const trace: RetrievalTrace | undefined = this.config.mode === 'live' && (this.config.retrieval?.diagnostics ?? RETRIEVAL_DEFAULTS.diagnostics)
       ? { passes: [], libraries: [], candidates: [], omittedLibraries: 0, omittedCandidates: 0, omittedExcerpts: 0, projection: [] }
       : undefined;
+    const session = manuallySelected && origin?.sessionId;
+    const progress = (message:string) => {
+      if (session && this.active.get(session)?.id === id) this.active.set(session,{id,message});
+    };
+    if (session) this.active.set(session,{id,message:'正在准备查询…'});
     let result: KnowledgeResult | undefined;
     let errorCode: string | undefined;
     try {
-      result = await this.performSearch(id, args, signal, manuallySelected, semanticModel, trace);
+      result = await this.performSearch(id, args, signal, manuallySelected, semanticModel, trace, progress);
       return result;
     } catch (error) {
       errorCode = diagnosticErrorCode(error);
       throw error;
     } finally {
+      if (session && this.active.get(session)?.id === id) this.active.delete(session);
       if (trace) await appendDiagnostic(this.config, {
         event: 'tbea-retrieval', searchId: id, sessionId: diagnosticId(origin?.sessionId), messageId: diagnosticId(origin?.messageId),
         trigger: manuallySelected ? 'manual' : origin?.sessionId ? 'model' : 'mcp', ...trace,
@@ -133,7 +141,7 @@ export class KnowledgeService {
   }
 
   private async performSearch(id: string, args: JsonRecord, signal: AbortSignal | undefined, manuallySelected: boolean,
-    semanticModel: SemanticModel | undefined, trace: RetrievalTrace | undefined): Promise<KnowledgeResult> {
+    semanticModel: SemanticModel | undefined, trace: RetrievalTrace | undefined, progress: (message:string)=>void): Promise<KnowledgeResult> {
     const query = typeof args.query === 'string' ? args.query.trim() : '';
     if (!query || query.length > this.config.limits.maxQueryCharacters) throw new PlatformError('INVALID_QUERY', `问题不能为空，且不能超过${this.config.limits.maxQueryCharacters}字符`);
     const top = args.top ?? this.config.limits.top;
@@ -145,6 +153,8 @@ export class KnowledgeService {
       signal?.throwIfAborted();
       return this.result(snapshot);
     }
+    const began = performance.now();
+    const report: NonNullable<NonNullable<Snapshot['retrievalState']>['report']> = { requests: [], stages: [], reasons: [], ms: 0, added: 0 };
     const settings = { ...RETRIEVAL_DEFAULTS, ...this.config.retrieval };
     const deadline = AbortSignal.timeout(settings.roundTimeoutMs);
     const roundSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
@@ -162,6 +172,7 @@ export class KnowledgeService {
       if (deadline.aborted) throw new PlatformError('SEARCH_TIMEOUT', '读取知识库目录时超过本轮检索时限');
       throw error;
     }
+    report.stages.push({phase:'catalog',ms: Math.round(performance.now()-began)});
     const allowed = new Set(catalog.map(k => k.id));
     if (trace) trace.authorizedLibraries = allowed.size;
     const selected: unknown = args.knowledge_base_ids;
@@ -184,6 +195,13 @@ export class KnowledgeService {
     const limit = exploratory ? Math.max(this.config.limits.maxEvidenceChunks, settings.expandedEvidenceChunks)
       : Math.min(top, this.config.limits.maxEvidenceChunks ?? 5);
     const threshold = live ? this.evidenceThreshold() : 0;
+    progress('正在查找公司资料…');
+    async function timedReview(...args: Parameters<typeof reviewCandidates>) {
+      progress('正在核对相关内容…');
+      const start = performance.now();
+      try { return await reviewCandidates(...args); }
+      finally { report.stages.push({phase:'semantic',ms:Math.round(performance.now()-start)}); }
+    }
     let review: Awaited<ReturnType<typeof reviewCandidates>>;
     let semanticClarification = false;
     let semanticDeadline: AbortSignal | undefined;
@@ -240,10 +258,10 @@ export class KnowledgeService {
           const original = select(chunks).map(item);
           if (evidence.summarize(original.filter(evidence.confident)).status === 'matched') return undefined;
           semanticDeadline = AbortSignal.any([roundSignal, AbortSignal.timeout(10000)]);
-          review = await reviewCandidates(semanticModel, query, shortlist(chunks), evidence.semanticQueryTopics, semanticDeadline);
+          review = await timedReview(semanticModel, query, shortlist(chunks), evidence.semanticQueryTopics, semanticDeadline);
           if (!review) { if (trace) trace.semantic = 'fallback'; return undefined; }
           const revised = evidence.summarizeDecisions(select(chunks).map(c => evaluate(item(c))));
-          if (review.needsClarification && revised.status === 'none') {
+          if (review.needsClarification && revised.status === 'none' && !evidence.diagnosticTopics.some(topic => topic.region || topic.standard)) {
             semanticClarification = true;
             if (trace) trace.semantic = 'clarification';
             return undefined;
@@ -259,11 +277,12 @@ export class KnowledgeService {
           if (!review || !semanticDeadline || semanticDeadline.aborted) return;
           const novel = shortlist(chunks).filter(c => !review!.checked.has(evidenceFingerprint(item(c))));
           if (!novel.length) return;
-          const next = await reviewCandidates(semanticModel, query, novel, evidence.semanticQueryTopics, semanticDeadline);
+          const next = await timedReview(semanticModel, query, novel, evidence.semanticQueryTopics, semanticDeadline);
           if (!next) return;
           for (const [fingerprint, decision] of next.decisions) review.decisions.set(fingerprint, decision);
         } : undefined,
-        passFinished: trace && (pass => { trace.passes.push(pass); }),
+        progress, record: request => report.requests.push(request),
+        passFinished: pass => { trace?.passes.push(pass); report.stages.push({phase:pass.phase,ms:pass.ms}); },
         libraryFinished: trace && (batch => {
           if (trace.libraries.length < 200) trace.libraries.push(batch);
           else trace.omittedLibraries++;
@@ -273,7 +292,10 @@ export class KnowledgeService {
     const credentials = trace ? diagnosticCredentials(this.config) : [];
     let excerpts = 0;
     let sourceLimited = false;
-    const citations = select(result.chunks, (exploratory || trace) ? (candidate, raw, normalized) => {
+    progress('正在整理参考资料…');
+    const reasons = new Map<JsonRecord,string>();
+    const citations = select(result.chunks, (candidate, raw, normalized) => {
+      reasons.set(raw, candidate.reason);
       if (candidate.reason === 'result-limit') sourceLimited = true;
       if (!trace) return;
       if (trace.candidates.length >= 2000) { trace.omittedCandidates++; return; }
@@ -296,7 +318,7 @@ export class KnowledgeService {
         candidate.excerpt = excerpt;
         candidate.excerptTruncated = text.length > 1600 || (!normalized && source.length > 8192);
       }
-    } : undefined);
+    });
     if (review) for (const citation of citations.flatMap(c => [c, ...(c.equivalentSources ?? [])])) {
       const input = item(citation);
       const decision = evaluate(input);
@@ -312,12 +334,21 @@ export class KnowledgeService {
       coverage, citations, ...("retrievalState" in result ? { retrievalState: result.retrievalState } : {}), ...(exploratory ? { exploratory, ...(args.top === undefined ? {} : { modelEvidenceLimit: top }) } : {}),
       ...(semanticClarification ? { semanticClarification } : {}) };
     signal?.throwIfAborted();
+    const output = this.result(snapshot, undefined, (citation, reason, truncated) => {
+      reasons.set(citation.source, reason);
+      trace?.projection.push({ libraryId: diagnosticId(citation.knowledgeBaseId), chunkId: diagnosticId(citation.chunkId),
+        citationId: citation.citationId, reason, truncated });
+    });
+    if (snapshot.retrievalState) {
+      report.reasons = result.chunks.map(raw => reasons.get(raw) ?? 'unknown');
+      report.parent = previous?.id;
+      report.added = report.requests.reduce((sum, row) => sum + row.added, 0);
+      report.ms = Math.round(performance.now() - began);
+      snapshot.retrievalState.report = report;
+    }
     await this.store.save(snapshot, signal);
     signal?.throwIfAborted();
-    return this.result(snapshot, undefined, trace && ((citation, reason, truncated) => {
-      trace.projection.push({ libraryId: diagnosticId(citation.knowledgeBaseId), chunkId: diagnosticId(citation.chunkId),
-        citationId: citation.citationId, reason, truncated });
-    }));
+    return output;
   }
   private evidenceThreshold() {
     return this.config.retrieval?.evidenceScoreThreshold ?? 0;
@@ -330,6 +361,54 @@ export class KnowledgeService {
       coverage: snapshot.coverage, evidenceStatus: model.evidenceStatus, referenceOnlyCount: model.referenceOnlyCount,
       ...(model.clarification ? { clarification: model.clarification } : {}),
     } };
+  }
+  async review(id: unknown, options: JsonRecord, signal?: AbortSignal) {
+    const snapshot = await this.store.load(requireSnapshotId(id));
+    const state = snapshot.retrievalState;
+    if (!state) throw new PlatformError('NO_HISTORY', '这轮没有保存候选资料，请重新提问。');
+    const catalog = await this.catalog(signal);
+    const names = new Map(catalog.map(k => [k.id, k.name]));
+    if (state.ids.some(key => !names.has(key))) throw new PlatformError('KNOWLEDGE_BASE_DENIED', '知识库权限已变化，请重新查询。');
+    if (options.index !== undefined) {
+      const index = Number(options.index);
+      const raw = Number.isSafeInteger(index) && index >= 0 ? state.chunks[index] : undefined;
+      if (!raw || !state.ids.includes(citationKnowledgeBaseId(raw))) throw new PlatformError('CITATION_NOT_FOUND','没有找到这条资料');
+      const citation = normalizeCitation(raw,index,snapshot.id,catalog);
+      const visible = publicSnapshot({...snapshot,citations:[citation]}).citations[0];
+      return {citation:{...visible,citationId:'候选 '+(index+1)}};
+    }
+    const report = state.report;
+    const credentials = diagnosticCredentials(this.config);
+    const clean = (value: string) => diagnosticText(value, 32000, credentials);
+    const search = String(options.search ?? '').trim().toLowerCase();
+    const size = [10,20,50].includes(Number(options.size)) ? Number(options.size) : 10;
+    const page = Math.max(0, Math.floor(Number(options.page) || 0));
+    const rows = state.chunks.flatMap((raw, index) => {
+      const library = citationKnowledgeBaseId(raw);
+      if (!names.has(library) || !state.ids.includes(library)) return [];
+      const reason = report?.reasons[index] ?? 'unknown';
+      const group = ['sent','sent-related'].includes(reason) ? 'sent'
+        : ['kept-equivalent','result-limit','context-budget','model-result-limit'].includes(reason) ? 'extra' : 'other';
+      return [{ library, index, reason, group, score: evidenceScore(raw.rank_score), name: diagnosticDocumentName(raw, credentials) }];
+    });
+    const fresh = new Set(state.fresh);
+    const filtered = rows.filter(row => (!options.fresh || fresh.has(row.index)) && (!options.library || row.library === options.library)
+      && (!options.group || row.group === options.group) && (!options.reason || row.reason === options.reason)
+      && (!search || (row.name + ' ' + clean(citationRawText(state.chunks[row.index]))).toLowerCase().includes(search)));
+    if (options.sort === 'score') filtered.sort((a,b) => b.score - a.score);
+    const requests = report?.requests.filter(r => names.has(r.libraryId)).map(({query, ...r}) => r);
+    const canExpand = Object.values(state.depths).some(depth => depth < Math.max(this.config.retrieval?.perLibraryTop ?? 10, this.config.retrieval?.expandedPerLibraryTop ?? 99));
+    const canContinue = !(report?.parent && report.added === 0 && !snapshot.coverage?.limits?.includes('deadline')) && state.chunks.length < (this.config.retrieval?.maxCandidateChunks ?? 300) &&
+      (canExpand || snapshot.coverage?.limits?.includes('deadline') || (snapshot.coverage && snapshot.coverage.completed < snapshot.coverage.requested));
+    return { canContinue:!!canContinue, query:clean(snapshot.query), ms:report?.ms, stages:report?.stages, requests,
+      added:report?.added, parent:report?.parent, total:rows.length, matched:filtered.length,
+      libraries:state.ids.map(key => ({key,name:names.get(key)})), reasons:[...new Set(rows.map(r => r.reason))],
+      sent:rows.filter(r => r.group === 'sent').length, extra:rows.filter(r => r.group === 'extra').length,
+      items:filtered.slice(page*size,(page+1)*size).map(row => {
+        const c = normalizeCitation(state.chunks[row.index], row.index, snapshot.id, catalog);
+        return {...row, fresh:fresh.has(row.index), text:clean(c.modelText).slice(0,180), images:c.images.length,tables:c.tables.length,
+          formula:/\$[^$]+\$|\\[[(]/.test(c.modelText), truncated:c.modelText.length>180, libraryName:names.get(row.library)};
+      }) };
   }
   async snapshot(id: unknown, signal?: AbortSignal) {
     const snapshot = await this.store.load(id);
@@ -369,11 +448,15 @@ export class KnowledgeService {
       try { return await task; } finally { if (this.snapshotUpdates.get(id) === task) this.snapshotUpdates.delete(id); }
     });
   }
-  async image(snapshotId: unknown, requestedImageId: unknown, signal?: AbortSignal): Promise<ImageData> {
+  async image(snapshotId: unknown, requestedImageId: unknown, signal?: AbortSignal, candidate?: string | null): Promise<ImageData> {
     const imageId = requireImageId(requestedImageId);
     const snapshot = await this.store.load(snapshotId);
     const allowed = new Set((await this.catalog(signal)).map(k => k.id));
-    const citation = allSources(snapshot).find(c => allowed.has(c.knowledgeBaseId) && c.images.some(i => i.id === imageId));
+    const index = Number(candidate);
+    const raw = candidate != null && Number.isSafeInteger(index) ? snapshot.retrievalState?.chunks[index] : undefined;
+    const sources = candidate == null ? allSources(snapshot) :
+      raw && snapshot.retrievalState?.ids.includes(citationKnowledgeBaseId(raw)) ? [normalizeCitation(raw,index,snapshot.id)] : [];
+    const citation = sources.find(c => allowed.has(c.knowledgeBaseId) && c.images.some(i => i.id === imageId));
     if (!citation) throw new PlatformError('IMAGE_NOT_FOUND', '未找到允许访问的关联图片');
     const cached = await this.store.image(imageId);
     if (cached) return cached;
@@ -387,6 +470,12 @@ export class KnowledgeService {
         catch (error) {
           if (!(error instanceof PlatformError) || error.status === undefined || ![400, 401, 403].includes(error.status)) throw error;
           // 签名链接可能过期：重新查询只读切片详情，不重放任何业务工作流。
+          if (candidate != null) {
+            const fresh = await detailPlatform(this.config,citation,sharedSignal,this.fetcher);
+            const next = normalizeCitation(fresh,index,snapshot.id).images.find(i=>i.id===imageId);
+            if (!next || citationKnowledgeBaseId(fresh)!==citation.knowledgeBaseId) throw new PlatformError('IMAGE_EXPIRED','图片链接已过期');
+            return fetchPlatformImage(this.config,next.url,sharedSignal,this.fetcher);
+          }
           await this.detail(snapshotId, citation.citationId, sharedSignal);
           const refreshed = await this.store.load(snapshotId);
           const next = allSources(refreshed).find(c => c.citationId === citation.citationId)?.images.find(i => i.id === imageId);

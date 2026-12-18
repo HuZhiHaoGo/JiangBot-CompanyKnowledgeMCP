@@ -1,6 +1,6 @@
 # DSH 公司知识展示插件
 
-插件版本为 **0.11.21**。目标运行时为匠宝 Harness **0.2.2-rc.1**，同时接受 **0.2.2-alpha.2**。Host 与浏览器产物均已打包。
+插件版本为 **0.14.0**。目标运行时为匠宝 Harness **0.2.2-rc.1**，同时接受 **0.2.2-alpha.2**。Host 与浏览器产物均已打包。
 
 通过 `dsh.bundle.patch` 注册 Host 插件，通过 `dsh.client` 与 `./client` 注册浏览器插件。使用正式 `tool.call.toolview` keyed slot，不修改 DSH 内部组件，不依赖视觉模型。
 

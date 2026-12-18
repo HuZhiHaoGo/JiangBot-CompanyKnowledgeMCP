@@ -71,11 +71,13 @@ interface RetrieveOptions {
   semanticSupplement?: (chunks: JsonRecord[]) => Promise<string | undefined>;
   verifySupplement?: (chunks: JsonRecord[]) => Promise<void>;
   passFinished?: (pass: { phase: string; attempted: number; completed: number; ms: number }) => void;
+  progress?: (message:string)=>void;
+  record?: (request: NonNullable<NonNullable<Snapshot['retrievalState']>['report']>['requests'][number]) => void;
   libraryFinished?: (batch: LibrarySearchTrace) => void;
 }
 
 /** 每个库独立召回。每轮只启动少量工作任务，平台请求仍共用全局限流队列。 */
-export async function retrieveLibraries({ config, gate, settings, query, ids, previous, roundSignal, signal, fetcher, priorityIds, supplement, enough, needsMore, exploratory, focusedQueries, semanticSupplement, verifySupplement, passFinished, libraryFinished }: RetrieveOptions) {
+export async function retrieveLibraries({ config, gate, settings, query, ids, previous, roundSignal, signal, fetcher, priorityIds, supplement, enough, needsMore, exploratory, focusedQueries, semanticSupplement, verifySupplement, passFinished, progress, record, libraryFinished }: RetrieveOptions) {
   const libraryIds = [...ids].sort();
   const attempted = new Set<string>();
   const completed = new Set<string>();
@@ -97,6 +99,7 @@ export async function retrieveLibraries({ config, gate, settings, query, ids, pr
     const saturated = new Set<string>();
     if (!libraries.length) return saturated;
     if (pool.full) { coverageLimits.add('candidate-cap'); return saturated; }
+    if (phase !== 'original') progress?.('正在查找更多资料…');
     const started = performance.now();
     // Include the full planned scope even when the deadline expires in the queue.
     libraries.forEach(id => attempted.add(id));
@@ -110,6 +113,8 @@ export async function retrieveLibraries({ config, gate, settings, query, ids, pr
       while (next < libraries.length && !roundSignal.aborted && !pool.full) {
         const libraryId = libraries[next++];
         const began = performance.now();
+        const before = pool.size(libraryId);
+        let returned = 0; let failed: string | undefined;
         let libraryDeadline: AbortSignal | undefined;
         const trace: LibrarySearchTrace | undefined = libraryFinished && { phase, libraryId: diagnosticId(libraryId), requestedTop, ms: 0 };
         try {
@@ -119,6 +124,7 @@ export async function retrieveLibraries({ config, gate, settings, query, ids, pr
             librarySignal.throwIfAborted();
             const result = await searchPlatform(config, searchQuery, [libraryId], requestedTop, librarySignal, fetcher);
             librarySignal.throwIfAborted();
+            returned = result.chunks.length;
             const scoped = result.chunks.filter((chunk): chunk is JsonRecord => isRecord(chunk) && citationKnowledgeBaseId(chunk) === libraryId);
             const total = typeof result.totalCount === 'number' ? result.totalCount
               : typeof result.totalCount === 'string' && /^\d+$/u.test(result.totalCount) ? Number(result.totalCount) : NaN;
@@ -142,8 +148,10 @@ export async function retrieveLibraries({ config, gate, settings, query, ids, pr
           pool.merge(libraryId, chunks);
           if (searchQuery === query) depths[libraryId] = requestedTop;
           completed.add(libraryId);
+          if (phase === 'original') progress?.('已查询 ' + completed.size + '/' + libraryIds.length + ' 个知识库');
           success++;
         } catch (error) {
+          failed = diagnosticErrorCode(error);
           const timedOut = libraryDeadline?.aborted || (isRecord(error) && error.name === 'TimeoutError');
           if (trace) trace.errorCode = roundSignal.aborted ? diagnosticErrorCode(roundSignal.reason)
             : timedOut ? 'LIBRARY_SEARCH_TIMEOUT' : diagnosticErrorCode(error);
@@ -154,6 +162,8 @@ export async function retrieveLibraries({ config, gate, settings, query, ids, pr
           if (firstFailure && errorCode(firstFailure) !== errorCode(failure)) mixedFailures = true;
           firstFailure ??= failure;
         } finally {
+          record?.({ phase, libraryId, query: searchQuery, top: requestedTop, returned, added: pool.size(libraryId) - before,
+            ms: Math.round(performance.now() - began), error: failed });
           if (trace) {
             trace.ms = Math.round(performance.now() - began);
             libraryFinished?.(trace);
@@ -252,10 +262,10 @@ export async function retrieveLibraries({ config, gate, settings, query, ids, pr
       if (extra.length && !roundSignal.aborted) await verifySupplement?.(extra);
     }
   }
-  if (pending.length || pool.full) coverageLimits.add('candidate-cap');
+  if (pending.some(id => depths[id] >= maxTop) || pool.full) coverageLimits.add('candidate-cap');
   if (roundSignal.aborted) coverageLimits.add('deadline');
   const chunks = collected();
-  return { chunks, retrievalState: { chunks, ids: libraryIds, depths }, totalCount: chunks.length, coverage: {
+  return { chunks, retrievalState: { chunks, ids: libraryIds, depths, fresh:previous ? chunks.flatMap((c,i)=>pool.isNew(c)?[i]:[]) : [] }, totalCount: chunks.length, coverage: {
     completed: completed.size, requested: attempted.size,
     ...(attempted.size < libraryIds.length ? { available: libraryIds.length } : {}),
     ...(coverageLimits.size ? { limits: [...coverageLimits] } : {}),

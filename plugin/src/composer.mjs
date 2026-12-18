@@ -53,6 +53,21 @@ export const prefetchDefinition = {
   },
 };
 
+// 仅在当前轮次存活，不写入历史消息，也不占用输入框区域。
+export const progressDefinition = {
+  kind:'tbea-query-progress',target:'chat',
+  match: event => event.type==='user/message' && event.data.source?.kind==='user' && event.data.id
+    ? {id:event.data.id,role:'start'} : null,
+  start: (_context,match) => ({messageId:match.event.data.id}),
+  update: context => context.state,
+  buildViewNode(context) {
+    const first = context.start ?? context.matches[0];
+    if (!first || context.state?.ended) return null;
+    return {key:context.key,kind:'tbea-query-progress',id:context.id,target:'chat',anchorSeq:first.event.seq + 0.01,
+      location:first.location,visibility:'visible',groupTree:'input',data:context.state};
+  }
+};
+
 /** + 和 / 共用 DSH 原生命令菜单。 */
 export function registerKnowledgeEntries(ctx, store) {
   const name = '公司知识库';

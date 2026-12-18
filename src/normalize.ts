@@ -227,7 +227,7 @@ export function modelResult(snapshot: Snapshot, maxCharacters: number, citations
   synonyms?: readonly EvidenceSynonym[], report?: (citation: Citation, reason: string, truncated: boolean) => void) {
   let remaining = maxCharacters;
   const evidence = snapshot.mode === 'live' && !snapshot.retrievalSkipped ? checkEvidence(snapshot.query, synonyms) : undefined;
-  const clarification = evidence?.clarification || (snapshot.semanticClarification ? '请补充要办理的具体事项、对象或适用场景。' : undefined);
+  const clarification = evidence?.clarification || (snapshot.semanticClarification ? '请补充你想查询的内容，例如产品名称、地区或使用场景。' : undefined);
   const decisions: EvidenceDecision[] = [];
   const assigned = snapshot.exploratory ? citations.slice(0, snapshot.modelEvidenceLimit) : citations;
   const budgets = snapshot.exploratory ? evidenceBudgets(assigned, maxCharacters) : undefined;

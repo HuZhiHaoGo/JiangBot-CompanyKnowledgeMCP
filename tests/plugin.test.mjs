@@ -44,7 +44,7 @@ test('浏览器产物符合 Harness 模块工厂和 keyed toolview 注册契约'
       }
     } },
   });
-  assert.deepEqual(keys, ['tbea-knowledge-library', 'tbea-knowledge-library', 'mcp__tbea__search_knowledge', 'mcp__tbea__get_chunk_detail', 'tbea-knowledge', 'tbea-citation-links', 'tbea-knowledge-prefetch', 'tbea-supplemental-sources', 'tbea-cited-documents']);
+  assert.deepEqual(keys, ['tbea-query-progress', 'tbea-knowledge-library', 'tbea-knowledge-library', 'mcp__tbea__search_knowledge', 'mcp__tbea__get_chunk_detail', 'tbea-knowledge', 'tbea-citation-links', 'tbea-knowledge-prefetch', 'tbea-supplemental-sources', 'tbea-cited-documents']);
   assert.equal((await bridge('selection', { sessionId: 'session-a' }, signal)).selected, true);
   const image = await bridge('asset', { sessionId: 'session-a' }, signal);
   assert.equal(image.mediaType, 'image/png');
@@ -52,16 +52,20 @@ test('浏览器产物符合 Harness 模块工厂和 keyed toolview 注册契约'
   assert.equal(commands[0].label(), '公司知识库'); assert.equal(commands[0].name, '公司知识库'); assert.equal(definitions[0].kind, 'tbea-knowledge-prefetch');
   const React=require('react'); const { renderToStaticMarkup }=require('react-dom/server');
   const state={ selected:false,servicePhase:'error',serviceMessage:'知识服务端口被占用' };
-  const markup=renderToStaticMarkup(React.createElement(module.KnowledgeSelection,{ selectionSessionId:'a',selection:{ get:()=>state,subscribe:()=>()=>{} } }));
+  const markup=renderToStaticMarkup(React.createElement(module.KnowledgeStatus,{ selectionSessionId:'a',selection:{ get:()=>state,subscribe:()=>()=>{} } }));
   assert.ok(markup.includes('知识服务端口被占用')); assert.ok(markup.includes('重试启动知识服务'));
-  const selected = renderToStaticMarkup(React.createElement(module.KnowledgeSelection, { selectionSessionId: 'a', selection: { get: () => ({ selected: true }), subscribe: () => () => {} } }));
+  const selected = renderToStaticMarkup(React.createElement(module.KnowledgeSelection, { selectionSessionId: 'a', selection: { get: () => ({ selected: true, phase:'partial', message:'覆盖受限' }), subscribe: () => () => {} } }));
+  const searching = {selectionSessionId:'a',selection:{get:()=>({selected:true,phase:'searching',message:'正在核对相关内容…'}),subscribe:()=>()=>{}}};
+  assert.equal(renderToStaticMarkup(React.createElement(module.KnowledgeStatus,searching)), '');
+  assert.match(renderToStaticMarkup(React.createElement(module.QueryProgress,searching)), /正在核对相关内容/);
+  assert.doesNotMatch(selected, /覆盖受限/);
   assert.match(selected, />\/公司知识库</u);
   assert.match(selected, /aria-label="取消公司知识库"/u);
   const sources = renderToStaticMarkup(React.createElement(module.Sources, { view: {
     snapshotId: 'test', count: 1, candidateCount: 20,
     coverage: { completed: 4, requested: 5, limits: ['candidate-cap', 'deadline'] },
   } }));
-  for (const label of ['候选 20 条', '有效来源 1 条', '完成 4/5 库', '部分知识库未完成', '达到候选取数上限', '检索已达时限']) assert.ok(sources.includes(label), label);
+  for (const label of ['找到 20 条候选资料', '参考来源', '已查 4/5 个知识库', '查询超时']) assert.ok(sources.includes(label), label);
   for (const cleanup of effects) cleanup();
 });
 

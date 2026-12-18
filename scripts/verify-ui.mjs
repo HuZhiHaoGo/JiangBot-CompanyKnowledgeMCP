@@ -134,7 +134,7 @@ try {
   let failImage = true;
   await edge.route('**/demo/asset?**', route => failImage ? route.fulfill({ status:503, body:'unavailable' }) : route.continue());
   await edge.goto('http://127.0.0.1:17869/demo');
-  await edge.getByText('已查 6/7 库', { exact:true }).waitFor();
+  await edge.getByText('已查 6/7 个知识库', { exact:true }).waitFor();
   await edge.getByRole('button', { name:/参考来源/ }).click();
   await edge.getByRole('button', { name:'展开文字',exact:true }).click();
   if (await edge.getByRole('button', { name:'收起文字',exact:true }).getAttribute('aria-expanded') !== 'true') throw new Error('Short multiline content could not expand');
@@ -152,12 +152,30 @@ try {
   await edge.unroute('**/demo/result');
   await edge.route('**/demo/result', route => route.fulfill({ json:{ id:'empty-demo',mode:'mock',query:'无结果',citations:[] } }));
   await edge.reload(); await edge.getByRole('button', { name:/参考来源/ }).click();
-  await edge.getByText('未检索到相关依据，请补充产品、地区或标准版本等条件。').waitFor();
+  await edge.getByText('没找到能直接回答这个问题的资料。').waitFor();
   await edge.unroute('**/demo/result');
   await edge.route('**/demo/result', route => route.fulfill({ json:{ id:'partial-demo', mode:'mock', query:'部分库异常', coverage:{ completed:1, requested:7 }, citations:[] } }));
   await edge.reload(); await edge.getByRole('button', { name:/参考来源/ }).click();
-  await edge.getByText('本次检索范围不完整，已检索的知识库中未找到相关依据，可重新发送问题。').waitFor();
+  await edge.getByText('部分知识库还没查完').waitFor();
   if (edgeErrors.length) throw new Error(edgeErrors.join('\n'));
+  await edge.unroute('**/demo/result');
+  await edge.route('**/demo/result', route => route.fulfill({ json: {
+    id:'regions', mode:'mock', citations:Array.from({length:5}, (_,i) => ({
+      citationId:'region-'+i, documentName:(670+i)+'.md', knowledgeBaseName:'国别省别', score:0.8-i/100,
+      content:'# '+(670+i)+'\n\n## 内容\n\n示例地区油箱要求 '+(i+1)+'。\n\n## 解决措施\n\n**核对图纸**\n\n- 确认尺寸\n- 复核参数\n\n## 用于\n\n示例地区',
+      tables:[], images:[]
+    }))
+  }}));
+  await edge.setViewportSize({width:960,height:880});
+  await edge.reload();
+  await edge.getByRole('button', {name:/参考来源/}).click();
+  await edge.getByRole('button', {name:'再看 2 条来源'}).waitFor();
+  await edge.getByRole('button', {name:'展开文字'}).first().click();
+  await edge.locator('.tbea-record strong').getByText('核对图纸').waitFor();
+  await edge.getByText('适用范围', {exact:true}).waitFor();
+  await edge.screenshot({path:path.join(root,'test-results/regions.png'),fullPage:true});
+  await edge.getByRole('button', {name:'再看 2 条来源'}).click();
+  if (await edge.locator('.tbea-citation').count() !== 5) throw new Error('未展开全部来源');
   await edge.close(); console.log('Edge cases: long title, expansion, image retry, grouped sources and partial/empty results OK');
   const reading = await browser.newPage({ viewport: { width: 390, height: 840 } });
   await reading.route('**/demo/result', async route => {

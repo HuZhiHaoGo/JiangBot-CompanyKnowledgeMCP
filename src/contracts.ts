@@ -153,7 +153,13 @@ export interface Snapshot {
   createdAt: string;
   totalCount: number | string;
   coverage?: Coverage;
-  retrievalState?: { ids: string[]; chunks: JsonRecord[]; depths: Record<string, number> };
+  retrievalState?: {
+    report?: {
+      requests: { phase:string; libraryId:string; top:number; query:string; returned:number; added:number; ms:number; error?:string }[];
+      stages: { phase:string; ms:number }[];
+      reasons:string[]; ms:number; parent?:string; added:number;
+    };
+    fresh?:number[]; ids: string[]; chunks: JsonRecord[]; depths: Record<string, number> };
   retrievalSkipped?: boolean;
   semanticClarification?: boolean;
   exploratory?: boolean;

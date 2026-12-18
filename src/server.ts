@@ -101,6 +101,12 @@ export async function createKnowledgeServer(config: ServiceConfig, options: Serv
         res.once('finish', () => { void close().catch(() => console.error('知识服务关闭失败，请完全退出拥有该服务的程序')); });
         return send(res,202,{ ok:true });
       }
+      if (url.pathname === '/progress' && req.method === 'GET') return send(res,200,{message:service.progress(url.searchParams.get('session') ?? '')});
+      if (url.pathname === '/review' && req.method === 'POST') {
+        const params = await readJson(req);
+        if (!isRecord(params)) return send(res,400,{error:'请求格式错误'});
+        return send(res,200,await service.review(params.snapshotId, params, controller.signal));
+      }
       if (url.pathname === '/mcp') {
         if (req.method !== 'POST') return send(res, 405, { error: '无状态 MCP 端点仅支持 POST' });
         const mcp = new Server({ name: 'tbea-knowledge', version:SERVICE_VERSION }, { capabilities: { tools: {} }, instructions: '查询公司标准或内部设计要求前先检索。资料不足应澄清或说明；引用返回的 citationId。图片由展示插件处理，不分析图片。工具只读，不执行外部业务操作。' });
@@ -130,7 +136,7 @@ export async function createKnowledgeServer(config: ServiceConfig, options: Serv
       if (url.pathname === '/catalog-summary') return send(res, 200, await service.catalogSummary(AbortSignal.any([controller.signal, shutdown.signal])));
       if (url.pathname === '/snapshot') return send(res, 200, await service.snapshot(url.searchParams.get('snapshotId'), AbortSignal.any([controller.signal, shutdown.signal])));
       if (url.pathname === '/asset') {
-        const image = await service.image(url.searchParams.get('snapshotId'), url.searchParams.get('imageId'), controller.signal);
+        const image = await service.image(url.searchParams.get('snapshotId'), url.searchParams.get('imageId'), controller.signal,url.searchParams.get('candidate'));
         return send(res, 200, image.bytes, image.type);
       }
       return send(res, 404, { error: '未找到接口' });

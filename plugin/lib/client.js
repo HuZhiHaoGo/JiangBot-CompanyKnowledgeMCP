@@ -137,7 +137,7 @@ var init_pdf_range = __esm({
 });
 
 // plugin/src/pdf-viewer.tsx
-function PreviewMeter({ label, elapsedMs, received, total }) {
+function PreviewMeter({ label: label2, elapsedMs, received, total }) {
   const [seconds, setSeconds] = (0, import_react3.useState)(0);
   (0, import_react3.useEffect)(() => {
     if (elapsedMs !== void 0) return;
@@ -146,7 +146,7 @@ function PreviewMeter({ label, elapsedMs, received, total }) {
     return () => clearInterval(timer);
   }, [elapsedMs]);
   const value = total && received !== void 0 ? Math.min(100, Math.floor(received / total * 100)) : void 0;
-  return /* @__PURE__ */ import_react3.default.createElement("div", { className: "tbea-preview-progress" }, /* @__PURE__ */ import_react3.default.createElement("div", null, /* @__PURE__ */ import_react3.default.createElement("span", { role: "status" }, label), /* @__PURE__ */ import_react3.default.createElement("span", null, value === void 0 ? `\u5DF2\u7528 ${elapsedMs === void 0 ? seconds : Math.floor(elapsedMs / 1e3)} \u79D2` : `${value}%`)), /* @__PURE__ */ import_react3.default.createElement("progress", { "aria-label": label, max: 100, value }));
+  return /* @__PURE__ */ import_react3.default.createElement("div", { className: "tbea-preview-progress" }, /* @__PURE__ */ import_react3.default.createElement("div", null, /* @__PURE__ */ import_react3.default.createElement("span", { role: "status" }, label2), /* @__PURE__ */ import_react3.default.createElement("span", null, value === void 0 ? `\u5DF2\u7528 ${elapsedMs === void 0 ? seconds : Math.floor(elapsedMs / 1e3)} \u79D2` : `${value}%`)), /* @__PURE__ */ import_react3.default.createElement("progress", { "aria-label": label2, max: 100, value }));
 }
 function assetUrl(base, name) {
   const url = new URL(base, document.baseURI);
@@ -395,11 +395,11 @@ function SpreadsheetViewer({ bridge, previewId, bytes, format, assetPath, restar
   return /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, !ready && /* @__PURE__ */ import_react4.default.createElement(PreviewMeter, { label: "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u8868\u2026" }), sheets && /* @__PURE__ */ import_react4.default.createElement("div", { className: "tbea-sheet" }, /* @__PURE__ */ import_react4.default.createElement("label", null, "\u5DE5\u4F5C\u8868 ", /* @__PURE__ */ import_react4.default.createElement("select", { value: selected, onChange: (event) => setSelected(Number(event.target.value)) }, sheets.map((sheet, index2) => /* @__PURE__ */ import_react4.default.createElement("option", { key: index2, value: index2 }, sheet.name)))), /* @__PURE__ */ import_react4.default.createElement(SheetTable, { key: selected, sheet: sheets[selected] })));
 }
 function columnName(index2) {
-  let label = "";
+  let label2 = "";
   for (let column = index2 + 1; column > 0; column = Math.floor((column - 1) / 26)) {
-    label = String.fromCharCode(65 + (column - 1) % 26) + label;
+    label2 = String.fromCharCode(65 + (column - 1) % 26) + label2;
   }
-  return label;
+  return label2;
 }
 function SheetTable({ sheet }) {
   const [page, setPage] = (0, import_react4.useState)(0);
@@ -459,14 +459,16 @@ var init_spreadsheet_viewer = __esm({
 var client_exports = {};
 __export(client_exports, {
   KnowledgeSelection: () => KnowledgeSelection,
+  KnowledgeStatus: () => KnowledgeStatus,
   KnowledgeTool: () => KnowledgeTool,
   PrefetchedKnowledge: () => PrefetchedKnowledge,
+  QueryProgress: () => QueryProgress,
   Sources: () => Sources,
   apply: () => apply,
   inject: () => inject
 });
 module.exports = __toCommonJS(client_exports);
-var import_react7 = __toESM(require("react"), 1);
+var import_react9 = __toESM(require("react"), 1);
 
 // node_modules/lucide-react/dist/esm/createLucideIcon.js
 var import_react2 = require("react");
@@ -644,6 +646,9 @@ var ZoomOut = createLucideIcon("ZoomOut", [
   ["line", { x1: "21", x2: "16.65", y1: "21", y2: "16.65", key: "13gj7c" }],
   ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
 ]);
+
+// plugin/src/chunk-reader.jsx
+var import_react6 = __toESM(require("react"), 1);
 
 // node_modules/katex/dist/katex.mjs
 var ParseError = class _ParseError extends Error {
@@ -1213,8 +1218,8 @@ var path = {
   shortbaraboveleftharpoon: "M7,435c-4,4,-6.3,8.7,-7,14c0,5.3,0.7,9,2,11\nc1.3,2,5.3,5.3,12,10c90.7,54,156,130,196,228c3.3,10.7,6.3,16.3,9,17c2,0.7,5,1,9,\n1c0,0,5,0,5,0c10.7,0,16.7,-2,18,-6c2,-2.7,1,-9.7,-3,-21c-32,-87.3,-82.7,-157.7,\n-152,-211c0,0,-3,-3,-3,-3l399907,0l0,-40c-399126,0,-399993,0,-399993,0z\nM93 435 v40 H400000 v-40z M500 241 v40 H400000 v-40z M500 241 v40 H400000 v-40z",
   shortrightharpoonabovebar: "M53,241l0,40c398570,0,399437,0,399437,0\nc4.7,-4.7,7,-9.3,7,-14c0,-9.3,-3.7,-15.3,-11,-18c-92.7,-56.7,-159,-133.7,-199,\n-231c-3.3,-9.3,-6,-14.7,-8,-16c-2,-1.3,-7,-2,-15,-2c-10.7,0,-16.7,2,-18,6\nc-2,2.7,-1,9.7,3,21c15.3,42,36.7,81.8,64,119.5c27.3,37.7,58,69.2,92,94.5z\nM500 241 v40 H399408 v-40z M500 435 v40 H400000 v-40z"
 };
-var tallDelim = function tallDelim2(label, midHeight) {
-  switch (label) {
+var tallDelim = function tallDelim2(label2, midHeight) {
+  switch (label2) {
     case "lbrack":
       return "M403 1759 V84 H666 V0 H319 V1759 v" + midHeight + " v1759 v84 h347 v-84\nH403z M403 1759 V0 H319 V1759 v" + midHeight + " v1759 v84 h84z";
     case "rbrack":
@@ -6372,8 +6377,8 @@ var stretchyCodePoint = {
   "\\cdleftarrow": "\u2190",
   "\\cdlongequal": "="
 };
-var stretchyMathML = function stretchyMathML2(label) {
-  var node2 = new MathNode("mo", [new TextNode(stretchyCodePoint[label.replace(/^\\/, "")])]);
+var stretchyMathML = function stretchyMathML2(label2) {
+  var node2 = new MathNode("mo", [new TextNode(stretchyCodePoint[label2.replace(/^\\/, "")])]);
   node2.setAttribute("stretchy", "true");
   return node2;
 };
@@ -6431,18 +6436,18 @@ var wideAccentLabels = /* @__PURE__ */ new Set(["widehat", "widecheck", "widetil
 var stretchySvg = function stretchySvg2(group, options) {
   function buildSvgSpan_() {
     var viewBoxWidth = 4e5;
-    var label = group.label.slice(1);
-    if (wideAccentLabels.has(label) && "base" in group) {
+    var label2 = group.label.slice(1);
+    if (wideAccentLabels.has(label2) && "base" in group) {
       var numChars = group.base.type === "ordgroup" ? group.base.body.length : 1;
       var viewBoxHeight;
       var pathName;
       var _height;
       if (numChars > 5) {
-        if (label === "widehat" || label === "widecheck") {
+        if (label2 === "widehat" || label2 === "widecheck") {
           viewBoxHeight = 420;
           viewBoxWidth = 2364;
           _height = 0.42;
-          pathName = label + "4";
+          pathName = label2 + "4";
         } else {
           viewBoxHeight = 312;
           viewBoxWidth = 2340;
@@ -6451,11 +6456,11 @@ var stretchySvg = function stretchySvg2(group, options) {
         }
       } else {
         var imgIndex = [1, 1, 2, 2, 3, 3][numChars];
-        if (label === "widehat" || label === "widecheck") {
+        if (label2 === "widehat" || label2 === "widecheck") {
           viewBoxWidth = [0, 1062, 2364, 2364, 2364][imgIndex];
           viewBoxHeight = [0, 239, 300, 360, 420][imgIndex];
           _height = [0, 0.24, 0.3, 0.3, 0.36, 0.42][imgIndex];
-          pathName = label + imgIndex;
+          pathName = label2 + imgIndex;
         } else {
           viewBoxWidth = [0, 600, 1033, 2339, 2340][imgIndex];
           viewBoxHeight = [0, 260, 286, 306, 312][imgIndex];
@@ -6477,9 +6482,9 @@ var stretchySvg = function stretchySvg2(group, options) {
       };
     } else {
       var spans = [];
-      var data = katexImagesData[label];
+      var data = katexImagesData[label2];
       if (!data) {
-        throw new Error('No SVG data for "' + label + '".');
+        throw new Error('No SVG data for "' + label2 + '".');
       }
       var paths = data[0], _minWidth = data[1], _viewBoxHeight = data[2];
       var _height2 = _viewBoxHeight / 1e3;
@@ -6488,7 +6493,7 @@ var stretchySvg = function stretchySvg2(group, options) {
       var aligns;
       if (numSvgChildren === 1) {
         if (data.length !== 4) {
-          throw new Error('Expected 4-tuple for single-path SVG data "' + label + '".');
+          throw new Error('Expected 4-tuple for single-path SVG data "' + label2 + '".');
         }
         widthClasses = ["hide-tail"];
         aligns = [data[3]];
@@ -6536,12 +6541,12 @@ var stretchySvg = function stretchySvg2(group, options) {
   }
   return span;
 };
-var stretchyEnclose = function stretchyEnclose2(inner2, label, topPad, bottomPad, options) {
+var stretchyEnclose = function stretchyEnclose2(inner2, label2, topPad, bottomPad, options) {
   var img;
   var totalHeight = inner2.height + inner2.depth + topPad + bottomPad;
-  if (/fbox|color|angl/.test(label)) {
-    img = makeSpan(["katex-stretchy", label], [], options);
-    if (label === "fbox") {
+  if (/fbox|color|angl/.test(label2)) {
+    img = makeSpan(["katex-stretchy", label2], [], options);
+    if (label2 === "fbox") {
       var color = options.color && options.getColor();
       if (color) {
         img.style.borderColor = color;
@@ -6549,7 +6554,7 @@ var stretchyEnclose = function stretchyEnclose2(inner2, label, topPad, bottomPad
     }
   } else {
     var lines = [];
-    if (/^[bx]cancel$/.test(label)) {
+    if (/^[bx]cancel$/.test(label2)) {
       lines.push(new LineNode({
         "x1": "0",
         "y1": "0",
@@ -6558,7 +6563,7 @@ var stretchyEnclose = function stretchyEnclose2(inner2, label, topPad, bottomPad
         "stroke-width": "0.046em"
       }));
     }
-    if (/^x?cancel$/.test(label)) {
+    if (/^x?cancel$/.test(label2)) {
       lines.push(new LineNode({
         "x1": "0",
         "y1": "100%",
@@ -7287,25 +7292,25 @@ defineFunction({
   },
   htmlBuilder(group, options) {
     var newOptions = options.havingStyle(options.style.sup());
-    var label = wrapFragment(buildGroup$1(group.label, newOptions, options), options);
-    label.classes.push("cd-label-" + group.side);
-    label.style.bottom = makeEm(0.8 - label.depth);
-    label.height = 0;
-    label.depth = 0;
-    return label;
+    var label2 = wrapFragment(buildGroup$1(group.label, newOptions, options), options);
+    label2.classes.push("cd-label-" + group.side);
+    label2.style.bottom = makeEm(0.8 - label2.depth);
+    label2.height = 0;
+    label2.depth = 0;
+    return label2;
   },
   mathmlBuilder(group, options) {
-    var label = new MathNode("mrow", [buildGroup2(group.label, options)]);
-    label = new MathNode("mpadded", [label]);
-    label.setAttribute("width", "0");
+    var label2 = new MathNode("mrow", [buildGroup2(group.label, options)]);
+    label2 = new MathNode("mpadded", [label2]);
+    label2.setAttribute("width", "0");
     if (group.side === "left") {
-      label.setAttribute("lspace", "-1width");
+      label2.setAttribute("lspace", "-1width");
     }
-    label.setAttribute("voffset", "0.7em");
-    label = new MathNode("mstyle", [label]);
-    label.setAttribute("displaystyle", "false");
-    label.setAttribute("scriptlevel", "1");
-    return label;
+    label2.setAttribute("voffset", "0.7em");
+    label2 = new MathNode("mstyle", [label2]);
+    label2.setAttribute("displaystyle", "false");
+    label2.setAttribute("scriptlevel", "1");
+    return label2;
   }
 });
 defineFunction({
@@ -8369,16 +8374,16 @@ defineFunction({
 });
 var htmlBuilder$7 = (group, options) => {
   var inner2 = wrapFragment(buildGroup$1(group.body, options), options);
-  var label = group.label.slice(1);
+  var label2 = group.label.slice(1);
   var scale = options.sizeMultiplier;
   var img;
   var imgShift;
   var isSingleChar = isCharacterBox(group.body);
-  if (label === "sout") {
+  if (label2 === "sout") {
     img = makeSpan(["katex-stretchy", "katex-sout"]);
     img.height = options.fontMetrics().defaultRuleThickness / scale;
     imgShift = -0.5 * options.fontMetrics().xHeight;
-  } else if (label === "phase") {
+  } else if (label2 === "phase") {
     var lineWeight = calculateSize({
       number: 0.6,
       unit: "pt"
@@ -8403,11 +8408,11 @@ var htmlBuilder$7 = (group, options) => {
     img.style.height = makeEm(angleHeight);
     imgShift = inner2.depth + lineWeight + clearance;
   } else {
-    if (/cancel/.test(label)) {
+    if (/cancel/.test(label2)) {
       if (!isSingleChar) {
         inner2.classes.push("cancel-pad");
       }
-    } else if (label === "angl") {
+    } else if (label2 === "angl") {
       inner2.classes.push("anglpad");
     } else {
       inner2.classes.push("boxpad");
@@ -8415,15 +8420,15 @@ var htmlBuilder$7 = (group, options) => {
     var topPad;
     var bottomPad;
     var ruleThickness = 0;
-    if (/box/.test(label)) {
+    if (/box/.test(label2)) {
       ruleThickness = Math.max(
         options.fontMetrics().fboxrule,
         // default
         options.minRuleThickness
       );
-      topPad = options.fontMetrics().fboxsep + (label === "colorbox" ? 0 : ruleThickness);
+      topPad = options.fontMetrics().fboxsep + (label2 === "colorbox" ? 0 : ruleThickness);
       bottomPad = topPad;
-    } else if (label === "angl") {
+    } else if (label2 === "angl") {
       ruleThickness = Math.max(options.fontMetrics().defaultRuleThickness, options.minRuleThickness);
       topPad = 4 * ruleThickness;
       bottomPad = Math.max(0, 0.25 - inner2.depth);
@@ -8431,11 +8436,11 @@ var htmlBuilder$7 = (group, options) => {
       topPad = isSingleChar ? 0.2 : 0;
       bottomPad = topPad;
     }
-    img = stretchyEnclose(inner2, label, topPad, bottomPad, options);
-    if (/fbox|boxed|fcolorbox/.test(label)) {
+    img = stretchyEnclose(inner2, label2, topPad, bottomPad, options);
+    if (/fbox|boxed|fcolorbox/.test(label2)) {
       img.style.borderStyle = "solid";
       img.style.borderWidth = makeEm(ruleThickness);
-    } else if (label === "angl" && ruleThickness !== 0.049) {
+    } else if (label2 === "angl" && ruleThickness !== 0.049) {
       img.style.borderTopWidth = makeEm(ruleThickness);
       img.style.borderRightWidth = makeEm(ruleThickness);
     }
@@ -8466,7 +8471,7 @@ var htmlBuilder$7 = (group, options) => {
       ]
     });
   } else {
-    var classes = /cancel|phase/.test(label) ? ["svg-align"] : [];
+    var classes = /cancel|phase/.test(label2) ? ["svg-align"] : [];
     vlist = makeVList({
       positionType: "individualShift",
       children: [
@@ -8485,11 +8490,11 @@ var htmlBuilder$7 = (group, options) => {
       ]
     });
   }
-  if (/cancel/.test(label)) {
+  if (/cancel/.test(label2)) {
     vlist.height = inner2.height;
     vlist.depth = inner2.depth;
   }
-  if (/cancel/.test(label) && !isSingleChar) {
+  if (/cancel/.test(label2) && !isSingleChar) {
     return makeSpan(["mord", "cancel-lap"], [vlist], options);
   } else {
     return makeSpan(["mord"], [vlist], options);
@@ -15049,245 +15054,6 @@ var renderMathInElement = function renderMathInElement2(elem, options) {
   _renderElem(elem, optionsCopy);
 };
 
-// plugin/src/style.css
-var style_default = '/* \u8DDF\u968F Harness 0.2.2-alpha.2 \u7684\u4E3B\u9898\u53D8\u91CF\uFF1B\u540E\u5907\u503C\u4EC5\u7528\u4E8E\u72EC\u7ACB\u6F14\u793A\u3002\n   \u4E0D\u5199\u5165\u5BBF\u4E3B\u53D8\u91CF\uFF0C\u4E0D\u4EE5\u7CFB\u7EDF\u6DF1\u8272\u5A92\u4F53\u67E5\u8BE2\u8986\u76D6 DSH \u7684\u624B\u52A8\u4E3B\u9898\u3002 */\n:where(.tbea-sources,.tbea-selection,.tbea-prefetched,.tbea-image-modal,.tbea-status,.tbea-error,.tbea-fallback) {\n  --tbea-fg:var(--dsw-alias-label-primary,#0f1115);\n  --tbea-muted:var(--dsw-alias-label-secondary,#61666b);\n  --tbea-subtle:var(--dsw-alias-label-tertiary,#81858c);\n  --tbea-surface:var(--dsw-alias-bg-layer-1,#fff);\n  --tbea-soft:var(--dsw-alias-markdown-code-block,#f9fafb);\n  --tbea-border:var(--dsw-alias-border-l2,rgba(0,0,0,.1));\n  --tbea-hover:var(--dsw-alias-interactive-bg-hover,rgba(38,49,72,.06));\n  --tbea-active:var(--dsw-alias-interactive-bg-active,rgba(38,49,72,.1));\n  --tbea-accent:var(--dsw-alias-state-business-primary,#4176e6);\n  --tbea-accent-bg:var(--dsw-alias-state-business-tertiary,#e4edfd);\n  --tbea-danger:var(--dsw-alias-state-error-primary,#ec1313);\n  box-sizing:border-box; min-width:0;\n  font-family:var(--dsw-font-family,system-ui,sans-serif);\n  font-size:var(--dsh-content-font-size,14px);\n  line-height:calc(24px + var(--dsh-content-font-delta,0px));\n  color:var(--tbea-fg);\n}\nbody[data-ds-dark-theme] :where(.tbea-sources,.tbea-selection,.tbea-prefetched,.tbea-image-modal,.tbea-status,.tbea-error,.tbea-fallback) {\n  --tbea-fg:var(--dsw-alias-label-primary,#f9fafb);\n  --tbea-muted:var(--dsw-alias-label-secondary,#adb2b8);\n  --tbea-subtle:var(--dsw-alias-label-tertiary,#81858c);\n  --tbea-surface:var(--dsw-alias-bg-layer-1,#232324);\n  --tbea-soft:var(--dsw-alias-markdown-code-block,#1b1b1c);\n  --tbea-border:var(--dsw-alias-border-l2,rgba(255,255,255,.12));\n  --tbea-hover:var(--dsw-alias-interactive-bg-hover,rgba(255,255,255,.08));\n  --tbea-active:var(--dsw-alias-interactive-bg-active,rgba(255,255,255,.14));\n  --tbea-accent:var(--dsw-alias-state-business-primary,#7aaaff);\n  --tbea-accent-bg:var(--dsw-alias-state-business-tertiary,#34415b);\n  --tbea-danger:var(--dsw-alias-state-error-primary,#f25a5a);\n}\n.tbea-sources *,.tbea-image-modal *,.tbea-selection * { box-sizing:border-box; }\n:where(.tbea-sources,.tbea-image-modal,.tbea-selection) :where(button,a) { font-family:inherit; font-size:inherit; line-height:inherit; -webkit-app-region:no-drag; }\n:where(.tbea-sources,.tbea-image-modal,.tbea-selection) button { appearance:none; cursor:pointer; }\n:where(.tbea-sources,.tbea-image-modal,.tbea-selection) :where(button,a):focus-visible,\n.tbea-table-scroll:focus-visible,.tbea-modal-image:focus-visible { outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--tbea-accent)); outline-offset:-2px; }\n:where(.tbea-sources,.tbea-image-modal,.tbea-selection) button:disabled { opacity:.4; cursor:not-allowed; }\n.tbea-sources svg,.tbea-selection svg,.tbea-image-modal svg { flex:none; stroke-width:1.7; }\n\n/* \u4E0E\u539F\u751F PlanChip / Button.sm \u5171\u7528 28px \u9AD8\u5EA6\u548C 8px \u5706\u89D2\u5C42\u7EA7\u3002 */\n.tbea-selection { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-width:0; }\n.tbea-selection-chip { display:inline-flex; align-items:center; flex:none; gap:4px; height:28px; padding:0 4px 0 8px; border:0; border-radius:var(--dsw-radius-sm,8px); font-size:13px; font-weight:500; line-height:20px; color:var(--tbea-accent); background:var(--tbea-accent-bg); }\n.tbea-selection-chip button { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:var(--dsw-radius-xs,4px); background:transparent; color:inherit; }\n.tbea-selection-status,.tbea-selection-error { display:inline-flex; align-items:center; gap:6px; min-width:0; font-size:12px; line-height:18px; color:var(--tbea-muted); overflow-wrap:anywhere; }\n.tbea-selection-error { color:var(--tbea-danger); }\n.tbea-selection-error { flex-wrap:wrap; }\n.tbea-prefetched { width:100%; padding:4px 0; }\n.tbea-prefetched-label { font-size:var(--dsh-content-font-size-secondary,13px); color:var(--tbea-subtle); }\n\n.tbea-sources { width:100%; margin:8px 0; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-md,12px); background:transparent; }\n.tbea-source-toggle { display:flex; align-items:center; gap:6px; width:100%; min-height:36px; padding:4px 10px; border:0; border-radius:inherit; background:transparent; color:var(--tbea-muted); text-align:left; font-size:var(--dsh-content-font-size-secondary,13px); }\n.tbea-source-toggle strong { flex:none; font-weight:500; }\n.tbea-count,.tbea-demo { flex:none; padding:0 6px; border-radius:var(--dsw-radius-xs,4px); font-size:12px; line-height:20px; background:var(--tbea-hover); color:var(--tbea-muted); }\n.tbea-query { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--tbea-subtle); font-size:12px; }\n.tbea-source-body { padding:0 12px; border-top:1px solid var(--tbea-border); }\n.tbea-citation-group:not(:last-child) { border-bottom:1px solid var(--tbea-border); }\n.tbea-citation { min-width:0; padding:12px 0; }\n.tbea-related-sources { margin:0 0 10px; color:var(--tbea-muted); }\n.tbea-related-sources>summary { width:fit-content; max-width:100%; min-height:28px; padding:4px; font-size:var(--dsh-content-font-size-secondary,13px); cursor:pointer; }\n.tbea-related-sources>.tbea-citation { border-top:1px solid var(--tbea-border); }\n.tbea-citation-head { display:grid; grid-template-columns:16px minmax(0,1fr) 28px; align-items:start; gap:6px; min-height:28px; }\n.tbea-citation-head>svg { margin-top:6px; color:var(--tbea-subtle); }\n.tbea-citation-head strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; min-width:0; padding-top:3px; overflow:hidden; font-size:var(--dsh-content-font-size-secondary,13px); font-weight:500; line-height:22px; overflow-wrap:anywhere; }\n.tbea-citation-id { color:var(--tbea-subtle); font:12px/18px var(--ds-font-family-code,Consolas,monospace); overflow-wrap:anywhere; }\n.tbea-meta { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; color:var(--tbea-subtle); font-size:12px; line-height:18px; overflow-wrap:anywhere; }\n.tbea-content { margin:10px 0 4px; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }\n.tbea-content.tbea-collapsed { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }\n.tbea-math-text span:has(> .katex > math) { display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle; }\n.tbea-math-text span:has(> .katex > math[display="block"]) { display:block; margin:6px 0; }\n.tbea-text-button { display:inline-flex; align-items:center; justify-content:center; min-height:28px; padding:0 8px; border:0; border-radius:var(--dsw-radius-sm,8px); color:var(--tbea-muted); background:transparent; font-size:12px; line-height:18px; text-decoration:none; }\n.tbea-icon { display:inline-flex; align-items:center; justify-content:center; flex:none; width:28px; height:28px; padding:0; border:0; border-radius:var(--dsw-radius-sm,8px); color:var(--tbea-muted); background:transparent; text-decoration:none; }\n.tbea-icon svg { width:16px; height:16px; }\n.tbea-citation-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:6px -8px 0; }\n@media (hover:hover) {\n  .tbea-source-toggle:hover,.tbea-icon:hover:not(:disabled),.tbea-text-button:hover:not(:disabled),.tbea-selection-chip button:hover:not(:disabled) { background:var(--tbea-hover); color:var(--tbea-fg); }\n  .tbea-image-button:hover:not(:disabled) { border-color:var(--tbea-accent); }\n}\n.tbea-icon:active:not(:disabled),.tbea-text-button:active:not(:disabled),.tbea-source-toggle:active { background:var(--tbea-active); }\n\n.tbea-table-scroll { max-width:100%; max-height:360px; overflow:auto; overscroll-behavior:contain; margin:12px 0; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-sm,8px); }\n.tbea-table { min-width:100%; border-collapse:collapse; font-size:var(--dsh-content-font-size-secondary,13px); line-height:calc(22px + var(--dsh-content-font-delta-secondary,0px)); color:var(--tbea-fg); }\n.tbea-table th,.tbea-table td { min-width:90px; max-width:500px; padding:8px 12px; border:1px solid var(--tbea-border); text-align:left; vertical-align:top; white-space:pre-wrap; overflow-wrap:anywhere; }\n.tbea-table th { background:var(--tbea-soft); font-weight:500; }\n.tbea-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; margin:12px 0; }\n.tbea-image { min-width:0; margin:0; }\n.tbea-image-button { display:grid; place-items:center; position:relative; overflow:hidden; width:100%; height:160px; padding:8px; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-sm,8px); background:var(--tbea-soft); color:var(--tbea-muted); }\n.tbea-image-button:not(:disabled) { cursor:zoom-in; }\n.tbea-image-button img { display:block; position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); object-fit:contain; }\n.tbea-image figcaption { margin-top:4px; color:var(--tbea-subtle); font-size:12px; line-height:18px; overflow-wrap:anywhere; }\n.tbea-content > .tbea-image { max-width:720px; margin:12px 0; white-space:normal; }\n.tbea-content > .tbea-image .tbea-image-button { height:auto; min-height:72px; }\n.tbea-content > .tbea-image img { position:static; width:auto; height:auto; max-width:100%; max-height:400px; }\n.tbea-details { display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 8px; padding:12px; margin:8px 0; border-radius:var(--dsw-radius-sm,8px); background:var(--tbea-soft); font-size:12px; line-height:20px; }\n.tbea-details dt { color:var(--tbea-subtle); }\n.tbea-details dd { margin:0; overflow-wrap:anywhere; user-select:text; }\n.tbea-error { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 0; color:var(--tbea-danger); font-size:12px; line-height:20px; overflow-wrap:anywhere; }\n.tbea-status { display:flex; align-items:center; gap:6px; padding:8px 0; color:var(--tbea-subtle); font-size:var(--dsh-content-font-size-secondary,13px); }\n.tbea-empty { margin:12px 0; color:var(--tbea-muted); }\n.tbea-fallback { max-height:300px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--ds-font-family-code,Consolas,monospace); }\n.tbea-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }\n.tbea-spin { animation:tbea-spin 1s linear infinite; }\n@keyframes tbea-spin { to { transform:rotate(360deg); } }\n@media (prefers-reduced-motion:reduce) { .tbea-spin { animation-duration:2s; } }\n\n/* \u6807\u9898\u6362\u884C\u548C\u5B57\u4F53\u653E\u5927\u65F6\uFF0C\u7531\u5B9E\u9645\u9AD8\u5EA6\u5206\u914D\u56FE\u7247\u7A7A\u95F4\uFF0C\u4E0D\u5199\u6B7B\u51CF\u6CD5\u3002 */\n.tbea-image-modal { position:fixed; inset:var(--dsh-frame-chrome-top,0px) 0 0; width:min(1100px,calc(100vw - 32px)); max-width:calc(100vw - 32px); height:min(800px,calc(100dvh - var(--dsh-frame-chrome-top,0px) - 32px)); max-height:calc(100dvh - var(--dsh-frame-chrome-top,0px) - 32px); margin:auto; padding:0; overflow:hidden; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-lg,16px); background:var(--tbea-surface); }\n.tbea-image-modal[open] { display:flex; flex-direction:column; }\n.tbea-image-modal::backdrop { background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.5)); }\n.tbea-modal-head { display:flex; flex:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; min-height:48px; padding:8px 12px; border-bottom:1px solid var(--tbea-border); }\n.tbea-modal-head strong { flex:1 1 100px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--dsh-content-font-size-secondary,13px); font-weight:500; }\n.tbea-modal-tools { display:flex; align-items:center; flex:none; gap:4px; }\n.tbea-zoom-label { min-width:40px; text-align:center; color:var(--tbea-subtle); font-size:12px; line-height:20px; font-variant-numeric:tabular-nums; }\n.tbea-modal-image { flex:1; min-height:0; width:100%; padding:16px; overflow:auto; overscroll-behavior:contain; background:var(--tbea-soft); }\n.tbea-modal-canvas { display:flex; align-items:center; justify-content:center; min-width:100%; min-height:100%; width:max-content; }\n.tbea-modal-image img { display:block; flex:none; height:auto; max-width:none; object-fit:contain; }\n@media(max-width:480px) {\n  .tbea-source-toggle { flex-wrap:wrap; }\n  .tbea-query { flex-basis:100%; order:1; padding-left:22px; }\n  .tbea-source-body { padding:0 10px; }\n  .tbea-modal-head strong { flex-basis:100%; }\n  .tbea-modal-tools { width:100%; justify-content:flex-end; }\n}\n.tbea-library {\n  --tbea-lib-fg: var(--dsw-alias-label-primary, #20242a);\n  --tbea-lib-muted: var(--dsw-alias-label-secondary, #61666b);\n  --tbea-lib-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --tbea-lib-soft: var(--dsw-alias-markdown-code-block, #f7f8fa);\n  --tbea-lib-border: var(--dsw-alias-border-l2, #e3e6ea);\n  --tbea-lib-active: var(--dsw-alias-interactive-bg-active, #edf3ff);\n  --tbea-lib-hover: var(--dsw-alias-interactive-bg-hover, #f4f6f9);\n  --tbea-lib-accent: var(--dsw-alias-state-business-primary, #4176e6);\n  display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; height: 100%;\n  color: var(--tbea-lib-fg); background: var(--tbea-lib-surface); font-size: 13px;\n  container-type: inline-size;\n}\n[data-ds-dark-theme] .tbea-library {\n  --tbea-lib-fg: var(--dsw-alias-label-primary, #ededf1);\n  --tbea-lib-muted: var(--dsw-alias-label-secondary, #b4b7c2);\n  --tbea-lib-surface: var(--dsw-alias-bg-layer-1, #202128);\n  --tbea-lib-soft: var(--dsw-alias-markdown-code-block, #17181e);\n  --tbea-lib-border: var(--dsw-alias-border-l2, #3b3e49);\n  --tbea-lib-active: var(--dsw-alias-interactive-bg-active, #353e53);\n  --tbea-lib-hover: var(--dsw-alias-interactive-bg-hover, #2e303b);\n}\n.tbea-library h1,.tbea-library h2,.tbea-library p { margin: 0; }\n.tbea-library-title { display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:13px 18px;min-height:46px;border-bottom:1px solid var(--tbea-lib-border); }\n.tbea-library-title h1 { font-size:15px;font-weight:600; }\n.tbea-library-title span,.tbea-library-count { color:var(--tbea-lib-muted);font-size:12px; }\n.tbea-library-title span { margin-inline-start:auto; }\n.tbea-library-layout { display:grid;grid-template-columns:minmax(208px,27%) minmax(0,1fr);min-height:0;flex:1; }\n.tbea-library-list { min-width:0;min-height:0;overflow:auto;border-right:1px solid var(--tbea-lib-border); }\n.tbea-library-filters { display:grid;gap:9px;padding:13px 12px 9px;position:sticky;top:0;background:var(--tbea-lib-surface);z-index:1;border-bottom:1px solid var(--tbea-lib-border); }\n.tbea-library-field { display:grid;gap:5px;font-weight:600; }\n.tbea-library-field select,.tbea-library-search { color:var(--tbea-lib-fg);background:var(--tbea-lib-surface);border:1px solid var(--tbea-lib-border);border-radius:6px;min-width:0;min-height:32px; }\n.tbea-library-field select { width:100%;padding:3px 8px;font:inherit;font-weight:400; }\n@supports (appearance:base-select) and selector(select::picker(select)) {\n  .tbea-library-field select,.tbea-library-field select::picker(select) { appearance:base-select; }\n  .tbea-library-field select { align-items:center;gap:8px;padding:4px 10px;cursor:pointer; }\n  .tbea-library-field select::picker-icon { color:var(--tbea-lib-muted); }\n  .tbea-library-field select:open::picker-icon { rotate:180deg; }\n  .tbea-library-field select::picker(select) {\n    box-sizing:border-box;\n    inline-size:anchor-size(width);\n    min-inline-size:0;\n    max-block-size:min(280px,60dvh);\n    margin-block:4px;\n    padding:4px;\n    overflow-y:auto;\n    color:var(--tbea-lib-fg);\n    background:var(--tbea-lib-surface);\n    border:1px solid var(--tbea-lib-border);\n    border-radius:var(--dsw-radius-md,10px);\n    box-shadow:var(--dsw-elevation-panel,0 8px 24px rgba(0,0,0,.14));\n  }\n  .tbea-library-field option {\n    align-items:center;\n    gap:8px;\n    min-height:32px;\n    padding:6px 8px;\n    border-radius:var(--dsw-radius-sm,6px);\n    overflow-wrap:anywhere;\n    white-space:normal;\n    line-height:1.4;\n    cursor:pointer;\n  }\n  .tbea-library-field option:is(:hover,:focus-visible) { background:var(--tbea-lib-hover); }\n  .tbea-library-field option:checked { background:var(--tbea-lib-active);font-weight:600; }\n  .tbea-library-field option:focus-visible { outline:2px solid var(--tbea-lib-accent);outline-offset:-2px; }\n  .tbea-library-field option::checkmark { order:1;margin-inline-start:auto;color:var(--tbea-lib-accent); }\n}\n.tbea-library-description { color:var(--tbea-lib-muted);overflow-wrap:anywhere;max-height:5em;overflow:auto;font-size:12px;line-height:1.5; }\n.tbea-library-search { display:flex;gap:6px;align-items:center;padding:0 8px;color:var(--tbea-lib-muted); }\n.tbea-library-search input { color:var(--tbea-lib-fg);font:inherit;min-width:0;width:100%;min-height:28px;border:0;background:transparent; }\n.tbea-library-search input:focus { outline:none; }\n.tbea-library-search:focus-within,.tbea-library button:focus-visible,.tbea-library select:focus-visible,.tbea-library-pages:focus-visible { outline:2px solid var(--tbea-lib-accent);outline-offset:-2px; }\n.tbea-library-items { list-style:none;margin:0;padding:5px; }\n.tbea-library-items button { width:100%;text-align:left;display:flex;align-items:flex-start;gap:8px;padding:8px 7px;color:inherit;background:transparent;border:0;border-radius:6px;min-height:40px;cursor:pointer; }\n.tbea-library-items button svg { flex:none;margin-top:2px;color:var(--tbea-lib-muted); }\n.tbea-library-items button span { min-width:0; }\n.tbea-library-items button strong { display:block;font-size:13px;line-height:1.35;font-weight:500;overflow-wrap:anywhere; }\n.tbea-library-items button small { display:block;margin-top:3px;font-size:11px;color:var(--tbea-lib-muted); }\n.tbea-library-items button:hover,.tbea-library-button:hover { background:var(--tbea-lib-hover); }\n.tbea-library-items button[aria-current] { background:var(--tbea-lib-active); }\n.tbea-library-reader { display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--tbea-lib-surface); }\n.tbea-library-empty { align-items:center;justify-content:center;gap:8px;color:var(--tbea-lib-muted);text-align:center;padding:20px; }\n.tbea-library-reader-heading { display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--tbea-lib-border); }\n.tbea-library-reader-heading div { min-width:0;flex:1; }\n.tbea-library-reader-heading h2 { font-size:14px;font-weight:600;overflow-wrap:anywhere;line-height:1.4; }\n.tbea-library-reader-heading p { color:var(--tbea-lib-muted);font-size:12px;line-height:1.5; }\n.tbea-preview-progress { padding:12px;color:var(--tbea-lib-muted); }\n.tbea-preview-progress div { display:flex;justify-content:space-between;gap:12px; }\n.tbea-preview-progress progress { display:block;width:100%;height:8px;margin-top:8px;accent-color:var(--tbea-lib-accent); }\n.tbea-library-text { flex:1;min-height:0;overflow:auto;padding:12px clamp(10px,3%,24px);line-height:1.6;overflow-wrap:anywhere; }\n.tbea-library-text pre { white-space:pre-wrap; }\n.tbea-library-text img { max-width:100%;height:auto; }\n.tbea-library-text table { border-collapse:collapse; }\n.tbea-library-pdf-page { display:block;width:100%;height:auto;background:#fff; }\n.tbea-library-state { display:flex;gap:7px;align-items:center;padding:11px 12px;color:var(--tbea-lib-muted);line-height:1.5;overflow-wrap:anywhere; }\n.tbea-library-state svg { flex:none; }\n.tbea-library-error { flex-wrap:wrap; }\n.tbea-library-button { min-height:30px;min-width:30px;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:transparent;color:inherit;border:1px solid var(--tbea-lib-border);border-radius:6px;padding:0 6px;cursor:pointer;font:inherit;flex:none; }\n.tbea-library-pages { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--tbea-lib-soft);padding:14px clamp(7px,2.5cqw,24px); }\n.tbea-library-page { width:min(100%,960px);margin:0 auto 15px;text-align:center; }\n.tbea-library-page figcaption { padding-top:7px;font-size:11px;color:var(--tbea-lib-muted); }\n.tbea-library-sheet { display:grid;place-items:center;background:#fff;border:1px solid var(--tbea-lib-border);overflow:hidden;color:#24262d; }\n.tbea-library-sheet .tbea-library-state { color:#40444c; }\n.tbea-cited-documents { width:min(100%, 960px);margin-inline:auto;padding:12px clamp(10px,3%,24px);box-sizing:border-box;height:auto; }\n.tbea-cited-list { margin:0;padding:0;list-style:none; }\n.tbea-cited-row { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--tbea-lib-border); }\n.tbea-cited-document p { padding-inline-start:24px;color:var(--tbea-lib-muted);font-size:12px;overflow-wrap:anywhere; }\n.tbea-cited-name { display:flex;align-items:flex-start;gap:8px;padding:4px 0;color:var(--tbea-lib-accent);background:none;border:0;text-align:start;font:inherit;font-weight:600;cursor:pointer;overflow-wrap:anywhere; }\n.tbea-cited-name:hover span { text-decoration:underline; }\n.tbea-cited-name svg { flex:none;margin-top:1px; }\n.tbea-cited-turns summary { list-style:none;user-select:none; }\n.tbea-cited-turns summary::-webkit-details-marker { display:none; }\n.tbea-cited-turns ul { list-style:none;display:grid;gap:4px;margin:5px 0 0;padding:0;max-height:160px;overflow:auto; }\n.tbea-cited-turns li button { width:100%; }\n.tbea-cited-preview { display:flex;flex-direction:column;block-size:min(68dvh, 900px);min-height:0;border:1px solid var(--tbea-lib-border);border-radius:8px;overflow:hidden; }\n.tbea-cited-preview .tbea-library-reader { flex:1; }\n.tbea-cited-status { display:inline-block;margin-inline-start:7px;padding:1px 5px;border-radius:5px;background:var(--tbea-lib-active);color:var(--tbea-lib-fg); }\n.tbea-citation-dialog { border:0;padding:0;border-radius:10px;width:min(900px,calc(100vw - 28px));height:min(760px,82dvh);overflow:hidden; }\n.tbea-citation-dialog::backdrop { background:rgba(0,0,0,.45); }\n.tbea-citation-dialog-header { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 12px; }\n.tbea-citation-dialog-header h2 { flex:1 1 240px; margin:0; font-size:inherit; overflow-wrap:anywhere; }\n.tbea-citation-evidence { min-height:0; flex:1; overflow:auto; padding:0 12px 12px; }\n.tbea-citation-focused { border-inline-start:3px solid currentColor; }\n@container (max-width: 590px) {\n  .tbea-library-layout { grid-template-columns:minmax(0,1fr); }\n  .tbea-library-list { border-right:0; }\n  .tbea-library-empty,.tbea-library-has-selection .tbea-library-list { display:none; }\n}\n.tbea-sheet { min-width: 0; min-height: 0; display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 0 12px 12px; }\n.tbea-sheet label, .tbea-sheet-rows { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }\n.tbea-sheet select { max-width: 100%; color: inherit; background: var(--tbea-surface, Canvas); font: inherit; }\n.tbea-sheet-scroll { overflow: auto; min-height: 0; max-height: 65vh; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); }\n.tbea-sheet table { border-collapse: separate; border-spacing: 0; font-size: 0.9em; }\n.tbea-sheet th, .tbea-sheet td { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 4px 8px; }\n.tbea-sheet th { background: var(--tbea-surface, Canvas); }\n.tbea-sheet thead th { position: sticky; top: 0; z-index: 1; }\n.tbea-sheet td { min-width: 96px; max-width: 300px; overflow-wrap: anywhere; white-space: pre-wrap; }\n.tbea-sheet-rows button:disabled { opacity: .5; }\r\n';
-
-// plugin/src/composer.mjs
-function createSelectionClient(rpc) {
-  const sessions = /* @__PURE__ */ new Map();
-  function entry(id) {
-    if (!sessions.has(id)) sessions.set(id, { value: { selected: false, loading: true, error: "" }, listeners: /* @__PURE__ */ new Set(), revision: 0 });
-    return sessions.get(id);
-  }
-  function publish(row, patch) {
-    row.value = { ...row.value, ...patch };
-    for (const listener of row.listeners) listener();
-  }
-  async function refresh(id) {
-    const row = entry(id);
-    if (row.pending || row.refreshing) return;
-    row.refreshing = true;
-    const revision = row.revision;
-    try {
-      const value = await rpc("selection", { sessionId: id });
-      if (revision === row.revision) publish(row, { ...value, loading: false, error: row.selectError || "" });
-    } catch (error) {
-      if (revision === row.revision) publish(row, { loading: false, error: error.message });
-    } finally {
-      row.refreshing = false;
-    }
-  }
-  return {
-    get: (id) => entry(id).value,
-    subscribe(id, listener) {
-      const row = entry(id);
-      row.listeners.add(listener);
-      if (row.listeners.size === 1) {
-        void refresh(id);
-        row.timer = setInterval(() => {
-          void refresh(id);
-        }, 800);
-      }
-      return () => {
-        row.listeners.delete(listener);
-        if (!row.listeners.size) clearInterval(row.timer);
-      };
-    },
-    async select(id, selected) {
-      const row = entry(id);
-      if (row.pending) return;
-      row.pending = true;
-      row.revision++;
-      row.selectError = "";
-      publish(row, { pending: true, pendingAction: "select", error: "" });
-      try {
-        const value = await rpc("select", { sessionId: id, selected });
-        publish(row, { ...value, loading: false, phase: "", message: "", error: "" });
-      } catch (error) {
-        row.selectError = `\u516C\u53F8\u77E5\u8BC6\u5E93\u5F00\u5173\u4FDD\u5B58\u5931\u8D25\uFF1A${error.message}`;
-        publish(row, { loading: false, error: row.selectError });
-      } finally {
-        row.pending = false;
-        publish(row, { pending: false, pendingAction: "" });
-      }
-    },
-    async retry(id) {
-      const row = entry(id);
-      if (row.pending) return;
-      row.pending = true;
-      row.revision++;
-      row.selectError = "";
-      publish(row, { pending: true, pendingAction: "service", error: "" });
-      try {
-        const value = await rpc("service-retry", {});
-        publish(row, { ...value, error: "", loading: false });
-      } catch (error) {
-        row.selectError = error.message;
-        publish(row, { servicePhase: "error", error: error.message });
-      } finally {
-        row.pending = false;
-        publish(row, { pending: false, pendingAction: "" });
-      }
-    }
-  };
-}
-var prefetchDefinition = {
-  kind: "tbea-knowledge-prefetch",
-  target: "chat",
-  match: (event) => event.type === "user/message" && event.data.source?.kind === "tbea-knowledge-prefetch" ? { id: String(event.data.id), role: "start", exclusive: true } : null,
-  start: (_context, match) => match.event.data.source,
-  update: (context) => context.state,
-  buildViewNode(context) {
-    const start = context.start ?? context.matches[0];
-    if (!start || !context.state) return null;
-    return {
-      key: context.key,
-      kind: "tbea-knowledge-prefetch",
-      id: context.id,
-      target: "chat",
-      anchorSeq: start.event.seq,
-      location: start.location,
-      visibility: "visible",
-      groupTree: "input",
-      data: context.state
-    };
-  }
-};
-function registerKnowledgeEntries(ctx, store) {
-  const name = "\u516C\u53F8\u77E5\u8BC6\u5E93";
-  ctx.effect(() => ctx.commandUi.register({
-    name,
-    label: () => name,
-    description: () => "\u5148\u68C0\u7D22\u5F53\u524D\u9879\u76EE\u53EF\u7528\u7684\u77E5\u8BC6\u5E93\uFF0C\u518D\u56DE\u7B54\u3002\u6301\u7EED\u5230\u624B\u52A8\u53D6\u6D88",
-    available: () => true,
-    ui: { kind: "action", run: (session) => {
-      void store.select(session.sessionId, true);
-    } }
-  }), "tbea: company knowledge command");
-}
-
-// plugin/src/library-browser.tsx
-var import_react5 = __toESM(require("react"), 1);
-
-// plugin/src/display-transport.mjs
-var displayPath = "/api/tbea-knowledge";
-
-// plugin/src/library-browser.tsx
-init_pdf_viewer();
-
-// src/preview-messages.ts
-var officeUnavailable = "\u5F53\u524D\u5320\u5B9D\u73AF\u5883\u672A\u63D0\u4F9B Word/PPT \u5185\u7F6E\u8F6C\u6362\uFF0C\u8BF7\u4F7F\u7528\u652F\u6301\u8BE5\u529F\u80FD\u7684\u5320\u5B9D\uFF0C\u6216\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u8F6C\u6362\u7A0B\u5E8F";
-
-// plugin/src/library-browser.tsx
-var SpreadsheetViewer2 = (0, import_react5.lazy)(() => Promise.resolve().then(() => (init_spreadsheet_viewer(), spreadsheet_viewer_exports)).then((module2) => ({ default: module2.SpreadsheetViewer })));
-var states = { disabled: "\u539F\u6587\u9884\u89C8\u672A\u542F\u7528", "converter-required": "\u5F85\u914D\u7F6E\u4E13\u7528\u8F6C\u6362\u7EC4\u4EF6", "office-unavailable": "\u5185\u7F6E Word/PPT \u8F6C\u6362\u4E0D\u53EF\u7528", unsupported: "\u5F53\u524D\u683C\u5F0F\u6682\u4E0D\u652F\u6301\u9884\u89C8" };
-var statusLabels = { available: "\u53EF\u7528", enabled: "\u53EF\u7528", queuing: "\u6392\u961F\u4E2D", parsing: "\u89E3\u6790\u4E2D", indexing: "\u5904\u7406\u4E2D", parseError: "\u89E3\u6790\u5931\u8D25", error: "\u5904\u7406\u5931\u8D25", paused: "\u5DF2\u6682\u505C" };
-function errorMessage(error) {
-  return error instanceof Error ? error.message : "\u77E5\u8BC6\u5E93\u8BF7\u6C42\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002";
-}
-function useLibraryRequest(bridge, action, args, key) {
-  const [state, setState] = (0, import_react5.useState)();
-  const [revision, setRevision] = (0, import_react5.useState)(0);
-  (0, import_react5.useEffect)(() => {
-    if (key === void 0) return;
-    const controller = new AbortController();
-    setState({ key, revision, loading: true });
-    bridge(action, args, controller.signal).then((value) => {
-      if (!controller.signal.aborted) setState({ key, revision, value });
-    }, (error) => {
-      if (!controller.signal.aborted) setState({ key, revision, error: errorMessage(error) });
-    });
-    return () => controller.abort();
-  }, [bridge, action, key, revision]);
-  return { ...state?.key === key && state?.revision === revision ? state : { loading: key !== void 0 }, retry: () => setRevision((value) => value + 1) };
-}
-function Wait({ children }) {
-  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state", role: "status" }, /* @__PURE__ */ import_react5.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), children);
-}
-function Failure({ children, retry }) {
-  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state tbea-library-error", role: "alert" }, /* @__PURE__ */ import_react5.default.createElement("span", null, children), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: retry }, /* @__PURE__ */ import_react5.default.createElement(RotateCcw, { size: 14 }), "\u91CD\u8BD5"));
-}
-function LibraryBrowser({ bridge, pdfAssetPath }) {
-  const directory = useLibraryRequest(bridge, "library-catalog", {}, "catalog");
-  const libraries = directory.value?.libraries ?? [];
-  const [selection, setSelection] = (0, import_react5.useState)("");
-  const active = libraries.find((entry) => entry.id === selection) ?? libraries[0];
-  return /* @__PURE__ */ import_react5.default.createElement("section", { className: "tbea-library", "aria-label": "\u77E5\u8BC6\u5E93\u76EE\u5F55" }, /* @__PURE__ */ import_react5.default.createElement("header", { className: "tbea-library-title" }, /* @__PURE__ */ import_react5.default.createElement(BookOpen, { size: 18, "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("h1", null, "\u77E5\u8BC6\u5E93\u76EE\u5F55"), directory.value?.demo && /* @__PURE__ */ import_react5.default.createElement("span", null, "\u6F14\u793A")), directory.loading ? /* @__PURE__ */ import_react5.default.createElement(Wait, null, "\u6B63\u5728\u8BFB\u53D6\u77E5\u8BC6\u5E93\u2026") : directory.error ? /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: directory.retry }, directory.error) : !active ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state" }, "\u5F53\u524D\u9879\u76EE\u6CA1\u6709\u53EF\u67E5\u770B\u7684\u77E5\u8BC6\u5E93\u3002") : /* @__PURE__ */ import_react5.default.createElement(LibraryContents, { key: active.id, library: active, libraries, select: setSelection, bridge, pdfAssetPath }));
-}
-function LibraryContents({ library, libraries, select, bridge, pdfAssetPath }) {
-  const [filter, setFilter] = (0, import_react5.useState)("");
-  const [selected, setSelected] = (0, import_react5.useState)();
-  const listing = useLibraryRequest(bridge, "library-documents", { libraryId: library.id }, library.id);
-  const documents = listing.value?.documents ?? [];
-  const visible = documents.filter((item) => item.name.toLowerCase().includes(filter.trim().toLowerCase()));
-  return /* @__PURE__ */ import_react5.default.createElement("div", { className: `tbea-library-layout${selected ? " tbea-library-has-selection" : ""}` }, /* @__PURE__ */ import_react5.default.createElement("aside", { className: "tbea-library-list", "aria-label": "\u77E5\u8BC6\u5E93\u6587\u6863" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-filters" }, /* @__PURE__ */ import_react5.default.createElement("label", { className: "tbea-library-field" }, /* @__PURE__ */ import_react5.default.createElement("span", null, "\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react5.default.createElement("select", { value: library.id, onChange: (event) => select(event.target.value) }, libraries.map((entry) => /* @__PURE__ */ import_react5.default.createElement("option", { key: entry.id, value: entry.id }, entry.name)))), library.description && /* @__PURE__ */ import_react5.default.createElement("p", { className: "tbea-library-description" }, library.description), /* @__PURE__ */ import_react5.default.createElement("label", { className: "tbea-library-search" }, /* @__PURE__ */ import_react5.default.createElement(Search, { size: 15, "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("input", { type: "search", value: filter, onChange: (event) => setFilter(event.target.value), placeholder: "\u641C\u7D22\u6587\u6863\u540D\u79F0", "aria-label": "\u641C\u7D22\u6587\u6863\u540D\u79F0" })), listing.value && /* @__PURE__ */ import_react5.default.createElement("span", { className: "tbea-library-count" }, filter.trim() ? `\u627E\u5230 ${visible.length} \u4EFD\u6587\u6863` : `${documents.length} \u4EFD\u6587\u6863`)), listing.loading && /* @__PURE__ */ import_react5.default.createElement(Wait, null, "\u6B63\u5728\u8BFB\u53D6\u6587\u6863\u76EE\u5F55\u2026"), listing.error && /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: listing.retry }, listing.error), listing.value && !listing.value.complete && /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: listing.retry }, `\u5E73\u53F0\u76EE\u5F55\u672A\u53D6\u5168\uFF0C\u5DF2\u663E\u793A ${documents.length}${listing.value.total == null ? "" : `/${listing.value.total}`} \u4EFD\u6587\u6863\u3002`), listing.value && !visible.length && /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state" }, filter.trim() ? "\u6CA1\u6709\u627E\u5230\u5339\u914D\u7684\u6587\u6863\u3002" : "\u5F53\u524D\u6CA1\u6709\u53EF\u663E\u793A\u7684\u6587\u6863\u3002"), /* @__PURE__ */ import_react5.default.createElement("ul", { className: "tbea-library-items" }, visible.map((item) => /* @__PURE__ */ import_react5.default.createElement("li", { key: item.id }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", "aria-current": selected?.id === item.id ? "true" : void 0, title: item.name, onClick: () => setSelected(item) }, /* @__PURE__ */ import_react5.default.createElement(FileText, { size: 16, "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("span", null, /* @__PURE__ */ import_react5.default.createElement("strong", null, item.name), /* @__PURE__ */ import_react5.default.createElement("small", null, [item.format?.toUpperCase() || "\u672A\u77E5\u683C\u5F0F", item.preview !== "available" ? states[item.preview] : void 0].filter(Boolean).join(" \xB7 ")))))))), selected ? /* @__PURE__ */ import_react5.default.createElement(DocumentReader, { key: selected.id, bridge, libraryId: library.id, documentInfo: selected, close: () => setSelected(void 0), pdfAssetPath }) : /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-reader tbea-library-empty" }, /* @__PURE__ */ import_react5.default.createElement(FileText, { size: 24, "aria-hidden": "true" }), "\u9009\u62E9\u4E00\u4EFD\u6587\u6863\u67E5\u770B\u57FA\u672C\u4FE1\u606F\u548C\u539F\u6587\u3002"));
-}
-function formatSize(bytes) {
-  if (bytes < 1024) return `${bytes} B`;
-  return bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-function DocumentReader({ bridge, libraryId, documentInfo, close: close2, requestPreview, pdfAssetPath = displayPath.slice(1), backLabel = "\u8FD4\u56DE\u6587\u6863\u76EE\u5F55" }) {
-  const { id, name, format, status, createdAt, bytes, preview } = documentInfo;
-  const canOpen = requestPreview ?? preview === "available";
-  const state = useLibraryRequest(bridge, "library-open", { libraryId, documentId: id }, canOpen ? JSON.stringify([libraryId, id]) : void 0);
-  const opened = state.value;
-  const [progress, setProgress] = (0, import_react5.useState)(null);
-  (0, import_react5.useEffect)(() => {
-    if (!state.loading) return;
-    setProgress(null);
-    const controller = new AbortController();
-    let timer;
-    const poll = async () => {
-      try {
-        const update = await bridge("library-preview-progress", { libraryId, documentId: id }, controller.signal);
-        if (!controller.signal.aborted) setProgress(update);
-      } catch {
-      }
-      if (!controller.signal.aborted) timer = setTimeout(poll, 400);
-    };
-    timer = setTimeout(poll, 150);
-    return () => {
-      controller.abort();
-      clearTimeout(timer);
-    };
-  }, [bridge, libraryId, id, state.loading]);
-  const progressLabel = {
-    queued: "\u7B49\u5F85\u9884\u89C8\u8D44\u6E90\u2026",
-    details: "\u6B63\u5728\u8BFB\u53D6\u6587\u6863\u8BE6\u60C5\u2026",
-    downloading: "\u6B63\u5728\u4E0B\u8F7D\u539F\u4EF6\u2026",
-    converting: "\u6B63\u5728\u8F6C\u6362\u6587\u6863\u2026",
-    "preparing-text": "\u6B63\u5728\u6392\u7248\u539F\u6587\u2026"
-  };
-  const facts = [format?.toUpperCase(), bytes != null ? formatSize(bytes) : void 0, createdAt ? new Date(createdAt).toLocaleDateString("zh-CN") : void 0, status ? statusLabels[status] ?? status : void 0].filter(Boolean);
-  return /* @__PURE__ */ import_react5.default.createElement("article", { className: "tbea-library-reader", "aria-label": "\u539F\u6587\u9884\u89C8" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-reader-heading" }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "tbea-library-button", "aria-label": backLabel, onClick: close2 }, /* @__PURE__ */ import_react5.default.createElement(ArrowLeft, { size: 16 })), /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("h2", null, name), facts.length > 0 && /* @__PURE__ */ import_react5.default.createElement("p", null, facts.join(" \xB7 ")))), state.loading && /* @__PURE__ */ import_react5.default.createElement(
-    PreviewMeter,
-    {
-      key: progress?.phase,
-      label: progress ? progressLabel[progress.phase] : "\u6B63\u5728\u51C6\u5907\u539F\u6587\u9884\u89C8\u2026",
-      elapsedMs: progress?.elapsedMs,
-      received: progress?.received,
-      total: progress?.total
-    }
-  ), state.error && /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: state.retry }, state.error), preview && preview !== "available" && /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state" }, preview === "office-unavailable" ? officeUnavailable : states[preview], "\u3002"), opened && (opened.pdfBytes ? /* @__PURE__ */ import_react5.default.createElement(PdfViewer, { key: opened.previewId, bridge, previewId: opened.previewId, bytes: opened.pdfBytes, assetPath: pdfAssetPath, restart: state.retry }) : opened.sheetBytes && opened.sheetFormat ? /* @__PURE__ */ import_react5.default.createElement(import_react5.Suspense, { fallback: /* @__PURE__ */ import_react5.default.createElement(PreviewMeter, { label: "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u8868\u2026" }) }, /* @__PURE__ */ import_react5.default.createElement(SpreadsheetViewer2, { key: opened.previewId, bridge, previewId: opened.previewId, bytes: opened.sheetBytes, format: opened.sheetFormat, assetPath: pdfAssetPath, restart: state.retry })) : opened.html !== void 0 && /* @__PURE__ */ import_react5.default.createElement(TextPreview, { key: opened.previewId, bridge, previewId: opened.previewId, html: opened.html })));
-}
-function TextPreview({ bridge, previewId, html }) {
-  const started = (0, import_react5.useRef)(performance.now());
-  (0, import_react5.useEffect)(() => {
-    const frame = requestAnimationFrame(() => {
-      void bridge("library-preview-result", { previewId, status: "ready", elapsedMs: Math.round(performance.now() - started.current) }, AbortSignal.timeout(5e3)).catch(() => {
-      });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [bridge, previewId]);
-  return /* @__PURE__ */ import_react5.default.createElement("div", { "aria-label": "\u6587\u672C\u539F\u6587\u9884\u89C8", className: "tbea-library-text", tabIndex: 0, dangerouslySetInnerHTML: { __html: html } });
-}
-
-// plugin/src/cited-documents-view.tsx
-var import_react6 = __toESM(require("react"), 1);
-
-// plugin/src/cited-documents.ts
-init_contracts();
-
 // node_modules/mdast-util-to-string/lib/index.js
 var emptyOptions = {};
 function toString(value, options) {
@@ -18271,7 +18037,7 @@ function resolveToLabelEnd(events, context) {
       ...events[events.length - 1][1].end
     }
   };
-  const label = {
+  const label2 = {
     type: "label",
     start: {
       ...events[open2][1].start
@@ -18289,11 +18055,11 @@ function resolveToLabelEnd(events, context) {
       ...events[close2 - 2][1].start
     }
   };
-  media = [["enter", group, context], ["enter", label, context]];
+  media = [["enter", group, context], ["enter", label2, context]];
   media = push(media, events.slice(open2 + 1, open2 + offset + 3));
   media = push(media, [["enter", text4, context]]);
   media = push(media, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open2 + offset + 4, close2 - 3), context));
-  media = push(media, [["exit", text4, context], events[close2 - 2], events[close2 - 1], ["exit", label, context]]);
+  media = push(media, [["exit", text4, context], events[close2 - 2], events[close2 - 1], ["exit", label2, context]]);
   media = push(media, events.slice(close2 + 1));
   media = push(media, [["exit", group, context]]);
   splice(events, open2, events.length, media);
@@ -19896,9 +19662,9 @@ function compiler(options) {
     node2.value = data2.replace(/(\r?\n|\r)$/g, "");
   }
   function onexitdefinitionlabelstring(token) {
-    const label = this.resume();
+    const label2 = this.resume();
     const node2 = this.stack[this.stack.length - 1];
-    node2.label = label;
+    node2.label = label2;
     node2.identifier = normalizeIdentifier(this.sliceSerialize(token)).toLowerCase();
   }
   function onexitdefinitiontitlestring() {
@@ -20042,9 +19808,9 @@ function compiler(options) {
     this.data.referenceType = "collapsed";
   }
   function onexitreferencestring(token) {
-    const label = this.resume();
+    const label2 = this.resume();
     const node2 = this.stack[this.stack.length - 1];
-    node2.label = label;
+    node2.label = label2;
     node2.identifier = normalizeIdentifier(this.sliceSerialize(token)).toLowerCase();
     this.data.referenceType = "full";
   }
@@ -20279,7 +20045,1008 @@ function defaultOnError(left, right) {
   }) + ") is still open");
 }
 
+// plugin/src/library-browser.tsx
+var import_react5 = __toESM(require("react"), 1);
+
+// plugin/src/display-transport.mjs
+var displayPath = "/api/tbea-knowledge";
+
+// plugin/src/library-browser.tsx
+init_pdf_viewer();
+
+// src/preview-messages.ts
+var officeUnavailable = "\u5F53\u524D\u5320\u5B9D\u73AF\u5883\u672A\u63D0\u4F9B Word/PPT \u5185\u7F6E\u8F6C\u6362\uFF0C\u8BF7\u4F7F\u7528\u652F\u6301\u8BE5\u529F\u80FD\u7684\u5320\u5B9D\uFF0C\u6216\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u8F6C\u6362\u7A0B\u5E8F";
+
+// plugin/src/library-browser.tsx
+var SpreadsheetViewer2 = (0, import_react5.lazy)(() => Promise.resolve().then(() => (init_spreadsheet_viewer(), spreadsheet_viewer_exports)).then((module2) => ({ default: module2.SpreadsheetViewer })));
+var states = { disabled: "\u539F\u6587\u9884\u89C8\u672A\u542F\u7528", "converter-required": "\u5F85\u914D\u7F6E\u4E13\u7528\u8F6C\u6362\u7EC4\u4EF6", "office-unavailable": "\u5185\u7F6E Word/PPT \u8F6C\u6362\u4E0D\u53EF\u7528", unsupported: "\u5F53\u524D\u683C\u5F0F\u6682\u4E0D\u652F\u6301\u9884\u89C8" };
+var statusLabels = { available: "\u53EF\u7528", enabled: "\u53EF\u7528", queuing: "\u6392\u961F\u4E2D", parsing: "\u89E3\u6790\u4E2D", indexing: "\u5904\u7406\u4E2D", parseError: "\u89E3\u6790\u5931\u8D25", error: "\u5904\u7406\u5931\u8D25", paused: "\u5DF2\u6682\u505C" };
+function errorMessage(error) {
+  return error instanceof Error ? error.message : "\u77E5\u8BC6\u5E93\u8BF7\u6C42\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002";
+}
+function useLibraryRequest(bridge, action, args, key) {
+  const [state, setState] = (0, import_react5.useState)();
+  const [revision, setRevision] = (0, import_react5.useState)(0);
+  (0, import_react5.useEffect)(() => {
+    if (key === void 0) return;
+    const controller = new AbortController();
+    setState({ key, revision, loading: true });
+    bridge(action, args, controller.signal).then((value) => {
+      if (!controller.signal.aborted) setState({ key, revision, value });
+    }, (error) => {
+      if (!controller.signal.aborted) setState({ key, revision, error: errorMessage(error) });
+    });
+    return () => controller.abort();
+  }, [bridge, action, key, revision]);
+  return { ...state?.key === key && state?.revision === revision ? state : { loading: key !== void 0 }, retry: () => setRevision((value) => value + 1) };
+}
+function Wait({ children }) {
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state", role: "status" }, /* @__PURE__ */ import_react5.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), children);
+}
+function Failure({ children, retry }) {
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state tbea-library-error", role: "alert" }, /* @__PURE__ */ import_react5.default.createElement("span", null, children), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: retry }, /* @__PURE__ */ import_react5.default.createElement(RotateCcw, { size: 14 }), "\u91CD\u8BD5"));
+}
+function LibraryBrowser({ bridge, pdfAssetPath }) {
+  const directory = useLibraryRequest(bridge, "library-catalog", {}, "catalog");
+  const libraries = directory.value?.libraries ?? [];
+  const [selection, setSelection] = (0, import_react5.useState)("");
+  const active = libraries.find((entry) => entry.id === selection) ?? libraries[0];
+  return /* @__PURE__ */ import_react5.default.createElement("section", { className: "tbea-library", "aria-label": "\u77E5\u8BC6\u5E93\u76EE\u5F55" }, /* @__PURE__ */ import_react5.default.createElement("header", { className: "tbea-library-title" }, /* @__PURE__ */ import_react5.default.createElement(BookOpen, { size: 18, "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("h1", null, "\u77E5\u8BC6\u5E93\u76EE\u5F55"), directory.value?.demo && /* @__PURE__ */ import_react5.default.createElement("span", null, "\u6F14\u793A")), directory.loading ? /* @__PURE__ */ import_react5.default.createElement(Wait, null, "\u6B63\u5728\u8BFB\u53D6\u77E5\u8BC6\u5E93\u2026") : directory.error ? /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: directory.retry }, directory.error) : !active ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state" }, "\u5F53\u524D\u9879\u76EE\u6CA1\u6709\u53EF\u67E5\u770B\u7684\u77E5\u8BC6\u5E93\u3002") : /* @__PURE__ */ import_react5.default.createElement(LibraryContents, { key: active.id, library: active, libraries, select: setSelection, bridge, pdfAssetPath }));
+}
+function LibraryContents({ library, libraries, select, bridge, pdfAssetPath }) {
+  const [filter, setFilter] = (0, import_react5.useState)("");
+  const [selected, setSelected] = (0, import_react5.useState)();
+  const listing = useLibraryRequest(bridge, "library-documents", { libraryId: library.id }, library.id);
+  const documents = listing.value?.documents ?? [];
+  const visible = documents.filter((item) => item.name.toLowerCase().includes(filter.trim().toLowerCase()));
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: `tbea-library-layout${selected ? " tbea-library-has-selection" : ""}` }, /* @__PURE__ */ import_react5.default.createElement("aside", { className: "tbea-library-list", "aria-label": "\u77E5\u8BC6\u5E93\u6587\u6863" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-filters" }, /* @__PURE__ */ import_react5.default.createElement("label", { className: "tbea-library-field" }, /* @__PURE__ */ import_react5.default.createElement("span", null, "\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react5.default.createElement("select", { value: library.id, onChange: (event) => select(event.target.value) }, libraries.map((entry) => /* @__PURE__ */ import_react5.default.createElement("option", { key: entry.id, value: entry.id }, entry.name)))), library.description && /* @__PURE__ */ import_react5.default.createElement("p", { className: "tbea-library-description" }, library.description), /* @__PURE__ */ import_react5.default.createElement("label", { className: "tbea-library-search" }, /* @__PURE__ */ import_react5.default.createElement(Search, { size: 15, "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("input", { type: "search", value: filter, onChange: (event) => setFilter(event.target.value), placeholder: "\u641C\u7D22\u6587\u6863\u540D\u79F0", "aria-label": "\u641C\u7D22\u6587\u6863\u540D\u79F0" })), listing.value && /* @__PURE__ */ import_react5.default.createElement("span", { className: "tbea-library-count" }, filter.trim() ? `\u627E\u5230 ${visible.length} \u4EFD\u6587\u6863` : `${documents.length} \u4EFD\u6587\u6863`)), listing.loading && /* @__PURE__ */ import_react5.default.createElement(Wait, null, "\u6B63\u5728\u8BFB\u53D6\u6587\u6863\u76EE\u5F55\u2026"), listing.error && /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: listing.retry }, listing.error), listing.value && !listing.value.complete && /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: listing.retry }, `\u5E73\u53F0\u76EE\u5F55\u672A\u53D6\u5168\uFF0C\u5DF2\u663E\u793A ${documents.length}${listing.value.total == null ? "" : `/${listing.value.total}`} \u4EFD\u6587\u6863\u3002`), listing.value && !visible.length && /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state" }, filter.trim() ? "\u6CA1\u6709\u627E\u5230\u5339\u914D\u7684\u6587\u6863\u3002" : "\u5F53\u524D\u6CA1\u6709\u53EF\u663E\u793A\u7684\u6587\u6863\u3002"), /* @__PURE__ */ import_react5.default.createElement("ul", { className: "tbea-library-items" }, visible.map((item) => /* @__PURE__ */ import_react5.default.createElement("li", { key: item.id }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", "aria-current": selected?.id === item.id ? "true" : void 0, title: item.name, onClick: () => setSelected(item) }, /* @__PURE__ */ import_react5.default.createElement(FileText, { size: 16, "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("span", null, /* @__PURE__ */ import_react5.default.createElement("strong", null, item.name), /* @__PURE__ */ import_react5.default.createElement("small", null, [item.format?.toUpperCase() || "\u672A\u77E5\u683C\u5F0F", item.preview !== "available" ? states[item.preview] : void 0].filter(Boolean).join(" \xB7 ")))))))), selected ? /* @__PURE__ */ import_react5.default.createElement(DocumentReader, { key: selected.id, bridge, libraryId: library.id, documentInfo: selected, close: () => setSelected(void 0), pdfAssetPath }) : /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-reader tbea-library-empty" }, /* @__PURE__ */ import_react5.default.createElement(FileText, { size: 24, "aria-hidden": "true" }), "\u9009\u62E9\u4E00\u4EFD\u6587\u6863\u67E5\u770B\u57FA\u672C\u4FE1\u606F\u548C\u539F\u6587\u3002"));
+}
+function formatSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  return bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+function DocumentReader({ bridge, libraryId, documentInfo, close: close2, requestPreview, pdfAssetPath = displayPath.slice(1), backLabel = "\u8FD4\u56DE\u6587\u6863\u76EE\u5F55" }) {
+  const { id, name, format, status, createdAt, bytes, preview } = documentInfo;
+  const canOpen = requestPreview ?? preview === "available";
+  const state = useLibraryRequest(bridge, "library-open", { libraryId, documentId: id }, canOpen ? JSON.stringify([libraryId, id]) : void 0);
+  const opened = state.value;
+  const [progress, setProgress] = (0, import_react5.useState)(null);
+  (0, import_react5.useEffect)(() => {
+    if (!state.loading) return;
+    setProgress(null);
+    const controller = new AbortController();
+    let timer;
+    const poll = async () => {
+      try {
+        const update = await bridge("library-preview-progress", { libraryId, documentId: id }, controller.signal);
+        if (!controller.signal.aborted) setProgress(update);
+      } catch {
+      }
+      if (!controller.signal.aborted) timer = setTimeout(poll, 400);
+    };
+    timer = setTimeout(poll, 150);
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, [bridge, libraryId, id, state.loading]);
+  const progressLabel = {
+    queued: "\u7B49\u5F85\u9884\u89C8\u8D44\u6E90\u2026",
+    details: "\u6B63\u5728\u8BFB\u53D6\u6587\u6863\u8BE6\u60C5\u2026",
+    downloading: "\u6B63\u5728\u4E0B\u8F7D\u539F\u4EF6\u2026",
+    converting: "\u6B63\u5728\u8F6C\u6362\u6587\u6863\u2026",
+    "preparing-text": "\u6B63\u5728\u6392\u7248\u539F\u6587\u2026"
+  };
+  const facts = [format?.toUpperCase(), bytes != null ? formatSize(bytes) : void 0, createdAt ? new Date(createdAt).toLocaleDateString("zh-CN") : void 0, status ? statusLabels[status] ?? status : void 0].filter(Boolean);
+  return /* @__PURE__ */ import_react5.default.createElement("article", { className: "tbea-library-reader", "aria-label": "\u539F\u6587\u9884\u89C8" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-reader-heading" }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "tbea-library-button", "aria-label": backLabel, onClick: close2 }, /* @__PURE__ */ import_react5.default.createElement(ArrowLeft, { size: 16 })), /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("h2", null, name), facts.length > 0 && /* @__PURE__ */ import_react5.default.createElement("p", null, facts.join(" \xB7 ")))), state.loading && /* @__PURE__ */ import_react5.default.createElement(
+    PreviewMeter,
+    {
+      key: progress?.phase,
+      label: progress ? progressLabel[progress.phase] : "\u6B63\u5728\u51C6\u5907\u539F\u6587\u9884\u89C8\u2026",
+      elapsedMs: progress?.elapsedMs,
+      received: progress?.received,
+      total: progress?.total
+    }
+  ), state.error && /* @__PURE__ */ import_react5.default.createElement(Failure, { retry: state.retry }, state.error), preview && preview !== "available" && /* @__PURE__ */ import_react5.default.createElement("div", { className: "tbea-library-state" }, preview === "office-unavailable" ? officeUnavailable : states[preview], "\u3002"), opened && (opened.pdfBytes ? /* @__PURE__ */ import_react5.default.createElement(PdfViewer, { key: opened.previewId, bridge, previewId: opened.previewId, bytes: opened.pdfBytes, assetPath: pdfAssetPath, restart: state.retry }) : opened.sheetBytes && opened.sheetFormat ? /* @__PURE__ */ import_react5.default.createElement(import_react5.Suspense, { fallback: /* @__PURE__ */ import_react5.default.createElement(PreviewMeter, { label: "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u8868\u2026" }) }, /* @__PURE__ */ import_react5.default.createElement(SpreadsheetViewer2, { key: opened.previewId, bridge, previewId: opened.previewId, bytes: opened.sheetBytes, format: opened.sheetFormat, assetPath: pdfAssetPath, restart: state.retry })) : opened.html !== void 0 && /* @__PURE__ */ import_react5.default.createElement(TextPreview, { key: opened.previewId, bridge, previewId: opened.previewId, html: opened.html })));
+}
+function TextPreview({ bridge, previewId, html }) {
+  const started = (0, import_react5.useRef)(performance.now());
+  (0, import_react5.useEffect)(() => {
+    const frame = requestAnimationFrame(() => {
+      void bridge("library-preview-result", { previewId, status: "ready", elapsedMs: Math.round(performance.now() - started.current) }, AbortSignal.timeout(5e3)).catch(() => {
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [bridge, previewId]);
+  return /* @__PURE__ */ import_react5.default.createElement("div", { "aria-label": "\u6587\u672C\u539F\u6587\u9884\u89C8", className: "tbea-library-text", tabIndex: 0, dangerouslySetInnerHTML: { __html: html } });
+}
+
+// plugin/src/chunk-reader.jsx
+async function copyText(value) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(value);
+  const input = document.createElement("textarea");
+  input.value = value;
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.append(input);
+  input.select();
+  const ok = document.execCommand("copy");
+  input.remove();
+  if (!ok) throw new Error("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u9009\u4E2D\u6587\u5B57\u540E\u6309 Ctrl+C");
+}
+var mathOptions = {
+  delimiters: [
+    { left: "$$", right: "$$", display: true },
+    { left: "\\[", right: "\\]", display: true },
+    { left: "\\(", right: "\\)", display: false },
+    { left: "$", right: "$", display: false }
+  ],
+  // Chromium 120+ 原生排版 MathML，内网构建无需单独加载 KaTeX 字体或样式。
+  output: "mathml",
+  trust: false,
+  maxSize: 20,
+  strict: "ignore",
+  errorCallback: () => {
+  }
+  // 保留无法解析的原始公式。
+};
+function CitationText({ value }) {
+  const element2 = (0, import_react6.useRef)(null);
+  (0, import_react6.useLayoutEffect)(() => {
+    element2.current.textContent = value;
+    renderMathInElement(element2.current, mathOptions);
+  }, [value]);
+  return /* @__PURE__ */ import_react6.default.createElement("span", { className: "tbea-math-text", ref: element2 });
+}
+function ReadingText({ value }) {
+  if (!/^(?:#{1,6} |[-*+] |\d+\. |> )|\*\*|```/m.test(value)) return /* @__PURE__ */ import_react6.default.createElement(CitationText, { value });
+  const formulas = [];
+  const markdown = value.replace(
+    /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^\n$]+\$|[A-Za-z0-9]+(?:\*[A-Za-z0-9]+){2,}/g,
+    (token) => "\uE000" + (formulas.push(token) - 1) + "\uE001"
+  );
+  const restore = (text4) => text4?.replace(/\uE000(\d+)\uE001/g, (token, i) => formulas[i] ?? token);
+  function render3(node2, key) {
+    const children = node2.children?.map(render3);
+    switch (node2.type) {
+      case "heading":
+        return /* @__PURE__ */ import_react6.default.createElement("strong", { className: "tbea-field", key }, children);
+      case "list":
+        return node2.ordered ? /* @__PURE__ */ import_react6.default.createElement("ol", { key, start: node2.start }, children) : /* @__PURE__ */ import_react6.default.createElement("ul", { key }, children);
+      case "listItem":
+        return /* @__PURE__ */ import_react6.default.createElement("li", { key }, children);
+      case "paragraph":
+        return /* @__PURE__ */ import_react6.default.createElement("p", { key }, children);
+      case "strong":
+        return /* @__PURE__ */ import_react6.default.createElement("strong", { key }, children);
+      case "emphasis":
+        return /* @__PURE__ */ import_react6.default.createElement("em", { key }, children);
+      case "break":
+        return /* @__PURE__ */ import_react6.default.createElement("br", { key });
+      case "inlineCode":
+      case "code":
+        return /* @__PURE__ */ import_react6.default.createElement("code", { key }, restore(node2.value));
+      case "text":
+        return /* @__PURE__ */ import_react6.default.createElement(CitationText, { key, value: restore(node2.value) });
+      default:
+        return /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, { key }, children ?? node2.alt ?? node2.value);
+    }
+  }
+  return /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-reading" }, fromMarkdown(markdown).children.map(render3));
+}
+function RegionalRecord({ text: text4 }) {
+  const [intro, ...sections] = text4.split(/^##[ \t]+/m);
+  return /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-record" }, intro.trim() && /* @__PURE__ */ import_react6.default.createElement(ReadingText, { value: intro.trim() }), sections.map((section, index2) => {
+    const [name, ...lines] = section.split(/\r?\n/);
+    const value = lines.join("\n").trim();
+    const label2 = name.trim();
+    if (!value) return /* @__PURE__ */ import_react6.default.createElement("strong", { key: index2 }, label2);
+    if (label2 === "\u5185\u5BB9" || label2 === "\u89E3\u51B3\u63AA\u65BD") return /* @__PURE__ */ import_react6.default.createElement("div", { key: index2 }, /* @__PURE__ */ import_react6.default.createElement("strong", { className: "tbea-field" }, label2 === "\u5185\u5BB9" ? "\u4E3B\u8981\u5185\u5BB9" : label2), /* @__PURE__ */ import_react6.default.createElement(ReadingText, { value }));
+    return /* @__PURE__ */ import_react6.default.createElement("div", { key: index2, className: "tbea-record-row" }, /* @__PURE__ */ import_react6.default.createElement("span", null, label2 === "\u7528\u4E8E" ? "\u9002\u7528\u8303\u56F4" : label2), /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement(ReadingText, { value })));
+  }));
+}
+function sourceText(c) {
+  return [c.documentName, c.content, ...c.tables.map((t) => t.rows.map((row) => row.map((cell) => cell.text).join("	")).join("\n"))].filter(Boolean).join("\n\n");
+}
+function Original({ citation, bridge, close: close2 }) {
+  const dialog = (0, import_react6.useRef)();
+  (0, import_react6.useEffect)(() => {
+    dialog.current.showModal();
+  }, []);
+  return /* @__PURE__ */ import_react6.default.createElement("dialog", { className: "tbea-citation-dialog", ref: dialog, onClose: close2 }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library" }, /* @__PURE__ */ import_react6.default.createElement(
+    DocumentReader,
+    {
+      bridge,
+      libraryId: citation.knowledgeBaseId,
+      documentInfo: { id: citation.documentId, name: citation.documentName },
+      requestPreview: true,
+      backLabel: "\u8FD4\u56DE\u53C2\u8003\u6765\u6E90",
+      close: () => dialog.current.close()
+    }
+  )));
+}
+function CitationBody({ content: content3, placements, snapshotId, bridge }) {
+  let cursor = 0;
+  const illustrations = placements.map(({ offset, image }, index2) => {
+    const text4 = content3.slice(cursor, offset).trim();
+    cursor = offset;
+    return /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, { key: `${image.id}-${index2}` }, text4 && /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement(ReadingText, { value: text4 })), /* @__PURE__ */ import_react6.default.createElement(ImagePreview, { image, snapshotId, bridge }));
+  });
+  const tail = content3.slice(cursor).trim();
+  return /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, illustrations, tail && /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement(ReadingText, { value: tail })));
+}
+function Citation({ view, reading = false, number, citation: c, snapshotId, bridge, onRefresh, initiallyExpanded = false }) {
+  const contentId = (0, import_react6.useId)();
+  const detailId = (0, import_react6.useId)();
+  const imageById = new Map(c.images.map((image) => [image.id, image]));
+  const placements = (c.imagePlacements ?? []).flatMap(({ offset, imageId, caption }) => {
+    const image = imageById.get(imageId);
+    return image ? [{ offset, image: { ...image, caption: caption || image.caption } }] : [];
+  });
+  const inlineIds = new Set(placements.map(({ image }) => image.id));
+  const galleryImages = c.images.filter((image) => !inlineIds.has(image.id));
+  const [original, setOriginal] = (0, import_react6.useState)(false);
+  const structured = /^##\s+(内容|解决措施|用于|影响的图纸部件)\s*$/m.test(c.content);
+  const clean = c.content.replace(/^#\s+\d+\s*$/m, "").trim();
+  const summary = clean.split(/^##\s+内容\s*$/m).at(-1).split(/^##\s+/m)[0].replace(/^#+ +/gm, "").replaceAll("**", "").trim();
+  const heading = clean.match(/^# +(.+)$/m)?.[1];
+  const title = heading || (/^\d+\.md$/i.test(c.documentName) && summary ? summary.split(/[。；\n]/)[0].slice(0, 38) : c.documentName);
+  const region = c.content.match(/^## +用于\s+([^#\r\n]+)/m)?.[1];
+  const hasPreview = structured || placements.length > 0 || c.content.length > 115 || c.content.split(/\r?\n/).length > 3;
+  const [expanded, setExpanded] = (0, import_react6.useState)(initiallyExpanded);
+  const [detail, setDetail] = (0, import_react6.useState)(false);
+  const [busy, setBusy] = (0, import_react6.useState)(false);
+  const [error, setError] = (0, import_react6.useState)("");
+  const [copied, setCopied] = (0, import_react6.useState)(false);
+  const timer = (0, import_react6.useRef)();
+  const collapsed = hasPreview && !expanded;
+  const preview = placements.length ? c.content.slice(0, placements[0].offset).trimEnd() : summary || clean;
+  const contentLabel = placements.length ? "\u56FE\u6587" : "\u6587\u5B57";
+  (0, import_react6.useEffect)(() => () => clearTimeout(timer.current), []);
+  async function refresh() {
+    setBusy(true);
+    setError("");
+    try {
+      onRefresh(await bridge("refresh", { snapshotId, citationId: c.citationId }));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function copy() {
+    try {
+      await copyText(sourceText(c));
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1500);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  if (original && reading) return /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library tbea-inline-reader" }, /* @__PURE__ */ import_react6.default.createElement(
+    DocumentReader,
+    {
+      bridge,
+      libraryId: c.knowledgeBaseId,
+      documentInfo: { id: c.documentId, name: c.documentName },
+      requestPreview: true,
+      backLabel: "\u8FD4\u56DE\u8D44\u6599",
+      close: () => setOriginal(false)
+    }
+  ));
+  return /* @__PURE__ */ import_react6.default.createElement("article", { className: "tbea-citation", "data-tbea-citation": c.citationId }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-citation-head" }, number ? /* @__PURE__ */ import_react6.default.createElement("span", { className: "tbea-number" }, String(number).padStart(2, "0")) : /* @__PURE__ */ import_react6.default.createElement(FileText, { size: 16 }), /* @__PURE__ */ import_react6.default.createElement("strong", { title: c.documentName }, title || c.documentName), /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-icon", type: "button", title: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u5207\u7247\u5185\u5BB9", "aria-label": copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u5207\u7247\u5185\u5BB9", onClick: copy }, copied ? /* @__PURE__ */ import_react6.default.createElement(Check, { size: 16 }) : /* @__PURE__ */ import_react6.default.createElement(Copy, { size: 16 })), /* @__PURE__ */ import_react6.default.createElement("span", { className: "tbea-sr-only", role: "status" }, copied ? "\u5207\u7247\u5185\u5BB9\u5DF2\u590D\u5236" : "")), /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-meta" }, /* @__PURE__ */ import_react6.default.createElement("span", null, c.knowledgeBaseName), region && /* @__PURE__ */ import_react6.default.createElement("span", null, region), title !== c.documentName && /* @__PURE__ */ import_react6.default.createElement("span", null, c.documentName), c.page ? /* @__PURE__ */ import_react6.default.createElement("span", null, "\u7B2C ", c.page, " \u9875") : null, c.documentVersion ? /* @__PURE__ */ import_react6.default.createElement("span", null, "\u7248\u672C ", c.documentVersion) : null, c.effectiveDate ? /* @__PURE__ */ import_react6.default.createElement("span", null, c.effectiveDate, " \u751F\u6548") : null, typeof c.score === "number" ? /* @__PURE__ */ import_react6.default.createElement("span", { title: "\u68C0\u7D22\u76F8\u5173\u5206\u6570\uFF0C\u4E0D\u4EE3\u8868\u7B54\u6848\u6B63\u786E\u7387" }, "\u76F8\u5173\u5EA6 ", c.score.toFixed(3)) : null), c.content || placements.length ? /* @__PURE__ */ import_react6.default.createElement("div", { id: contentId, className: `tbea-content ${collapsed ? "tbea-collapsed" : ""}` }, collapsed ? preview && /* @__PURE__ */ import_react6.default.createElement(ReadingText, { value: preview }) : structured && !placements.length ? /* @__PURE__ */ import_react6.default.createElement(RegionalRecord, { text: clean }) : /* @__PURE__ */ import_react6.default.createElement(CitationBody, { content: placements.length ? c.content : clean || c.content, placements, snapshotId, bridge })) : null, c.tables.map((table, index2) => /* @__PURE__ */ import_react6.default.createElement(Table, { key: index2, table, index: index2 })), galleryImages.length ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-gallery" }, galleryImages.map((image) => /* @__PURE__ */ import_react6.default.createElement(ImagePreview, { key: image.id, image, snapshotId, bridge }))) : null, /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-citation-actions" }, hasPreview ? /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-text-button", type: "button", "aria-expanded": expanded, "aria-controls": contentId, onClick: () => setExpanded(!expanded) }, expanded ? "\u6536\u8D77" : "\u5C55\u5F00", contentLabel) : null, view && bridge.open && /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-text-button", onClick: () => {
+    if (!bridge.open(view, c)) setExpanded(true);
+  } }, "\u9605\u8BFB\u8D44\u6599"), c.documentId && (!initiallyExpanded || reading) && /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-text-button", type: "button", onClick: () => setOriginal(true) }, "\u67E5\u770B\u539F\u6587"), original && /* @__PURE__ */ import_react6.default.createElement(Original, { bridge, citation: c, close: () => setOriginal(false) }), /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-text-button", type: "button", "aria-expanded": detail, "aria-controls": detailId, onClick: () => setDetail(!detail) }, detail ? "\u6536\u8D77\u5207\u7247\u8BE6\u60C5" : "\u5207\u7247\u8BE6\u60C5"), onRefresh && /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-icon", type: "button", disabled: busy, title: "\u91CD\u65B0\u83B7\u53D6\u5E73\u53F0\u5207\u7247\u8BE6\u60C5", "aria-label": "\u91CD\u65B0\u83B7\u53D6\u5E73\u53F0\u5207\u7247\u8BE6\u60C5", onClick: refresh }, busy ? /* @__PURE__ */ import_react6.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }) : /* @__PURE__ */ import_react6.default.createElement(RefreshCw, { size: 16 }))), detail ? /* @__PURE__ */ import_react6.default.createElement("dl", { className: "tbea-details", id: detailId }, /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u6587\u6863"), /* @__PURE__ */ import_react6.default.createElement("dd", null, c.documentName), /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react6.default.createElement("dd", null, c.knowledgeBaseName), /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u5F15\u7528\u7F16\u53F7"), /* @__PURE__ */ import_react6.default.createElement("dd", null, c.citationId), /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u5207\u7247 ID"), /* @__PURE__ */ import_react6.default.createElement("dd", null, c.chunkId || "\u5E73\u53F0\u672A\u63D0\u4F9B"), /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u6587\u6863 ID"), /* @__PURE__ */ import_react6.default.createElement("dd", null, c.documentId || "\u5E73\u53F0\u672A\u63D0\u4F9B"), /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u77E5\u8BC6\u5E93 ID"), /* @__PURE__ */ import_react6.default.createElement("dd", null, c.knowledgeBaseId), /* @__PURE__ */ import_react6.default.createElement("dt", null, "\u539F\u59CB\u6587\u5B57"), /* @__PURE__ */ import_react6.default.createElement("dd", null, /* @__PURE__ */ import_react6.default.createElement("details", null, /* @__PURE__ */ import_react6.default.createElement("summary", null, "\u67E5\u770B\u539F\u59CB\u5185\u5BB9"), /* @__PURE__ */ import_react6.default.createElement("pre", null, c.content)))) : null, error ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "tbea-error", role: "alert" }, error) : null);
+}
+function Table({ table, index: index2 }) {
+  const [status, setStatus] = (0, import_react6.useState)("\u590D\u5236\u8868\u683C");
+  const copy = async () => {
+    try {
+      await copyText(table.rows.map((row) => row.map((cell) => cell.text.replace(/[\t\n]/g, " ")).join("	")).join("\n"));
+      setStatus("\u5DF2\u590D\u5236");
+    } catch {
+      setStatus("\u590D\u5236\u5931\u8D25");
+    }
+  };
+  return /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-text-button", onClick: copy }, status), /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-table-scroll", tabIndex: 0, role: "region", "aria-label": `\u5207\u7247\u8868\u683C ${index2 + 1}` }, /* @__PURE__ */ import_react6.default.createElement("table", { className: "tbea-table" }, /* @__PURE__ */ import_react6.default.createElement("tbody", null, table.rows.map((row, r) => /* @__PURE__ */ import_react6.default.createElement("tr", { key: r }, row.map((cell, column) => {
+    const Tag = cell.header ? "th" : "td";
+    return /* @__PURE__ */ import_react6.default.createElement(Tag, { key: column, colSpan: cell.colSpan, rowSpan: cell.rowSpan }, /* @__PURE__ */ import_react6.default.createElement(CitationText, { value: cell.text }));
+  })))))));
+}
+function ImagePreview({ image, snapshotId, bridge }) {
+  const [src, setSrc] = (0, import_react6.useState)("");
+  const [error, setError] = (0, import_react6.useState)("");
+  const [retry, setRetry] = (0, import_react6.useState)(0);
+  const [open2, setOpen] = (0, import_react6.useState)(false);
+  (0, import_react6.useEffect)(() => {
+    const controller = new AbortController();
+    let objectUrl;
+    setError("");
+    setSrc("");
+    bridge("asset", { snapshotId, imageId: image.id }, controller.signal).then((result) => {
+      if (controller.signal.aborted) return;
+      objectUrl = URL.createObjectURL(new Blob([result.bytes], { type: result.mediaType }));
+      setSrc(objectUrl);
+    }).catch((e) => {
+      if (!controller.signal.aborted) setError(e.message);
+    });
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [snapshotId, image.id, bridge, retry]);
+  return /* @__PURE__ */ import_react6.default.createElement("figure", { className: "tbea-image" }, /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-image-button", type: "button", title: "\u67E5\u770B\u5927\u56FE", "aria-label": "\u67E5\u770B\u5927\u56FE", disabled: !src, onClick: () => setOpen(true) }, src ? /* @__PURE__ */ import_react6.default.createElement("img", { src, alt: image.caption || "\u77E5\u8BC6\u5E93\u5173\u8054\u56FE\u7247", onError: () => {
+    setError("\u56FE\u7247\u65E0\u6CD5\u89E3\u7801\uFF0C\u8BF7\u5237\u65B0\u5207\u7247\u540E\u91CD\u8BD5");
+    setSrc("");
+  } }) : error ? /* @__PURE__ */ import_react6.default.createElement(Image, { size: 24 }) : /* @__PURE__ */ import_react6.default.createElement(LoaderCircle, { size: 20, className: "tbea-spin" })), image.caption ? /* @__PURE__ */ import_react6.default.createElement("figcaption", null, /* @__PURE__ */ import_react6.default.createElement(CitationText, { value: image.caption })) : null, error ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-error" }, error, /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-icon", title: "\u91CD\u8BD5\u56FE\u7247", type: "button", onClick: () => setRetry((r) => r + 1) }, /* @__PURE__ */ import_react6.default.createElement(RefreshCw, { size: 15 }))) : null, open2 && src ? /* @__PURE__ */ import_react6.default.createElement(ImageModal, { src, caption: image.caption || "\u77E5\u8BC6\u5E93\u5173\u8054\u56FE\u7247", onClose: () => setOpen(false) }) : null);
+}
+function ImageModal({ src, caption, onClose }) {
+  const [scale, setScale] = (0, import_react6.useState)(1);
+  const [natural, setNatural] = (0, import_react6.useState)();
+  const [fit, setFit] = (0, import_react6.useState)(1);
+  const dialog = (0, import_react6.useRef)();
+  const viewport = (0, import_react6.useRef)();
+  const closeButton = (0, import_react6.useRef)();
+  (0, import_react6.useEffect)(() => {
+    const node2 = dialog.current;
+    const previous2 = document.activeElement;
+    node2.showModal();
+    closeButton.current?.focus();
+    return () => {
+      node2.close();
+      if (previous2?.isConnected) previous2.focus();
+    };
+  }, []);
+  (0, import_react6.useEffect)(() => {
+    if (!natural) return;
+    const node2 = viewport.current;
+    const update = () => setFit(Math.max(0.01, Math.min((node2.clientWidth - 32) / natural.width, (node2.clientHeight - 32) / natural.height, 1)));
+    const observer = new ResizeObserver(update);
+    observer.observe(node2);
+    update();
+    return () => observer.disconnect();
+  }, [natural]);
+  function keepFocus(event) {
+    if (event.key !== "Tab") return;
+    const items = [...dialog.current.querySelectorAll('button:not(:disabled),a[href],[tabindex="0"]')];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
+  return /* @__PURE__ */ import_react6.default.createElement("dialog", { className: "tbea-image-modal", ref: dialog, "aria-label": caption, onKeyDown: keepFocus, onCancel: (event) => {
+    event.preventDefault();
+    onClose();
+  }, onClick: (event) => {
+    if (event.target === event.currentTarget) onClose();
+  } }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-modal-head" }, /* @__PURE__ */ import_react6.default.createElement("strong", { title: caption }, caption), /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-modal-tools", role: "toolbar", "aria-label": "\u56FE\u7247\u9884\u89C8\u5DE5\u5177" }, /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-icon", title: "\u7F29\u5C0F", "aria-label": "\u7F29\u5C0F", type: "button", disabled: scale <= 0.5, onClick: () => setScale((s) => Math.max(0.5, s - 0.25)) }, /* @__PURE__ */ import_react6.default.createElement(ZoomOut, { size: 16 })), /* @__PURE__ */ import_react6.default.createElement("span", { className: "tbea-zoom-label", role: "status", "aria-label": "\u76F8\u5BF9\u9002\u914D\u5C3A\u5BF8\u7684\u7F29\u653E\u6BD4\u4F8B" }, Math.round(scale * 100), "%"), /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-icon", title: "\u6062\u590D\u5927\u5C0F", "aria-label": "\u6062\u590D\u5927\u5C0F", type: "button", onClick: () => setScale(1) }, /* @__PURE__ */ import_react6.default.createElement(RotateCcw, { size: 16 })), /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-icon", title: "\u653E\u5927", "aria-label": "\u653E\u5927", type: "button", disabled: scale >= 4, onClick: () => setScale((s) => Math.min(4, s + 0.25)) }, /* @__PURE__ */ import_react6.default.createElement(ZoomIn, { size: 16 })), /* @__PURE__ */ import_react6.default.createElement("a", { className: "tbea-icon", title: "\u4E0B\u8F7D\u56FE\u7247", "aria-label": "\u4E0B\u8F7D\u56FE\u7247", href: src, download: "\u77E5\u8BC6\u5E93\u56FE\u7247.png" }, /* @__PURE__ */ import_react6.default.createElement(Download, { size: 16 })), /* @__PURE__ */ import_react6.default.createElement("button", { ref: closeButton, className: "tbea-icon", title: "\u5173\u95ED\u56FE\u7247", "aria-label": "\u5173\u95ED\u56FE\u7247", type: "button", onClick: onClose }, /* @__PURE__ */ import_react6.default.createElement(X, { size: 16 })))), /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-modal-image", ref: viewport, tabIndex: 0, role: "region", "aria-label": "\u56FE\u7247\u9884\u89C8\u533A\u57DF" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-modal-canvas" }, /* @__PURE__ */ import_react6.default.createElement("img", { src, alt: caption, onLoad: (event) => setNatural({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight }), style: { width: natural ? natural.width * fit * scale : "100%", visibility: natural ? "visible" : "hidden" } }))));
+}
+
+// plugin/src/retrieval-details.jsx
+var import_react7 = __toESM(require("react"), 1);
+var phases = { catalog: "\u8BFB\u53D6\u76EE\u5F55", original: "\u9996\u6B21\u67E5\u627E", expanded: "\u6269\u5927\u8303\u56F4", retry: "\u91CD\u8BD5", focused: "\u6309\u4E3B\u9898\u8865\u67E5", paraphrase: "\u6362\u79CD\u95EE\u6CD5", "semantic-paraphrase": "\u8865\u5145\u67E5\u627E", semantic: "\u6838\u5BF9\u5185\u5BB9" };
+var reasons = {
+  sent: "\u5DF2\u63D0\u4F9B\u7ED9\u6A21\u578B",
+  "sent-related": "\u5DF2\u63D0\u4F9B\u7ED9\u6A21\u578B\u4F5C\u53C2\u8003",
+  "result-limit": "\u5DF2\u8FBE\u5230\u672C\u8F6E\u6765\u6E90\u6570\u91CF\u4E0A\u9650",
+  "kept-equivalent": "\u4E0E\u5176\u4ED6\u6765\u6E90\u5185\u5BB9\u76F8\u540C",
+  "duplicate-slice": "\u4E0E\u5176\u4ED6\u8D44\u6599\u91CD\u590D",
+  "below-threshold": "\u4F4E\u4E8E\u8BBE\u7F6E\u7684\u6700\u4F4E\u5206",
+  "no-topic": "\u6682\u672A\u786E\u8BA4\u5185\u5BB9\u6216\u9002\u7528\u8303\u56F4\u7B26\u5408\u95EE\u9898",
+  "semantic-unrelated": "\u6A21\u578B\u5224\u65AD\u76F8\u5173\u6027\u8F83\u4F4E",
+  "missing-score": "\u6CA1\u6709\u6709\u6548\u8BC4\u5206",
+  "model-result-limit": "\u6A21\u578B\u9605\u8BFB\u6761\u6570\u5DF2\u6EE1",
+  "context-budget": "\u6A21\u578B\u53EF\u9605\u8BFB\u7684\u6587\u5B57\u5DF2\u6EE1",
+  "rejected-after-truncation": "\u7F29\u77ED\u540E\u7F3A\u5C11\u4F9D\u636E",
+  clarification: "\u9700\u8981\u5148\u8865\u5145\u4FE1\u606F",
+  "empty-text": "\u6CA1\u6709\u53EF\u9605\u8BFB\u7684\u6587\u5B57"
+};
+var label = (key) => reasons[key] || "\u672A\u8BB0\u5F55\u539F\u56E0";
+var time = (ms) => ms == null ? "\u672A\u8BB0\u5F55" : ms < 1e3 ? ms + " \u6BEB\u79D2" : (ms / 1e3).toFixed(1) + " \u79D2";
+var defaults = { page: 0, size: 10, group: "", reason: "", library: "", search: "", sort: "" };
+function exportReport(data, id) {
+  const { items, query, ...summary } = data;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(summary, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "\u68C0\u7D22\u6982\u51B5-" + id + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1e3);
+}
+function RetrievalDetails({ view, bridge, docked = false, Reader, citation }) {
+  const [visible, show] = (0, import_react7.useState)(docked);
+  const [reading, read] = (0, import_react7.useState)(citation ? { citation } : null);
+  const [position2, move] = (0, import_react7.useState)(null);
+  const scroll = (0, import_react7.useRef)();
+  const offset = (0, import_react7.useRef)(0);
+  (0, import_react7.useEffect)(() => {
+    read(citation ? { citation } : null);
+    move(null);
+  }, [citation, view]);
+  const [current, setCurrent] = (0, import_react7.useState)(view);
+  const [params, set] = (0, import_react7.useState)(defaults);
+  const [tab, select] = (0, import_react7.useState)("\u8D44\u6599");
+  const [data, update] = (0, import_react7.useState)(null);
+  const [error, fail] = (0, import_react7.useState)("");
+  const [busy, wait] = (0, import_react7.useState)(false);
+  const [copied, mark] = (0, import_react7.useState)(false);
+  const [picked, pick] = (0, import_react7.useState)({});
+  const resume = (0, import_react7.useRef)();
+  const change = (patch) => set((old) => ({ ...old, page: 0, ...patch }));
+  const id = current.snapshotId;
+  (0, import_react7.useEffect)(() => {
+    if (!visible) return;
+    const task = new AbortController();
+    fail("");
+    update(null);
+    const timer = setTimeout(() => bridge("review", { snapshotId: id, ...params }, task.signal).then((value) => {
+      if (!task.signal.aborted) update(value);
+    }).catch((e) => {
+      if (!task.signal.aborted) fail(e.message);
+    }), params.search ? 250 : 0);
+    return () => {
+      clearTimeout(timer);
+      task.abort();
+    };
+  }, [visible, id, params, bridge]);
+  (0, import_react7.useEffect)(() => () => resume.current?.abort(), []);
+  const row = position2 == null ? null : data?.items[position2];
+  (0, import_react7.useEffect)(() => {
+    if (!row) return;
+    const task = new AbortController();
+    fail("");
+    bridge("review", { snapshotId: id, index: row.index }, task.signal).then((value) => {
+      if (!task.signal.aborted) read({ ...value, index: row.index });
+    }).catch((e) => {
+      if (!task.signal.aborted) fail(e.message);
+    });
+    return () => task.abort();
+  }, [row, id, bridge]);
+  const inReader = position2 != null || reading;
+  import_react7.default.useLayoutEffect(() => {
+    if (scroll.current) scroll.current.scrollTop = inReader ? 0 : offset.current;
+  }, [inReader, position2, reading]);
+  function navigate(next) {
+    read(null);
+    if (next < 0 || next >= data.items.length) {
+      update(null);
+      offset.current = 0;
+    }
+    if (next < 0) {
+      change({ page: params.page - 1 });
+      move(params.size - 1);
+    } else if (next >= data.items.length) {
+      change({ page: params.page + 1 });
+      move(0);
+    } else move(next);
+  }
+  const assetBridge = import_react7.default.useCallback((endpoint, args, signal) => bridge(
+    endpoint,
+    endpoint === "asset" ? { ...args, candidate: reading?.index } : args,
+    signal
+  ), [bridge, reading]);
+  async function more() {
+    const task = resume.current = new AbortController();
+    wait(true);
+    fail("");
+    try {
+      const next = await bridge("resume", { snapshotId: id, query: current.query }, task.signal);
+      if (!task.signal.aborted) {
+        setCurrent(next);
+        set(defaults);
+        pick({});
+        select("\u8D44\u6599");
+      }
+    } catch (e) {
+      if (!task.signal.aborted) fail(e.message);
+    } finally {
+      if (!task.signal.aborted) wait(false);
+    }
+  }
+  const selected = Object.values(picked);
+  const coverage = current.coverage;
+  const canResume = coverage && (coverage.completed < coverage.requested || coverage.limits?.some((k) => ["deadline", "supplement-failed", "candidate-cap"].includes(k)));
+  return /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, !docked && /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "tbea-text-button tbea-inspect", onClick: () => {
+    if (!bridge.open?.(view)) show(!visible);
+  } }, "\u67E5\u770B\u5168\u90E8\u5019\u9009\u548C\u68C0\u7D22\u8BE6\u60C5 \u203A"), visible && /* @__PURE__ */ import_react7.default.createElement("section", { ref: scroll, className: "tbea-review tbea-sources " + (docked ? "is-docked" : ""), "aria-label": "\u68C0\u7D22\u8BE6\u60C5" }, inReader && /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, /* @__PURE__ */ import_react7.default.createElement("header", null, /* @__PURE__ */ import_react7.default.createElement("button", { onClick: () => {
+    read(null);
+    move(null);
+    fail("");
+  } }, "\u2039 \u8FD4\u56DE\u8D44\u6599\u5217\u8868"), row && /* @__PURE__ */ import_react7.default.createElement("nav", null, /* @__PURE__ */ import_react7.default.createElement("button", { disabled: !position2 && !params.page, onClick: () => navigate(position2 - 1) }, "\u4E0A\u4E00\u6761"), params.page * params.size + position2 + 1, "/", data.matched, /* @__PURE__ */ import_react7.default.createElement("button", { disabled: params.page * params.size + position2 + 1 >= data.matched, onClick: () => navigate(position2 + 1) }, "\u4E0B\u4E00\u6761"))), row && /* @__PURE__ */ import_react7.default.createElement("small", null, label(row.reason)), reading ? /* @__PURE__ */ import_react7.default.createElement(Reader, { key: reading.citation.citationId, citation: reading.citation, snapshotId: id, bridge: assetBridge, initiallyExpanded: true, reading: true }) : /* @__PURE__ */ import_react7.default.createElement("p", { role: "status" }, error || "\u6B63\u5728\u8BFB\u53D6\u5B8C\u6574\u8D44\u6599\u2026")), /* @__PURE__ */ import_react7.default.createElement("div", { hidden: !!inReader }, /* @__PURE__ */ import_react7.default.createElement("header", null, /* @__PURE__ */ import_react7.default.createElement("strong", null, "\u68C0\u7D22\u8BE6\u60C5"), !docked && /* @__PURE__ */ import_react7.default.createElement("button", { onClick: () => show(false) }, "\u5173\u95ED")), /* @__PURE__ */ import_react7.default.createElement("p", null, current.query || data?.query), current.snapshotId !== view.snapshotId && /* @__PURE__ */ import_react7.default.createElement("p", null, "\u7EE7\u7EED\u67E5\u627E\u540E\u65B0\u589E ", data?.added ?? "\u2026", " \u6761\u8D44\u6599\uFF0C\u539F\u56DE\u7B54\u4FDD\u6301\u4E0D\u53D8\u3002", /* @__PURE__ */ import_react7.default.createElement("button", { onClick: () => {
+    setCurrent(view);
+    set(defaults);
+    pick({});
+  } }, "\u8FD4\u56DE\u539F\u8BB0\u5F55")), /* @__PURE__ */ import_react7.default.createElement("nav", null, ["\u8D44\u6599", "\u67E5\u8BE2\u8FC7\u7A0B", "\u8017\u65F6"].map((t) => /* @__PURE__ */ import_react7.default.createElement("button", { key: t, "aria-pressed": tab === t, onClick: () => select(t) }, t))), tab === "\u8D44\u6599" && /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-filters" }, data?.parent && /* @__PURE__ */ import_react7.default.createElement("label", null, /* @__PURE__ */ import_react7.default.createElement("input", { type: "checkbox", checked: !!params.fresh, onChange: (e) => change({ fresh: e.target.checked }) }), " \u53EA\u770B\u65B0\u589E\u8D44\u6599"), /* @__PURE__ */ import_react7.default.createElement("input", { "aria-label": "\u67E5\u627E\u6587\u4EF6\u540D\u6216\u6B63\u6587", placeholder: "\u67E5\u627E\u6587\u4EF6\u540D\u6216\u6B63\u6587", value: params.search, onChange: (e) => change({ search: e.target.value }) }), /* @__PURE__ */ import_react7.default.createElement("select", { "aria-label": "\u8D44\u6599\u8303\u56F4", value: params.group, onChange: (e) => change({ group: e.target.value, reason: "" }) }, /* @__PURE__ */ import_react7.default.createElement("option", { value: "" }, "\u5168\u90E8\u5019\u9009"), /* @__PURE__ */ import_react7.default.createElement("option", { value: "sent" }, "\u5DF2\u63D0\u4F9B\u7ED9\u6A21\u578B"), /* @__PURE__ */ import_react7.default.createElement("option", { value: "extra" }, "\u5176\u4ED6\u76F8\u5173\u8D44\u6599"), /* @__PURE__ */ import_react7.default.createElement("option", { value: "other" }, "\u5176\u4ED6\u5019\u9009")), /* @__PURE__ */ import_react7.default.createElement("select", { "aria-label": "\u77E5\u8BC6\u5E93", value: params.library, onChange: (e) => change({ library: e.target.value }) }, /* @__PURE__ */ import_react7.default.createElement("option", { value: "" }, "\u5168\u90E8\u77E5\u8BC6\u5E93"), data?.libraries.map((l) => /* @__PURE__ */ import_react7.default.createElement("option", { key: l.key, value: l.key }, l.name))), /* @__PURE__ */ import_react7.default.createElement("select", { "aria-label": "\u5904\u7406\u539F\u56E0", value: params.reason, onChange: (e) => change({ reason: e.target.value }) }, /* @__PURE__ */ import_react7.default.createElement("option", { value: "" }, "\u5168\u90E8\u539F\u56E0"), data?.reasons.map((r) => /* @__PURE__ */ import_react7.default.createElement("option", { key: r, value: r }, label(r)))), /* @__PURE__ */ import_react7.default.createElement("select", { "aria-label": "\u6392\u5E8F", value: params.sort, onChange: (e) => change({ sort: e.target.value }) }, /* @__PURE__ */ import_react7.default.createElement("option", { value: "" }, "\u6309\u5E93\u53CA\u53D6\u56DE\u987A\u5E8F"), /* @__PURE__ */ import_react7.default.createElement("option", { value: "score" }, "\u6309\u76F8\u5173\u5EA6"))), error && /* @__PURE__ */ import_react7.default.createElement("p", { role: "alert" }, error), busy && /* @__PURE__ */ import_react7.default.createElement("p", { role: "status" }, "\u6B63\u5728\u7EE7\u7EED\u67E5\u627E\u2026"), !data && !error && visible && /* @__PURE__ */ import_react7.default.createElement("p", { role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u8D44\u6599\u2026"), data && /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, /* @__PURE__ */ import_react7.default.createElement("p", null, "\u5171 ", data.total, " \u6761\u5019\u9009 \xB7 ", data.sent, " \u6761\u5DF2\u63D0\u4F9B\u7ED9\u6A21\u578B \xB7 ", data.extra, " \u6761\u5176\u4ED6\u76F8\u5173\u8D44\u6599"), tab === "\u8D44\u6599" && /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, data.items.map((row2) => /* @__PURE__ */ import_react7.default.createElement("article", { key: id + row2.index }, /* @__PURE__ */ import_react7.default.createElement("label", null, /* @__PURE__ */ import_react7.default.createElement("input", { type: "checkbox", checked: !!picked[row2.index], onChange: (e) => {
+    const next = { ...picked };
+    if (e.target.checked) next[row2.index] = row2;
+    else delete next[row2.index];
+    pick(next);
+    mark(false);
+  } }), " ", row2.name || "\u672A\u547D\u540D\u8D44\u6599"), /* @__PURE__ */ import_react7.default.createElement("small", null, row2.fresh && "\u65B0\u589E \xB7 ", row2.libraryName, " \xB7 ", row2.score >= 0 ? "\u76F8\u5173\u5EA6 " + row2.score.toFixed(3) : "\u65E0\u8BC4\u5206", " \xB7 ", label(row2.reason)), /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "tbea-abstract", onClick: () => {
+    offset.current = scroll.current.scrollTop;
+    move(data.items.indexOf(row2));
+  } }, row2.text.replace(/^#+[^\n]*$/gm, "").trim().slice(0, 96) || "\u67E5\u770B\u5B8C\u6574\u8D44\u6599", /* @__PURE__ */ import_react7.default.createElement("small", null, [row2.images && row2.images + " \u5F20\u56FE\u7247", row2.tables && row2.tables + " \u4E2A\u8868\u683C", row2.formula && "\u542B\u516C\u5F0F", "\u9605\u8BFB\u5168\u6587 \u203A"].filter(Boolean).join(" \xB7 "))))), /* @__PURE__ */ import_react7.default.createElement("nav", null, /* @__PURE__ */ import_react7.default.createElement("select", { "aria-label": "\u6BCF\u9875\u6761\u6570", value: params.size, onChange: (e) => change({ size: Number(e.target.value) }) }, [10, 20, 50].map((n) => /* @__PURE__ */ import_react7.default.createElement("option", { key: n, value: n }, "\u6BCF\u9875 ", n, " \u6761"))), /* @__PURE__ */ import_react7.default.createElement("button", { disabled: !params.page, onClick: () => change({ page: params.page - 1 }) }, "\u4E0A\u4E00\u9875"), "\u7B2C ", params.page + 1, " \u9875 \xB7 \u5171 ", data.matched, " \u6761", /* @__PURE__ */ import_react7.default.createElement("button", { disabled: (params.page + 1) * params.size >= data.matched, onClick: () => change({ page: params.page + 1 }) }, "\u4E0B\u4E00\u9875")), selected.length > 0 && /* @__PURE__ */ import_react7.default.createElement("button", { onClick: async () => {
+    try {
+      const parts = [];
+      for (const r of selected) {
+        const { citation: citation2 } = await bridge("review", { snapshotId: id, index: r.index });
+        parts.push(sourceText(citation2));
+      }
+      await copyText(parts.join("\n\n"));
+      mark(true);
+    } catch {
+      fail("\u65E0\u6CD5\u590D\u5236\uFF0C\u8BF7\u9009\u4E2D\u6587\u5B57\u624B\u52A8\u590D\u5236");
+    }
+  } }, copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u6240\u9009\u8D44\u6599\uFF08" + selected.length + "\uFF09")), tab === "\u67E5\u8BE2\u8FC7\u7A0B" && (data.requests?.map((r, i) => /* @__PURE__ */ import_react7.default.createElement("article", { className: "tbea-timeline", key: i }, phases[r.phase], " \xB7 ", data.libraries.find((l) => l.key === r.libraryId)?.name, /* @__PURE__ */ import_react7.default.createElement("small", null, "\u8BF7\u6C42 ", r.top, " \u6761 \xB7 ", r.error ? "\u672A\u5B8C\u6210" : "\u8FD4\u56DE " + r.returned + " \u6761 \xB7 \u65B0\u589E " + r.added + " \u6761", " \xB7 ", time(r.ms)))) ?? /* @__PURE__ */ import_react7.default.createElement("p", null, "\u65E7\u8BB0\u5F55\u6CA1\u6709\u4FDD\u5B58\u67E5\u8BE2\u8FC7\u7A0B\u3002")), tab === "\u8017\u65F6" && /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, /* @__PURE__ */ import_react7.default.createElement("p", null, "\u63D2\u4EF6\u67E5\u627E\u548C\u6574\u7406\u8D44\u6599\u7528\u65F6 ", time(data.ms), "\uFF0C\u4E0D\u542B\u751F\u6210\u56DE\u7B54\u7684\u65F6\u95F4\u3002"), data.stages?.map((s, i) => /* @__PURE__ */ import_react7.default.createElement("article", { key: i }, phases[s.phase], " \xB7 ", time(s.ms), /* @__PURE__ */ import_react7.default.createElement("progress", { max: data.ms || 1, value: s.ms }))), data.ms != null && /* @__PURE__ */ import_react7.default.createElement("p", null, "\u5176\u4ED6\u5904\u7406 \xB7 ", time(Math.max(0, data.ms - data.stages.reduce((n, r) => n + r.ms, 0))))), /* @__PURE__ */ import_react7.default.createElement("footer", null, canResume && data.canContinue && /* @__PURE__ */ import_react7.default.createElement("button", { disabled: busy, onClick: more }, "\u7EE7\u7EED\u67E5\u627E"), /* @__PURE__ */ import_react7.default.createElement("button", { onClick: () => exportReport(data, id) }, "\u5BFC\u51FA\u6982\u51B5"), /* @__PURE__ */ import_react7.default.createElement("small", null, "\u8BB0\u5F55\u7F16\u53F7 ", id))))));
+}
+
+// plugin/src/style.css
+var style_default = `/* \u8DDF\u968F Harness 0.2.2-alpha.2 \u7684\u4E3B\u9898\u53D8\u91CF\uFF1B\u540E\u5907\u503C\u4EC5\u7528\u4E8E\u72EC\u7ACB\u6F14\u793A\u3002
+   \u4E0D\u5199\u5165\u5BBF\u4E3B\u53D8\u91CF\uFF0C\u4E0D\u4EE5\u7CFB\u7EDF\u6DF1\u8272\u5A92\u4F53\u67E5\u8BE2\u8986\u76D6 DSH \u7684\u624B\u52A8\u4E3B\u9898\u3002 */
+:where(.tbea-sources,.tbea-selection,.tbea-prefetched,.tbea-image-modal,.tbea-status,.tbea-error,.tbea-fallback) {
+  --tbea-fg:var(--dsw-alias-label-primary,#0f1115);
+  --tbea-muted:var(--dsw-alias-label-secondary,#61666b);
+  --tbea-subtle:var(--dsw-alias-label-tertiary,#81858c);
+  --tbea-surface:var(--dsw-alias-bg-layer-1,#fff);
+  --tbea-soft:var(--dsw-alias-markdown-code-block,#f9fafb);
+  --tbea-border:var(--dsw-alias-border-l2,rgba(0,0,0,.1));
+  --tbea-hover:var(--dsw-alias-interactive-bg-hover,rgba(38,49,72,.06));
+  --tbea-active:var(--dsw-alias-interactive-bg-active,rgba(38,49,72,.1));
+  --tbea-accent:var(--dsw-alias-state-business-primary,#4176e6);
+  --tbea-accent-bg:var(--dsw-alias-state-business-tertiary,#e4edfd);
+  --tbea-danger:var(--dsw-alias-state-error-primary,#ec1313);
+  box-sizing:border-box; min-width:0;
+  font-family:var(--dsw-font-family,system-ui,sans-serif);
+  font-size:var(--dsh-content-font-size,14px);
+  line-height:calc(24px + var(--dsh-content-font-delta,0px));
+  color:var(--tbea-fg);
+}
+body[data-ds-dark-theme] :where(.tbea-sources,.tbea-selection,.tbea-prefetched,.tbea-image-modal,.tbea-status,.tbea-error,.tbea-fallback) {
+  --tbea-fg:var(--dsw-alias-label-primary,#f9fafb);
+  --tbea-muted:var(--dsw-alias-label-secondary,#adb2b8);
+  --tbea-subtle:var(--dsw-alias-label-tertiary,#81858c);
+  --tbea-surface:var(--dsw-alias-bg-layer-1,#232324);
+  --tbea-soft:var(--dsw-alias-markdown-code-block,#1b1b1c);
+  --tbea-border:var(--dsw-alias-border-l2,rgba(255,255,255,.12));
+  --tbea-hover:var(--dsw-alias-interactive-bg-hover,rgba(255,255,255,.08));
+  --tbea-active:var(--dsw-alias-interactive-bg-active,rgba(255,255,255,.14));
+  --tbea-accent:var(--dsw-alias-state-business-primary,#7aaaff);
+  --tbea-accent-bg:var(--dsw-alias-state-business-tertiary,#34415b);
+  --tbea-danger:var(--dsw-alias-state-error-primary,#f25a5a);
+}
+.tbea-sources *,.tbea-image-modal *,.tbea-selection * { box-sizing:border-box; }
+:where(.tbea-sources,.tbea-image-modal,.tbea-selection) :where(button,a) { font-family:inherit; font-size:inherit; line-height:inherit; -webkit-app-region:no-drag; }
+:where(.tbea-sources,.tbea-image-modal,.tbea-selection) button { appearance:none; cursor:pointer; }
+:where(.tbea-sources,.tbea-image-modal,.tbea-selection) :where(button,a):focus-visible,
+.tbea-table-scroll:focus-visible,.tbea-modal-image:focus-visible { outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--tbea-accent)); outline-offset:-2px; }
+:where(.tbea-sources,.tbea-image-modal,.tbea-selection) button:disabled { opacity:.4; cursor:not-allowed; }
+.tbea-sources svg,.tbea-selection svg,.tbea-image-modal svg { flex:none; stroke-width:1.7; }
+
+/* \u4E0E\u539F\u751F PlanChip / Button.sm \u5171\u7528 28px \u9AD8\u5EA6\u548C 8px \u5706\u89D2\u5C42\u7EA7\u3002 */
+.tbea-selection { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-width:0; }
+.tbea-selection-chip { display:inline-flex; align-items:center; flex:none; gap:4px; height:28px; padding:0 4px 0 8px; border:0; border-radius:var(--dsw-radius-sm,8px); font-size:13px; font-weight:500; line-height:20px; color:var(--tbea-accent); background:var(--tbea-accent-bg); }
+.tbea-selection-chip button { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:var(--dsw-radius-xs,4px); background:transparent; color:inherit; }
+.tbea-selection-status,.tbea-selection-error { display:inline-flex; align-items:center; gap:6px; min-width:0; font-size:12px; line-height:18px; color:var(--tbea-muted); overflow-wrap:anywhere; }
+.tbea-selection-error { color:var(--tbea-danger); }
+.tbea-selection-error { flex-wrap:wrap; }
+.tbea-prefetched { width:100%; padding:4px 0; }
+.tbea-prefetched-label { font-size:var(--dsh-content-font-size-secondary,13px); color:var(--tbea-subtle); }
+
+.tbea-sources { width:100%; margin:8px 0; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-md,12px); background:transparent; }
+.tbea-source-toggle { display:flex; align-items:center; gap:6px; width:100%; min-height:36px; padding:4px 10px; border:0; border-radius:inherit; background:transparent; color:var(--tbea-muted); text-align:left; font-size:var(--dsh-content-font-size-secondary,13px); }
+.tbea-source-toggle strong { flex:none; font-weight:500; }
+.tbea-count,.tbea-demo { flex:none; padding:0 6px; border-radius:var(--dsw-radius-xs,4px); font-size:12px; line-height:20px; background:var(--tbea-hover); color:var(--tbea-muted); }
+.tbea-query { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--tbea-subtle); font-size:12px; }
+.tbea-source-body { padding:0 12px; border-top:1px solid var(--tbea-border); }
+.tbea-citation-group:not(:last-child) { border-bottom:1px solid var(--tbea-border); }
+.tbea-citation { min-width:0; padding:12px 0; }
+.tbea-related-sources { margin:0 0 10px; color:var(--tbea-muted); }
+.tbea-related-sources>summary { width:fit-content; max-width:100%; min-height:28px; padding:4px; font-size:var(--dsh-content-font-size-secondary,13px); cursor:pointer; }
+.tbea-related-sources>.tbea-citation { border-top:1px solid var(--tbea-border); }
+.tbea-citation-head { display:grid; grid-template-columns:16px minmax(0,1fr) 28px; align-items:start; gap:6px; min-height:28px; }
+.tbea-citation-head>svg { margin-top:6px; color:var(--tbea-subtle); }
+.tbea-citation-head strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; min-width:0; padding-top:3px; overflow:hidden; font-size:var(--dsh-content-font-size-secondary,13px); font-weight:500; line-height:22px; overflow-wrap:anywhere; }
+.tbea-citation-id { color:var(--tbea-subtle); font:12px/18px var(--ds-font-family-code,Consolas,monospace); overflow-wrap:anywhere; }
+.tbea-meta { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; color:var(--tbea-subtle); font-size:12px; line-height:18px; overflow-wrap:anywhere; }
+.tbea-content { margin:10px 0 4px; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
+.tbea-content.tbea-collapsed { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+.tbea-math-text span:has(> .katex > math) { display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle; }
+.tbea-math-text span:has(> .katex > math[display="block"]) { display:block; margin:6px 0; }
+.tbea-text-button { display:inline-flex; align-items:center; justify-content:center; min-height:28px; padding:0 8px; border:0; border-radius:var(--dsw-radius-sm,8px); color:var(--tbea-muted); background:transparent; font-size:12px; line-height:18px; text-decoration:none; }
+.tbea-icon { display:inline-flex; align-items:center; justify-content:center; flex:none; width:28px; height:28px; padding:0; border:0; border-radius:var(--dsw-radius-sm,8px); color:var(--tbea-muted); background:transparent; text-decoration:none; }
+.tbea-icon svg { width:16px; height:16px; }
+.tbea-citation-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:6px -8px 0; }
+@media (hover:hover) {
+  .tbea-source-toggle:hover,.tbea-icon:hover:not(:disabled),.tbea-text-button:hover:not(:disabled),.tbea-selection-chip button:hover:not(:disabled) { background:var(--tbea-hover); color:var(--tbea-fg); }
+  .tbea-image-button:hover:not(:disabled) { border-color:var(--tbea-accent); }
+}
+.tbea-icon:active:not(:disabled),.tbea-text-button:active:not(:disabled),.tbea-source-toggle:active { background:var(--tbea-active); }
+
+.tbea-table-scroll { max-width:100%; max-height:360px; overflow:auto; overscroll-behavior:contain; margin:12px 0; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-sm,8px); }
+.tbea-table { min-width:100%; border-collapse:collapse; font-size:var(--dsh-content-font-size-secondary,13px); line-height:calc(22px + var(--dsh-content-font-delta-secondary,0px)); color:var(--tbea-fg); }
+.tbea-table th,.tbea-table td { min-width:90px; max-width:500px; padding:8px 12px; border:1px solid var(--tbea-border); text-align:left; vertical-align:top; white-space:pre-wrap; overflow-wrap:anywhere; }
+.tbea-table th { background:var(--tbea-soft); font-weight:500; }
+.tbea-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; margin:12px 0; }
+.tbea-image { min-width:0; margin:0; }
+.tbea-image-button { display:grid; place-items:center; position:relative; overflow:hidden; width:100%; height:160px; padding:8px; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-sm,8px); background:var(--tbea-soft); color:var(--tbea-muted); }
+.tbea-image-button:not(:disabled) { cursor:zoom-in; }
+.tbea-image-button img { display:block; position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); object-fit:contain; }
+.tbea-image figcaption { margin-top:4px; color:var(--tbea-subtle); font-size:12px; line-height:18px; overflow-wrap:anywhere; }
+.tbea-content > .tbea-image { max-width:720px; margin:12px 0; white-space:normal; }
+.tbea-content > .tbea-image .tbea-image-button { height:auto; min-height:72px; }
+.tbea-content > .tbea-image img { position:static; width:auto; height:auto; max-width:100%; max-height:400px; }
+.tbea-details { display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 8px; padding:12px; margin:8px 0; border-radius:var(--dsw-radius-sm,8px); background:var(--tbea-soft); font-size:12px; line-height:20px; }
+.tbea-details dt { color:var(--tbea-subtle); }
+.tbea-details dd { margin:0; overflow-wrap:anywhere; user-select:text; }
+.tbea-error { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 0; color:var(--tbea-danger); font-size:12px; line-height:20px; overflow-wrap:anywhere; }
+.tbea-status { display:flex; align-items:center; gap:6px; padding:8px 0; color:var(--tbea-subtle); font-size:var(--dsh-content-font-size-secondary,13px); }
+.tbea-empty { margin:12px 0; color:var(--tbea-muted); }
+.tbea-fallback { max-height:300px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--ds-font-family-code,Consolas,monospace); }
+.tbea-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.tbea-spin { animation:tbea-spin 1s linear infinite; }
+@keyframes tbea-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .tbea-spin { animation-duration:2s; } }
+
+/* \u6807\u9898\u6362\u884C\u548C\u5B57\u4F53\u653E\u5927\u65F6\uFF0C\u7531\u5B9E\u9645\u9AD8\u5EA6\u5206\u914D\u56FE\u7247\u7A7A\u95F4\uFF0C\u4E0D\u5199\u6B7B\u51CF\u6CD5\u3002 */
+.tbea-image-modal { position:fixed; inset:var(--dsh-frame-chrome-top,0px) 0 0; width:min(1100px,calc(100vw - 32px)); max-width:calc(100vw - 32px); height:min(800px,calc(100dvh - var(--dsh-frame-chrome-top,0px) - 32px)); max-height:calc(100dvh - var(--dsh-frame-chrome-top,0px) - 32px); margin:auto; padding:0; overflow:hidden; border:1px solid var(--tbea-border); border-radius:var(--dsw-radius-lg,16px); background:var(--tbea-surface); }
+.tbea-image-modal[open] { display:flex; flex-direction:column; }
+.tbea-image-modal::backdrop { background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.5)); }
+.tbea-modal-head { display:flex; flex:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; min-height:48px; padding:8px 12px; border-bottom:1px solid var(--tbea-border); }
+.tbea-modal-head strong { flex:1 1 100px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--dsh-content-font-size-secondary,13px); font-weight:500; }
+.tbea-modal-tools { display:flex; align-items:center; flex:none; gap:4px; }
+.tbea-zoom-label { min-width:40px; text-align:center; color:var(--tbea-subtle); font-size:12px; line-height:20px; font-variant-numeric:tabular-nums; }
+.tbea-modal-image { flex:1; min-height:0; width:100%; padding:16px; overflow:auto; overscroll-behavior:contain; background:var(--tbea-soft); }
+.tbea-modal-canvas { display:flex; align-items:center; justify-content:center; min-width:100%; min-height:100%; width:max-content; }
+.tbea-modal-image img { display:block; flex:none; height:auto; max-width:none; object-fit:contain; }
+@media(max-width:480px) {
+  .tbea-source-toggle { flex-wrap:wrap; }
+  .tbea-query { flex-basis:100%; order:1; padding-left:22px; }
+  .tbea-source-body { padding:0 10px; }
+  .tbea-modal-head strong { flex-basis:100%; }
+  .tbea-modal-tools { width:100%; justify-content:flex-end; }
+}
+.tbea-library {
+  --tbea-lib-fg: var(--dsw-alias-label-primary, #20242a);
+  --tbea-lib-muted: var(--dsw-alias-label-secondary, #61666b);
+  --tbea-lib-surface: var(--dsw-alias-bg-layer-1, #fff);
+  --tbea-lib-soft: var(--dsw-alias-markdown-code-block, #f7f8fa);
+  --tbea-lib-border: var(--dsw-alias-border-l2, #e3e6ea);
+  --tbea-lib-active: var(--dsw-alias-interactive-bg-active, #edf3ff);
+  --tbea-lib-hover: var(--dsw-alias-interactive-bg-hover, #f4f6f9);
+  --tbea-lib-accent: var(--dsw-alias-state-business-primary, #4176e6);
+  display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; height: 100%;
+  color: var(--tbea-lib-fg); background: var(--tbea-lib-surface); font-size: 13px;
+  container-type: inline-size;
+}
+[data-ds-dark-theme] .tbea-library {
+  --tbea-lib-fg: var(--dsw-alias-label-primary, #ededf1);
+  --tbea-lib-muted: var(--dsw-alias-label-secondary, #b4b7c2);
+  --tbea-lib-surface: var(--dsw-alias-bg-layer-1, #202128);
+  --tbea-lib-soft: var(--dsw-alias-markdown-code-block, #17181e);
+  --tbea-lib-border: var(--dsw-alias-border-l2, #3b3e49);
+  --tbea-lib-active: var(--dsw-alias-interactive-bg-active, #353e53);
+  --tbea-lib-hover: var(--dsw-alias-interactive-bg-hover, #2e303b);
+}
+.tbea-library h1,.tbea-library h2,.tbea-library p { margin: 0; }
+.tbea-library-title { display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:13px 18px;min-height:46px;border-bottom:1px solid var(--tbea-lib-border); }
+.tbea-library-title h1 { font-size:15px;font-weight:600; }
+.tbea-library-title span,.tbea-library-count { color:var(--tbea-lib-muted);font-size:12px; }
+.tbea-library-title span { margin-inline-start:auto; }
+.tbea-library-layout { display:grid;grid-template-columns:minmax(208px,27%) minmax(0,1fr);min-height:0;flex:1; }
+.tbea-library-list { min-width:0;min-height:0;overflow:auto;border-right:1px solid var(--tbea-lib-border); }
+.tbea-library-filters { display:grid;gap:9px;padding:13px 12px 9px;position:sticky;top:0;background:var(--tbea-lib-surface);z-index:1;border-bottom:1px solid var(--tbea-lib-border); }
+.tbea-library-field { display:grid;gap:5px;font-weight:600; }
+.tbea-library-field select,.tbea-library-search { color:var(--tbea-lib-fg);background:var(--tbea-lib-surface);border:1px solid var(--tbea-lib-border);border-radius:6px;min-width:0;min-height:32px; }
+.tbea-library-field select { width:100%;padding:3px 8px;font:inherit;font-weight:400; }
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  .tbea-library-field select,.tbea-library-field select::picker(select) { appearance:base-select; }
+  .tbea-library-field select { align-items:center;gap:8px;padding:4px 10px;cursor:pointer; }
+  .tbea-library-field select::picker-icon { color:var(--tbea-lib-muted); }
+  .tbea-library-field select:open::picker-icon { rotate:180deg; }
+  .tbea-library-field select::picker(select) {
+    box-sizing:border-box;
+    inline-size:anchor-size(width);
+    min-inline-size:0;
+    max-block-size:min(280px,60dvh);
+    margin-block:4px;
+    padding:4px;
+    overflow-y:auto;
+    color:var(--tbea-lib-fg);
+    background:var(--tbea-lib-surface);
+    border:1px solid var(--tbea-lib-border);
+    border-radius:var(--dsw-radius-md,10px);
+    box-shadow:var(--dsw-elevation-panel,0 8px 24px rgba(0,0,0,.14));
+  }
+  .tbea-library-field option {
+    align-items:center;
+    gap:8px;
+    min-height:32px;
+    padding:6px 8px;
+    border-radius:var(--dsw-radius-sm,6px);
+    overflow-wrap:anywhere;
+    white-space:normal;
+    line-height:1.4;
+    cursor:pointer;
+  }
+  .tbea-library-field option:is(:hover,:focus-visible) { background:var(--tbea-lib-hover); }
+  .tbea-library-field option:checked { background:var(--tbea-lib-active);font-weight:600; }
+  .tbea-library-field option:focus-visible { outline:2px solid var(--tbea-lib-accent);outline-offset:-2px; }
+  .tbea-library-field option::checkmark { order:1;margin-inline-start:auto;color:var(--tbea-lib-accent); }
+}
+.tbea-library-description { color:var(--tbea-lib-muted);overflow-wrap:anywhere;max-height:5em;overflow:auto;font-size:12px;line-height:1.5; }
+.tbea-library-search { display:flex;gap:6px;align-items:center;padding:0 8px;color:var(--tbea-lib-muted); }
+.tbea-library-search input { color:var(--tbea-lib-fg);font:inherit;min-width:0;width:100%;min-height:28px;border:0;background:transparent; }
+.tbea-library-search input:focus { outline:none; }
+.tbea-library-search:focus-within,.tbea-library button:focus-visible,.tbea-library select:focus-visible,.tbea-library-pages:focus-visible { outline:2px solid var(--tbea-lib-accent);outline-offset:-2px; }
+.tbea-library-items { list-style:none;margin:0;padding:5px; }
+.tbea-library-items button { width:100%;text-align:left;display:flex;align-items:flex-start;gap:8px;padding:8px 7px;color:inherit;background:transparent;border:0;border-radius:6px;min-height:40px;cursor:pointer; }
+.tbea-library-items button svg { flex:none;margin-top:2px;color:var(--tbea-lib-muted); }
+.tbea-library-items button span { min-width:0; }
+.tbea-library-items button strong { display:block;font-size:13px;line-height:1.35;font-weight:500;overflow-wrap:anywhere; }
+.tbea-library-items button small { display:block;margin-top:3px;font-size:11px;color:var(--tbea-lib-muted); }
+.tbea-library-items button:hover,.tbea-library-button:hover { background:var(--tbea-lib-hover); }
+.tbea-library-items button[aria-current] { background:var(--tbea-lib-active); }
+.tbea-library-reader { display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--tbea-lib-surface); }
+.tbea-library-empty { align-items:center;justify-content:center;gap:8px;color:var(--tbea-lib-muted);text-align:center;padding:20px; }
+.tbea-library-reader-heading { display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--tbea-lib-border); }
+.tbea-library-reader-heading div { min-width:0;flex:1; }
+.tbea-library-reader-heading h2 { font-size:14px;font-weight:600;overflow-wrap:anywhere;line-height:1.4; }
+.tbea-library-reader-heading p { color:var(--tbea-lib-muted);font-size:12px;line-height:1.5; }
+.tbea-preview-progress { padding:12px;color:var(--tbea-lib-muted); }
+.tbea-preview-progress div { display:flex;justify-content:space-between;gap:12px; }
+.tbea-preview-progress progress { display:block;width:100%;height:8px;margin-top:8px;accent-color:var(--tbea-lib-accent); }
+.tbea-library-text { flex:1;min-height:0;overflow:auto;padding:12px clamp(10px,3%,24px);line-height:1.6;overflow-wrap:anywhere; }
+.tbea-library-text pre { white-space:pre-wrap; }
+.tbea-library-text img { max-width:100%;height:auto; }
+.tbea-library-text table { border-collapse:collapse; }
+.tbea-library-pdf-page { display:block;width:100%;height:auto;background:#fff; }
+.tbea-library-state { display:flex;gap:7px;align-items:center;padding:11px 12px;color:var(--tbea-lib-muted);line-height:1.5;overflow-wrap:anywhere; }
+.tbea-library-state svg { flex:none; }
+.tbea-library-error { flex-wrap:wrap; }
+.tbea-library-button { min-height:30px;min-width:30px;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:transparent;color:inherit;border:1px solid var(--tbea-lib-border);border-radius:6px;padding:0 6px;cursor:pointer;font:inherit;flex:none; }
+.tbea-library-pages { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--tbea-lib-soft);padding:14px clamp(7px,2.5cqw,24px); }
+.tbea-library-page { width:min(100%,960px);margin:0 auto 15px;text-align:center; }
+.tbea-library-page figcaption { padding-top:7px;font-size:11px;color:var(--tbea-lib-muted); }
+.tbea-library-sheet { display:grid;place-items:center;background:#fff;border:1px solid var(--tbea-lib-border);overflow:hidden;color:#24262d; }
+.tbea-library-sheet .tbea-library-state { color:#40444c; }
+.tbea-cited-documents { width:min(100%, 960px);margin-inline:auto;padding:12px clamp(10px,3%,24px);box-sizing:border-box;height:auto; }
+.tbea-cited-list { margin:0;padding:0;list-style:none; }
+.tbea-cited-row { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--tbea-lib-border); }
+.tbea-cited-document p { padding-inline-start:24px;color:var(--tbea-lib-muted);font-size:12px;overflow-wrap:anywhere; }
+.tbea-cited-name { display:flex;align-items:flex-start;gap:8px;padding:4px 0;color:var(--tbea-lib-accent);background:none;border:0;text-align:start;font:inherit;font-weight:600;cursor:pointer;overflow-wrap:anywhere; }
+.tbea-cited-name:hover span { text-decoration:underline; }
+.tbea-cited-name svg { flex:none;margin-top:1px; }
+.tbea-cited-turns summary { list-style:none;user-select:none; }
+.tbea-cited-turns summary::-webkit-details-marker { display:none; }
+.tbea-cited-turns ul { list-style:none;display:grid;gap:4px;margin:5px 0 0;padding:0;max-height:160px;overflow:auto; }
+.tbea-cited-turns li button { width:100%; }
+.tbea-cited-preview { display:flex;flex-direction:column;block-size:min(68dvh, 900px);min-height:0;border:1px solid var(--tbea-lib-border);border-radius:8px;overflow:hidden; }
+.tbea-cited-preview .tbea-library-reader { flex:1; }
+.tbea-cited-status { display:inline-block;margin-inline-start:7px;padding:1px 5px;border-radius:5px;background:var(--tbea-lib-active);color:var(--tbea-lib-fg); }
+.tbea-citation-dialog { border:0;padding:0;border-radius:10px;width:min(900px,calc(100vw - 28px));height:min(760px,82dvh);overflow:hidden; }
+.tbea-citation-dialog::backdrop { background:rgba(0,0,0,.45); }
+.tbea-citation-dialog-header { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 12px; }
+.tbea-citation-dialog-header h2 { flex:1 1 240px; margin:0; font-size:inherit; overflow-wrap:anywhere; }
+.tbea-citation-evidence { min-height:0; flex:1; overflow:auto; padding:0 12px 12px; }
+
+.tbea-source-toggle { flex-wrap:wrap; min-height:44px; padding:9px 14px; gap:7px; }
+.tbea-source-toggle strong,.tbea-citation-head strong { font-size:14px; font-weight:600; color:var(--tbea-fg); }
+.tbea-total,.tbea-number { color:var(--tbea-accent); background:var(--tbea-accent-bg); font-size:12px; line-height:22px; text-align:center; border-radius:6px; min-width:23px; padding-inline:4px; }
+.tbea-summary { margin-inline-start:auto; font-size:12px; line-height:1.6; color:var(--tbea-muted); }
+.tbea-note { padding:8px 14px; font-size:13px; line-height:1.6; background:var(--tbea-soft); color:var(--tbea-muted); border-radius:0 0 10px 10px; }
+.tbea-source-body { padding:0 16px; }
+.tbea-text-button.tbea-inspect { color:var(--tbea-accent); margin:0 6px 7px; }
+.tbea-review.tbea-sources { box-sizing:border-box; width:100%; max-height:65vh; overflow:auto; margin:0; padding:0 16px 24px; color:var(--tbea-fg); background:var(--tbea-surface); border:none; font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
+.tbea-review.tbea-sources.is-docked { height:100%; max-height:100%; min-height:0; flex:1; border-radius:0; }
+.tbea-review .tbea-abstract.tbea-abstract { display:block; width:100%; text-align:start; padding:8px 0; white-space:normal; border:0; line-height:1.6; overflow-wrap:anywhere; }
+.tbea-review .tbea-abstract small { color:var(--tbea-accent); }
+.tbea-review header { z-index:2; }
+.tbea-inline-reader { height:65vh; }
+.tbea-review .tbea-timeline::before { content:''; position:absolute; left:-5px; top:22px; width:8px; height:8px; border-radius:50%; background:var(--tbea-accent); }
+.tbea-review .tbea-timeline { position:relative; }
+.tbea-review .tbea-timeline { border-inline-start:2px solid var(--tbea-accent-bg); padding-inline-start:12px; }
+.tbea-content .katex-display { overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+.tbea-content .katex { white-space:nowrap; }
+.tbea-table th { position:sticky; top:0; background:var(--tbea-soft); }
+.tbea-review header,.tbea-review nav,.tbea-review footer,.tbea-filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+.tbea-review header { position:sticky; top:0; padding:16px 0; margin:0; justify-content:space-between; font-size:17px; background:var(--tbea-surface); border-bottom:1px solid var(--tbea-border); }
+.tbea-review button:not(.tbea-icon):not(.tbea-image-button),.tbea-review select,.tbea-review input:not([type=checkbox]) { box-sizing:border-box; max-width:100%; border-radius:8px; border:1px solid var(--tbea-border); padding:6px 10px; background:var(--tbea-surface); color:inherit; font-size:13px; }
+.tbea-filters input { flex:1 0 100%; }
+.tbea-review article { padding:14px 0; border-bottom:1px solid var(--tbea-border); }
+.tbea-review small { display:block; width:100%; color:var(--tbea-muted); margin:4px 0; }
+.tbea-review button[aria-pressed=true],.tbea-review button:hover { background:var(--tbea-accent-bg); color:var(--tbea-accent); }
+.tbea-review button:disabled { opacity:.5; }
+.tbea-review summary { cursor:pointer; color:var(--tbea-muted); }
+.tbea-review details div { white-space:pre-wrap; user-select:text; padding:12px; border-radius:8px; background:var(--tbea-soft); }
+.tbea-review progress { width:100%; height:8px; accent-color:var(--tbea-accent); }
+.tbea-review label { font-weight:600; }
+.tbea-review button:not(.tbea-icon):not(.tbea-image-button),.tbea-review label { cursor:pointer; }
+.tbea-tools { display:flex; justify-content:flex-end; padding-top:6px; }
+.tbea-citation-head { grid-template-columns:26px minmax(0,1fr) 28px; gap:9px; }
+.tbea-number { margin-top:3px; font-weight:600; font-variant-numeric:tabular-nums; }
+.tbea-meta { margin:1px 0 0 35px; color:var(--tbea-muted); }
+.tbea-meta span[title] { margin-left:auto; }
+.tbea-content { line-height:1.65; }
+.tbea-content.tbea-collapsed { -webkit-line-clamp:3; }
+.tbea-record-row { display:grid; grid-template-columns:minmax(0, 26%) minmax(0, 1fr); gap:10px; padding:5px 10px; background:var(--tbea-soft); font-size:.93em; }
+.tbea-record-row>span { color:var(--tbea-muted); }
+.tbea-record-row:not(.tbea-record-row + .tbea-record-row) { margin-top:12px; border-radius:8px 8px 0 0; }
+.tbea-record-row:last-child { border-radius:0 0 8px 8px; }
+.tbea-reading { white-space:normal; }
+.tbea-reading p { margin:.2em 0; white-space:pre-wrap; }
+.tbea-reading ul,.tbea-reading ol { margin:4px 0; padding-inline-start:1.4em; }
+.tbea-field { display:block; margin-top:10px; font-size:.93em; color:var(--tbea-muted); }
+.tbea-reading code,.tbea-details pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.tbea-citation-actions .tbea-icon { margin-inline-start:auto; }
+.tbea-citation-actions button:first-child,.tbea-text-button.tbea-more { color:var(--tbea-accent); }
+.tbea-text-button.tbea-more { width:100%; margin:6px 0; min-height:36px; gap:6px; }
+.tbea-citation-focused { border-inline-start:3px solid var(--tbea-accent); padding-inline:12px; animation:tbea-focus 2s ease-out; }
+@keyframes tbea-focus { from {background:var(--tbea-accent-bg)} to {background:transparent} }
+@media (prefers-reduced-motion:reduce) { .tbea-citation-focused {animation:none} }
+@container (max-width: 590px) {
+  .tbea-library-layout { grid-template-columns:minmax(0,1fr); }
+  .tbea-library-list { border-right:0; }
+  .tbea-library-empty,.tbea-library-has-selection .tbea-library-list { display:none; }
+}
+.tbea-sheet { min-width: 0; min-height: 0; display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+.tbea-sheet label, .tbea-sheet-rows { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tbea-sheet select { max-width: 100%; color: inherit; background: var(--tbea-surface, Canvas); font: inherit; }
+.tbea-sheet-scroll { overflow: auto; min-height: 0; max-height: 65vh; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.tbea-sheet table { border-collapse: separate; border-spacing: 0; font-size: 0.9em; }
+.tbea-sheet th, .tbea-sheet td { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 4px 8px; }
+.tbea-sheet th { background: var(--tbea-surface, Canvas); }
+.tbea-sheet thead th { position: sticky; top: 0; z-index: 1; }
+.tbea-sheet td { min-width: 96px; max-width: 300px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tbea-sheet-rows button:disabled { opacity: .5; }
+`;
+
+// plugin/src/composer.mjs
+function createSelectionClient(rpc) {
+  const sessions = /* @__PURE__ */ new Map();
+  function entry(id) {
+    if (!sessions.has(id)) sessions.set(id, { value: { selected: false, loading: true, error: "" }, listeners: /* @__PURE__ */ new Set(), revision: 0 });
+    return sessions.get(id);
+  }
+  function publish(row, patch) {
+    row.value = { ...row.value, ...patch };
+    for (const listener of row.listeners) listener();
+  }
+  async function refresh(id) {
+    const row = entry(id);
+    if (row.pending || row.refreshing) return;
+    row.refreshing = true;
+    const revision = row.revision;
+    try {
+      const value = await rpc("selection", { sessionId: id });
+      if (revision === row.revision) publish(row, { ...value, loading: false, error: row.selectError || "" });
+    } catch (error) {
+      if (revision === row.revision) publish(row, { loading: false, error: error.message });
+    } finally {
+      row.refreshing = false;
+    }
+  }
+  return {
+    get: (id) => entry(id).value,
+    subscribe(id, listener) {
+      const row = entry(id);
+      row.listeners.add(listener);
+      if (row.listeners.size === 1) {
+        void refresh(id);
+        row.timer = setInterval(() => {
+          void refresh(id);
+        }, 800);
+      }
+      return () => {
+        row.listeners.delete(listener);
+        if (!row.listeners.size) clearInterval(row.timer);
+      };
+    },
+    async select(id, selected) {
+      const row = entry(id);
+      if (row.pending) return;
+      row.pending = true;
+      row.revision++;
+      row.selectError = "";
+      publish(row, { pending: true, pendingAction: "select", error: "" });
+      try {
+        const value = await rpc("select", { sessionId: id, selected });
+        publish(row, { ...value, loading: false, phase: "", message: "", error: "" });
+      } catch (error) {
+        row.selectError = `\u516C\u53F8\u77E5\u8BC6\u5E93\u5F00\u5173\u4FDD\u5B58\u5931\u8D25\uFF1A${error.message}`;
+        publish(row, { loading: false, error: row.selectError });
+      } finally {
+        row.pending = false;
+        publish(row, { pending: false, pendingAction: "" });
+      }
+    },
+    async retry(id) {
+      const row = entry(id);
+      if (row.pending) return;
+      row.pending = true;
+      row.revision++;
+      row.selectError = "";
+      publish(row, { pending: true, pendingAction: "service", error: "" });
+      try {
+        const value = await rpc("service-retry", {});
+        publish(row, { ...value, error: "", loading: false });
+      } catch (error) {
+        row.selectError = error.message;
+        publish(row, { servicePhase: "error", error: error.message });
+      } finally {
+        row.pending = false;
+        publish(row, { pending: false, pendingAction: "" });
+      }
+    }
+  };
+}
+var prefetchDefinition = {
+  kind: "tbea-knowledge-prefetch",
+  target: "chat",
+  match: (event) => event.type === "user/message" && event.data.source?.kind === "tbea-knowledge-prefetch" ? { id: String(event.data.id), role: "start", exclusive: true } : null,
+  start: (_context, match) => match.event.data.source,
+  update: (context) => context.state,
+  buildViewNode(context) {
+    const start = context.start ?? context.matches[0];
+    if (!start || !context.state) return null;
+    return {
+      key: context.key,
+      kind: "tbea-knowledge-prefetch",
+      id: context.id,
+      target: "chat",
+      anchorSeq: start.event.seq,
+      location: start.location,
+      visibility: "visible",
+      groupTree: "input",
+      data: context.state
+    };
+  }
+};
+var progressDefinition = {
+  kind: "tbea-query-progress",
+  target: "chat",
+  match: (event) => event.type === "user/message" && event.data.source?.kind === "user" && event.data.id ? { id: event.data.id, role: "start" } : null,
+  start: (_context, match) => ({ messageId: match.event.data.id }),
+  update: (context) => context.state,
+  buildViewNode(context) {
+    const first = context.start ?? context.matches[0];
+    if (!first || context.state?.ended) return null;
+    return {
+      key: context.key,
+      kind: "tbea-query-progress",
+      id: context.id,
+      target: "chat",
+      anchorSeq: first.event.seq + 0.01,
+      location: first.location,
+      visibility: "visible",
+      groupTree: "input",
+      data: context.state
+    };
+  }
+};
+function registerKnowledgeEntries(ctx, store) {
+  const name = "\u516C\u53F8\u77E5\u8BC6\u5E93";
+  ctx.effect(() => ctx.commandUi.register({
+    name,
+    label: () => name,
+    description: () => "\u5148\u68C0\u7D22\u5F53\u524D\u9879\u76EE\u53EF\u7528\u7684\u77E5\u8BC6\u5E93\uFF0C\u518D\u56DE\u7B54\u3002\u6301\u7EED\u5230\u624B\u52A8\u53D6\u6D88",
+    available: () => true,
+    ui: { kind: "action", run: (session) => {
+      void store.select(session.sessionId, true);
+    } }
+  }), "tbea: company knowledge command");
+}
+
+// plugin/src/cited-documents-view.tsx
+var import_react8 = __toESM(require("react"), 1);
+
 // plugin/src/cited-documents.ts
+init_contracts();
 var searchTool = "mcp__tbea__search_knowledge";
 var detailTool = "mcp__tbea__get_chunk_detail";
 function validTurn(value) {
@@ -20527,16 +21294,16 @@ async function readCitationHistory({ session, eventSource }, signal) {
 
 // plugin/src/cited-documents-view.tsx
 function CitationLinks({ binding, bridge, renderEvidence }) {
-  const marker = (0, import_react6.useRef)(null);
-  const dialog = (0, import_react6.useRef)(null);
-  const request = (0, import_react6.useRef)();
-  const [preview, setPreview] = (0, import_react6.useState)();
-  const [showOriginal, setShowOriginal] = (0, import_react6.useState)(false);
+  const marker = (0, import_react8.useRef)(null);
+  const dialog = (0, import_react8.useRef)(null);
+  const request = (0, import_react8.useRef)();
+  const [preview, setPreview] = (0, import_react8.useState)();
+  const [showOriginal, setShowOriginal] = (0, import_react8.useState)(false);
   const open2 = preview !== void 0;
-  (0, import_react6.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (open2 && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [open2]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (!binding) return;
     const { eventSource } = binding;
     const scopeSelector = "[data-conversation-content][data-conversation-session]";
@@ -20556,7 +21323,7 @@ function CitationLinks({ binding, bridge, renderEvidence }) {
       const controller = new AbortController();
       request.current = controller;
       setShowOriginal(false);
-      setPreview({});
+      setPreview(void 0);
       const missing = "\u5BF9\u5E94\u8F6E\u6B21\u6CA1\u6709\u53EF\u6253\u5F00\u7684\u77E5\u8BC6\u5E93\u5F15\u7528\u3002";
       void resolveAnswerCitation(
         eventSource.getSnapshot().entries,
@@ -20564,7 +21331,14 @@ function CitationLinks({ binding, bridge, renderEvidence }) {
         id,
         (snapshotId) => bridge("snapshot", { snapshotId }, controller.signal)
       ).then((document5) => {
-        if (!controller.signal.aborted) setPreview(document5 ? { document: document5 } : { error: missing });
+        if (controller.signal.aborted) return;
+        const openPane = bridge.open;
+        if (document5 && openPane) {
+          const records = document5.snapshot.citations;
+          const match = records.flatMap((c) => [c, ...c.equivalentSources ?? []]).find((c) => c.citationId === document5.citationId);
+          if (match && openPane({ snapshotId: document5.snapshotId, count: records.length, ...document5.snapshot }, match)) return;
+        }
+        setPreview(document5 ? { document: document5 } : { error: missing });
       }, (error) => {
         if (!controller.signal.aborted) setPreview({ error: error instanceof Error ? error.message : missing });
       });
@@ -20577,7 +21351,7 @@ function CitationLinks({ binding, bridge, renderEvidence }) {
   }, [binding, bridge]);
   const close2 = () => dialog.current?.close();
   const document4 = preview?.document;
-  return /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("span", { hidden: true, ref: marker }), open2 && /* @__PURE__ */ import_react6.default.createElement(
+  return /* @__PURE__ */ import_react8.default.createElement(import_react8.default.Fragment, null, /* @__PURE__ */ import_react8.default.createElement("span", { hidden: true, ref: marker }), open2 && /* @__PURE__ */ import_react8.default.createElement(
     "dialog",
     {
       ref: dialog,
@@ -20588,7 +21362,7 @@ function CitationLinks({ binding, bridge, renderEvidence }) {
         setPreview(void 0);
       }
     },
-    /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library" }, document4 ? /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("header", { className: "tbea-citation-dialog-header" }, !showOriginal && /* @__PURE__ */ import_react6.default.createElement("h2", null, document4.documentName), !showOriginal && document4.documentId && /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: () => setShowOriginal(true) }, "\u67E5\u770B\u539F\u6587"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: close2 }, "\u5173\u95ED\u5F15\u7528")), showOriginal ? /* @__PURE__ */ import_react6.default.createElement(
+    /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-library" }, document4 ? /* @__PURE__ */ import_react8.default.createElement(import_react8.default.Fragment, null, /* @__PURE__ */ import_react8.default.createElement("header", { className: "tbea-citation-dialog-header" }, !showOriginal && /* @__PURE__ */ import_react8.default.createElement("h2", null, document4.documentName), !showOriginal && document4.documentId && /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: () => setShowOriginal(true) }, "\u67E5\u770B\u539F\u6587"), /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: close2 }, "\u5173\u95ED\u5F15\u7528")), showOriginal ? /* @__PURE__ */ import_react8.default.createElement(
       DocumentReader,
       {
         bridge,
@@ -20598,13 +21372,13 @@ function CitationLinks({ binding, bridge, renderEvidence }) {
         backLabel: "\u8FD4\u56DE\u547D\u4E2D\u5207\u7247",
         close: () => setShowOriginal(false)
       }
-    ) : /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-citation-evidence" }, renderEvidence(document4))) : /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library-state", role: preview?.error ? "alert" : "status" }, preview?.error ?? "\u6B63\u5728\u6838\u5BF9\u5F15\u7528\u2026", " ", /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: close2 }, "\u5173\u95ED")))
+    ) : /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-citation-evidence" }, renderEvidence(document4))) : /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-library-state", role: preview?.error ? "alert" : "status" }, preview?.error ?? "\u6B63\u5728\u6838\u5BF9\u5F15\u7528\u2026", " ", /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: close2 }, "\u5173\u95ED")))
   ));
 }
 function useCitationSnapshots(bridge, ids, revision) {
-  const cache = (0, import_react6.useRef)(/* @__PURE__ */ new Map());
-  const [snapshots, setSnapshots] = (0, import_react6.useState)(cache.current);
-  (0, import_react6.useEffect)(() => {
+  const cache = (0, import_react8.useRef)(/* @__PURE__ */ new Map());
+  const [snapshots, setSnapshots] = (0, import_react8.useState)(cache.current);
+  (0, import_react8.useEffect)(() => {
     const controller = new AbortController();
     const { signal } = controller;
     const requested = JSON.parse(ids);
@@ -20654,17 +21428,17 @@ function showChatTurn(event, openView, turn) {
   requestAnimationFrame(locate);
 }
 function CitedDocumentsView({ binding, ...props }) {
-  return binding ? /* @__PURE__ */ import_react6.default.createElement(SessionDocuments, { key: binding.sessionId, binding, ...props }) : /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library-state", role: "status" }, "\u6B63\u5728\u8FDE\u63A5\u5F53\u524D\u4F1A\u8BDD\u2026");
+  return binding ? /* @__PURE__ */ import_react8.default.createElement(SessionDocuments, { key: binding.sessionId, binding, ...props }) : /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-library-state", role: "status" }, "\u6B63\u5728\u8FDE\u63A5\u5F53\u524D\u4F1A\u8BDD\u2026");
 }
 function SessionDocuments({ binding, bridge, openView }) {
   const { eventSource } = binding;
-  const subscribe = (0, import_react6.useCallback)((listener) => eventSource.subscribe(listener), [eventSource]);
-  const getWindow = (0, import_react6.useCallback)(() => eventSource.getSnapshot(), [eventSource]);
-  const history = (0, import_react6.useSyncExternalStore)(subscribe, getWindow, getWindow);
-  const [revision, setRevision] = (0, import_react6.useState)(0);
-  const [historyStatus, setHistoryStatus] = (0, import_react6.useState)({ loading: true });
-  const [selected, setSelected] = (0, import_react6.useState)();
-  (0, import_react6.useEffect)(() => {
+  const subscribe = (0, import_react8.useCallback)((listener) => eventSource.subscribe(listener), [eventSource]);
+  const getWindow = (0, import_react8.useCallback)(() => eventSource.getSnapshot(), [eventSource]);
+  const history = (0, import_react8.useSyncExternalStore)(subscribe, getWindow, getWindow);
+  const [revision, setRevision] = (0, import_react8.useState)(0);
+  const [historyStatus, setHistoryStatus] = (0, import_react8.useState)({ loading: true });
+  const [selected, setSelected] = (0, import_react8.useState)();
+  (0, import_react8.useEffect)(() => {
     const controller = new AbortController();
     setHistoryStatus({ loading: true });
     readCitationHistory(binding, controller.signal).then(() => {
@@ -20677,11 +21451,11 @@ function SessionDocuments({ binding, bridge, openView }) {
     });
     return () => controller.abort();
   }, [binding, revision]);
-  const references = (0, import_react6.useMemo)(() => citationReferences(history.entries), [history]);
-  const citedByTurn = (0, import_react6.useMemo)(() => answerCitationIds(history.entries), [history]);
+  const references = (0, import_react8.useMemo)(() => citationReferences(history.entries), [history]);
+  const citedByTurn = (0, import_react8.useMemo)(() => answerCitationIds(history.entries), [history]);
   const ids = [...references.keys()];
   const snapshots = useCitationSnapshots(bridge, JSON.stringify(ids.sort()), revision);
-  const { documents, unavailable } = (0, import_react6.useMemo)(() => mergeCitedDocuments(references, snapshots, citedByTurn), [references, snapshots, citedByTurn]);
+  const { documents, unavailable } = (0, import_react8.useMemo)(() => mergeCitedDocuments(references, snapshots, citedByTurn), [references, snapshots, citedByTurn]);
   const loading = historyStatus.loading || ids.some((id) => {
     const snapshot = snapshots.get(id);
     return !snapshot || snapshot.errorRevision !== void 0 && snapshot.errorRevision < revision;
@@ -20689,7 +21463,7 @@ function SessionDocuments({ binding, bridge, openView }) {
   const snapshotError = ids.some((id) => snapshots.get(id)?.errorRevision === revision);
   const incomplete = historyStatus.error || snapshotError || unavailable;
   const document4 = documents.find((item) => item.key === selected);
-  return /* @__PURE__ */ import_react6.default.createElement("section", { className: "tbea-library tbea-cited-documents", "aria-label": "\u5F15\u7528\u6587\u6863" }, document4 ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-cited-preview" }, /* @__PURE__ */ import_react6.default.createElement(
+  return /* @__PURE__ */ import_react8.default.createElement("section", { className: "tbea-library tbea-cited-documents", "aria-label": "\u5F15\u7528\u6587\u6863" }, document4 ? /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-cited-preview" }, /* @__PURE__ */ import_react8.default.createElement(
     DocumentReader,
     {
       key: document4.key,
@@ -20700,7 +21474,7 @@ function SessionDocuments({ binding, bridge, openView }) {
       backLabel: "\u8FD4\u56DE\u5F15\u7528\u6587\u6863",
       close: () => setSelected(void 0)
     }
-  )) : /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, loading && /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library-state", role: "status" }, /* @__PURE__ */ import_react6.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), "\u6B63\u5728\u6C47\u603B\u4F1A\u8BDD\u5F15\u7528\u2026"), incomplete && /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library-state tbea-library-error", role: "status" }, /* @__PURE__ */ import_react6.default.createElement("span", null, historyStatus.error || (snapshotError ? "\u90E8\u5206\u53C2\u8003\u6765\u6E90\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u3002" : "\u90E8\u5206\u53C2\u8003\u6765\u6E90\u7F3A\u5C11\u6587\u6863\u6807\u8BC6\uFF0C\u53EF\u5728\u5BF9\u5E94\u8F6E\u6B21\u67E5\u770B\u3002")), (historyStatus.error || snapshotError) && /* @__PURE__ */ import_react6.default.createElement("button", { className: "tbea-library-button", type: "button", onClick: () => setRevision((value) => value + 1) }, "\u91CD\u8BD5")), !loading && !incomplete && !documents.length && /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-library-state" }, "\u672C\u4F1A\u8BDD\u8FD8\u6CA1\u6709\u516C\u53F8\u77E5\u8BC6\u5E93\u5F15\u7528\u6587\u6863\u3002"), /* @__PURE__ */ import_react6.default.createElement("ul", { className: "tbea-cited-list", "aria-label": "\u672C\u4F1A\u8BDD\u7684\u77E5\u8BC6\u6587\u6863" }, documents.map((item) => /* @__PURE__ */ import_react6.default.createElement("li", { key: item.key, className: "tbea-cited-row" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "tbea-cited-document" }, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-cited-name", onClick: () => setSelected(item.key) }, /* @__PURE__ */ import_react6.default.createElement(FileText, { size: 16, "aria-hidden": "true" }), /* @__PURE__ */ import_react6.default.createElement("span", null, item.documentName)), /* @__PURE__ */ import_react6.default.createElement("p", null, item.libraries.join("\u3001") || "\u516C\u53F8\u77E5\u8BC6\u5E93", " \xB7 ", item.turns.length === 1 ? `\u7B2C ${item.turns[0]} \u8F6E` : `\u5F15\u7528\u4E8E ${item.turns.length} \u8F6E`, item.citedTurns.length > 0 && /* @__PURE__ */ import_react6.default.createElement("span", { className: "tbea-cited-status" }, "\u6B63\u6587\u5DF2\u5F15\u7528")), (item.documentVersion || item.effectiveDate) && /* @__PURE__ */ import_react6.default.createElement("p", null, [item.documentVersion, item.effectiveDate && `${item.effectiveDate} \u751F\u6548`].filter(Boolean).join(" \xB7 "))), item.turns.length === 1 ? /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: (event) => showChatTurn(event, openView, item.turns[0]) }, "\u67E5\u770B\u5F15\u7528") : /* @__PURE__ */ import_react6.default.createElement("details", { className: "tbea-cited-turns" }, /* @__PURE__ */ import_react6.default.createElement("summary", { className: "tbea-library-button" }, "\u67E5\u770B\u5F15\u7528"), /* @__PURE__ */ import_react6.default.createElement("ul", null, item.turns.map((turn) => /* @__PURE__ */ import_react6.default.createElement("li", { key: turn }, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: (event) => showChatTurn(event, openView, turn) }, "\u7B2C ", turn, " \u8F6E"))))))))));
+  )) : /* @__PURE__ */ import_react8.default.createElement(import_react8.default.Fragment, null, loading && /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-library-state", role: "status" }, /* @__PURE__ */ import_react8.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), "\u6B63\u5728\u6C47\u603B\u4F1A\u8BDD\u5F15\u7528\u2026"), incomplete && /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-library-state tbea-library-error", role: "status" }, /* @__PURE__ */ import_react8.default.createElement("span", null, historyStatus.error || (snapshotError ? "\u90E8\u5206\u53C2\u8003\u6765\u6E90\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u3002" : "\u90E8\u5206\u53C2\u8003\u6765\u6E90\u7F3A\u5C11\u6587\u6863\u6807\u8BC6\uFF0C\u53EF\u5728\u5BF9\u5E94\u8F6E\u6B21\u67E5\u770B\u3002")), (historyStatus.error || snapshotError) && /* @__PURE__ */ import_react8.default.createElement("button", { className: "tbea-library-button", type: "button", onClick: () => setRevision((value) => value + 1) }, "\u91CD\u8BD5")), !loading && !incomplete && !documents.length && /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-library-state" }, "\u672C\u4F1A\u8BDD\u8FD8\u6CA1\u6709\u516C\u53F8\u77E5\u8BC6\u5E93\u5F15\u7528\u6587\u6863\u3002"), /* @__PURE__ */ import_react8.default.createElement("ul", { className: "tbea-cited-list", "aria-label": "\u672C\u4F1A\u8BDD\u7684\u77E5\u8BC6\u6587\u6863" }, documents.map((item) => /* @__PURE__ */ import_react8.default.createElement("li", { key: item.key, className: "tbea-cited-row" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "tbea-cited-document" }, /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "tbea-cited-name", onClick: () => setSelected(item.key) }, /* @__PURE__ */ import_react8.default.createElement(FileText, { size: 16, "aria-hidden": "true" }), /* @__PURE__ */ import_react8.default.createElement("span", null, item.documentName)), /* @__PURE__ */ import_react8.default.createElement("p", null, item.libraries.join("\u3001") || "\u516C\u53F8\u77E5\u8BC6\u5E93", " \xB7 ", item.turns.length === 1 ? `\u7B2C ${item.turns[0]} \u8F6E` : `\u5F15\u7528\u4E8E ${item.turns.length} \u8F6E`, item.citedTurns.length > 0 && /* @__PURE__ */ import_react8.default.createElement("span", { className: "tbea-cited-status" }, "\u6B63\u6587\u5DF2\u5F15\u7528")), (item.documentVersion || item.effectiveDate) && /* @__PURE__ */ import_react8.default.createElement("p", null, [item.documentVersion, item.effectiveDate && `${item.effectiveDate} \u751F\u6548`].filter(Boolean).join(" \xB7 "))), item.turns.length === 1 ? /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: (event) => showChatTurn(event, openView, item.turns[0]) }, "\u67E5\u770B\u5F15\u7528") : /* @__PURE__ */ import_react8.default.createElement("details", { className: "tbea-cited-turns" }, /* @__PURE__ */ import_react8.default.createElement("summary", { className: "tbea-library-button" }, "\u67E5\u770B\u5F15\u7528"), /* @__PURE__ */ import_react8.default.createElement("ul", null, item.turns.map((turn) => /* @__PURE__ */ import_react8.default.createElement("li", { key: turn }, /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "tbea-library-button", onClick: (event) => showChatTurn(event, openView, turn) }, "\u7B2C ", turn, " \u8F6E"))))))))));
 }
 
 // plugin/src/client.jsx
@@ -20724,6 +21498,47 @@ function apply(ctx) {
     return result.value;
   };
   const selection = createSelectionClient(bridge);
+  const sessions = /* @__PURE__ */ new Map();
+  let sidebar;
+  function scoped(sessionId) {
+    if (!sessions.has(sessionId)) {
+      let target;
+      const listeners = /* @__PURE__ */ new Set();
+      const request = Object.assign((...args) => bridge(...args), {
+        subscribe(fn) {
+          listeners.add(fn);
+          return () => listeners.delete(fn);
+        },
+        read: () => target,
+        open(view, citation) {
+          if (!sidebar || !sessionId) return false;
+          target = { view, citation };
+          try {
+            sidebar.openTab("tbea-knowledge");
+          } catch {
+            return false;
+          }
+          listeners.forEach((fn) => fn());
+          return true;
+        }
+      });
+      sessions.set(sessionId, request);
+    }
+    return sessions.get(sessionId);
+  }
+  ctx.inject?.(["sidebarRight", "sidebarRightTabs"], (host) => {
+    const key = "dsh-plugin-tbea-knowledge";
+    sidebar = host.sidebarRight;
+    host.effect(() => () => {
+      sidebar = void 0;
+    });
+    host.effect(() => host.sidebarRightTabs.register({ id: key, kind: "tbea-knowledge", title: () => "\u77E5\u8BC6\u5E93\u8D44\u6599" }));
+    host.slots.inject("sidebar.right.pane.tab", () => host.slots.register({
+      name: "sidebar.right.pane.tab",
+      key,
+      inject: (id) => ({ bridge: scoped(id) })
+    }, KnowledgePane));
+  });
   registerKnowledgeEntries(ctx, selection);
   ctx.effect(() => ctx.uiConversation.events.register(prefetchDefinition), "tbea: prefetch history");
   ctx.effect(() => {
@@ -20733,6 +21548,12 @@ function apply(ctx) {
     document.head.append(tag);
     return () => tag.remove();
   }, "tbea: styles");
+  ctx.effect(() => ctx.uiConversation.events.register(progressDefinition), "tbea: live query");
+  ctx.slots.inject("conversation.chat.node", () => ctx.slots.register({
+    name: "conversation.chat.node",
+    key: "tbea-query-progress",
+    inject: (sessionId) => ({ selection, selectionSessionId: sessionId })
+  }, QueryProgress));
   const libraryPanel = "tbea-knowledge-library";
   ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: libraryPanel, inject: () => ({ bridge }) }, LibraryBrowser));
   ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
@@ -20745,7 +21566,7 @@ function apply(ctx) {
     ctx.slots.inject("tool.call.toolview", () => ctx.slots.register({
       name: "tool.call.toolview",
       key,
-      inject: () => ({ bridge })
+      inject: (id) => ({ bridge: scoped(id) })
     }, KnowledgeTool));
   }
   ctx.slots.inject("conversation.input.accessory", () => ctx.slots.register({
@@ -20758,13 +21579,13 @@ function apply(ctx) {
     name: "conversation.input.dock",
     id: "tbea-citation-links",
     order: -10,
-    inject: (sessionId) => ({ bridge, binding: ctx.sessions.binding(sessionId) })
-  }, (props) => /* @__PURE__ */ import_react7.default.createElement(
+    inject: (sessionId) => ({ bridge: scoped(sessionId), selection, selectionSessionId: sessionId, binding: ctx.sessions.binding(sessionId) })
+  }, (props) => /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement(KnowledgeStatus, { ...props }), /* @__PURE__ */ import_react9.default.createElement(
     CitationLinks,
     {
       bridge: props.bridge,
       binding: props.binding,
-      renderEvidence: (document4) => /* @__PURE__ */ import_react7.default.createElement(
+      renderEvidence: (document4) => /* @__PURE__ */ import_react9.default.createElement(
         Sources,
         {
           key: document4.citationId,
@@ -20775,56 +21596,70 @@ function apply(ctx) {
         }
       )
     }
-  )));
+  ))));
   ctx.slots.inject("conversation.chat.node", () => ctx.slots.register({
     name: "conversation.chat.node",
     key: "tbea-knowledge-prefetch",
-    inject: () => ({ bridge })
+    inject: (id) => ({ bridge: scoped(id) })
   }, PrefetchedKnowledge));
   ctx.slots.inject("conversation.chat.turnTail", () => ctx.slots.register({
     name: "conversation.chat.turnTail",
     id: "tbea-supplemental-sources",
-    inject: (sessionId) => ({ bridge, binding: ctx.sessions.binding(sessionId) })
+    inject: (sessionId) => ({ bridge: scoped(sessionId), binding: ctx.sessions.binding(sessionId) })
   }, SupplementalKnowledge));
   ctx.slots.inject("conversation.view", () => ctx.slots.register({
     name: "conversation.view",
     id: "tbea-cited-documents",
     order: 50,
     label: () => "\u5F15\u7528\u6587\u6863",
-    inject: (sessionId) => ({ bridge, binding: ctx.sessions.binding(sessionId) })
+    inject: (sessionId) => ({ bridge: scoped(sessionId), binding: ctx.sessions.binding(sessionId) })
   }, CitedDocumentsView));
+}
+function KnowledgePane({ bridge }) {
+  const target = (0, import_react9.useSyncExternalStore)(bridge.subscribe, bridge.read, bridge.read);
+  if (!target) return /* @__PURE__ */ import_react9.default.createElement("p", { className: "tbea-status" }, "\u4ECE\u56DE\u7B54\u4E2D\u7684\u53C2\u8003\u6765\u6E90\u6253\u5F00\u8D44\u6599\u3002");
+  return /* @__PURE__ */ import_react9.default.createElement(RetrievalDetails, { key: target.view.snapshotId, ...target, bridge, docked: true, Reader: Citation });
 }
 function SupplementalKnowledge({ turn, binding, bridge }) {
   const eventSource = binding?.eventSource;
-  const subscribe = (0, import_react7.useCallback)((listener) => eventSource?.subscribe(listener) ?? (() => {
+  const subscribe = (0, import_react9.useCallback)((listener) => eventSource?.subscribe(listener) ?? (() => {
   }), [eventSource]);
-  const getWindow = (0, import_react7.useCallback)(() => eventSource?.getSnapshot(), [eventSource]);
-  const history = (0, import_react7.useSyncExternalStore)(subscribe, getWindow, getWindow);
+  const getWindow = (0, import_react9.useCallback)(() => eventSource?.getSnapshot(), [eventSource]);
+  const history = (0, import_react9.useSyncExternalStore)(subscribe, getWindow, getWindow);
   const views = supplementalSources(history?.entries ?? [], turn?.turn);
   if (!views.length) return null;
-  return /* @__PURE__ */ import_react7.default.createElement("section", { className: "tbea-prefetched", "aria-label": "\u8865\u5145\u68C0\u7D22\u7684\u53C2\u8003\u6765\u6E90" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-prefetched-label" }, "\u8865\u5145\u68C0\u7D22"), views.map((view) => /* @__PURE__ */ import_react7.default.createElement(Sources, { key: view.snapshotId, view, bridge })));
+  return /* @__PURE__ */ import_react9.default.createElement("section", { className: "tbea-prefetched", "aria-label": "\u8865\u5145\u68C0\u7D22\u7684\u53C2\u8003\u6765\u6E90" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "tbea-prefetched-label" }, "\u8865\u5145\u68C0\u7D22"), views.map((view) => /* @__PURE__ */ import_react9.default.createElement(Sources, { key: view.snapshotId, view, bridge })));
 }
 function LibraryPanelIcon({ size = 16, className }) {
-  return /* @__PURE__ */ import_react7.default.createElement(BookOpen, { size, className, "aria-hidden": "true" });
+  return /* @__PURE__ */ import_react9.default.createElement(BookOpen, { size, className, "aria-hidden": "true" });
+}
+function useSelection({ selection, selectionSessionId }) {
+  const subscribe = (0, import_react9.useCallback)((listener) => selection.subscribe(selectionSessionId, listener), [selection, selectionSessionId]);
+  const snapshot = (0, import_react9.useCallback)(() => selection.get(selectionSessionId), [selection, selectionSessionId]);
+  return (0, import_react9.useSyncExternalStore)(subscribe, snapshot, snapshot);
+}
+function QueryProgress(props) {
+  const state = useSelection(props);
+  if (!state.selected || state.phase !== "searching" || props.node && (!state.messageId || state.messageId !== props.node.data?.messageId)) return null;
+  return /* @__PURE__ */ import_react9.default.createElement("div", { role: "status", className: "tbea-status" }, /* @__PURE__ */ import_react9.default.createElement(LoaderCircle, { size: 14, className: "tbea-spin" }), state.message || "\u6B63\u5728\u67E5\u627E\u516C\u53F8\u8D44\u6599\u2026");
+}
+function KnowledgeStatus({ selection, selectionSessionId }) {
+  const state = useSelection({ selection, selectionSessionId });
+  if (state.servicePhase === "error" || state.error)
+    return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-error", role: "alert" }, state.error || state.serviceMessage, state.servicePhase === "error" && /* @__PURE__ */ import_react9.default.createElement("button", { className: "tbea-icon", type: "button", title: "\u91CD\u8BD5\u542F\u52A8\u77E5\u8BC6\u670D\u52A1", "aria-label": "\u91CD\u8BD5\u542F\u52A8\u77E5\u8BC6\u670D\u52A1", disabled: state.pending, onClick: () => selection.retry(selectionSessionId) }, /* @__PURE__ */ import_react9.default.createElement(RefreshCw, { size: 16 })));
+  return null;
 }
 function KnowledgeSelection({ selection, selectionSessionId }) {
-  const subscribe = (0, import_react7.useCallback)((listener) => selection.subscribe(selectionSessionId, listener), [selection, selectionSessionId]);
-  const snapshot = (0, import_react7.useCallback)(() => selection.get(selectionSessionId), [selection, selectionSessionId]);
-  const state = (0, import_react7.useSyncExternalStore)(subscribe, snapshot, snapshot);
-  const serviceError = state.servicePhase === "error";
-  const serviceStopped = state.servicePhase === "stopped";
-  if (!state.selected && !state.error && !state.pending && !serviceError && !serviceStopped && state.servicePhase !== "starting") return null;
-  return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-selection", "aria-label": "\u516C\u53F8\u77E5\u8BC6\u5E93\u6765\u6E90\u9009\u62E9" }, state.selected ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-selection-chip" }, /* @__PURE__ */ import_react7.default.createElement("span", null, "/\u516C\u53F8\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", "aria-label": "\u53D6\u6D88\u516C\u53F8\u77E5\u8BC6\u5E93", title: state.autoRetrieveKnowledge === false ? "\u53D6\u6D88\u540E\uFF0C\u9700\u624B\u52A8\u9009\u62E9\u624D\u4F1A\u67E5\u8BE2\u516C\u53F8\u77E5\u8BC6\u5E93" : "\u53D6\u6D88\u540E\u7531\u6A21\u578B\u6309\u9700\u5224\u65AD\u662F\u5426\u67E5\u5E93", disabled: state.pending, onClick: () => {
+  const state = useSelection({ selection, selectionSessionId });
+  if (!state.selected) return null;
+  return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-selection", "aria-label": "\u516C\u53F8\u77E5\u8BC6\u5E93\u6765\u6E90\u9009\u62E9" }, state.selected ? /* @__PURE__ */ import_react9.default.createElement("span", { className: "tbea-selection-chip" }, /* @__PURE__ */ import_react9.default.createElement("span", null, "/\u516C\u53F8\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", "aria-label": "\u53D6\u6D88\u516C\u53F8\u77E5\u8BC6\u5E93", title: state.autoRetrieveKnowledge === false ? "\u53D6\u6D88\u540E\uFF0C\u9700\u624B\u52A8\u9009\u62E9\u624D\u4F1A\u67E5\u8BE2\u516C\u53F8\u77E5\u8BC6\u5E93" : "\u53D6\u6D88\u540E\u7531\u6A21\u578B\u6309\u9700\u5224\u65AD\u662F\u5426\u67E5\u5E93", disabled: state.pending, onClick: () => {
     void selection.select(selectionSessionId, false);
-  } }, /* @__PURE__ */ import_react7.default.createElement(X, { size: 13 }))) : null, state.pending || state.phase === "searching" ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-selection-status", role: "status" }, /* @__PURE__ */ import_react7.default.createElement(LoaderCircle, { size: 13, className: "tbea-spin" }), state.pending ? state.pendingAction === "service" ? "\u6B63\u5728\u542F\u52A8\u516C\u53F8\u77E5\u8BC6\u670D\u52A1\u2026" : "\u6B63\u5728\u4FDD\u5B58\u9009\u62E9\u2026" : state.message) : null, state.phase === "partial" && !state.pending ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-selection-status", role: "status" }, state.message) : null, state.servicePhase === "starting" && !state.pending ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-selection-status", role: "status" }, /* @__PURE__ */ import_react7.default.createElement(LoaderCircle, { size: 13, className: "tbea-spin" }), "\u6B63\u5728\u542F\u52A8\u516C\u53F8\u77E5\u8BC6\u670D\u52A1\u2026") : null, serviceStopped ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-selection-status", role: "status" }, state.serviceMessage) : null, state.error || serviceError || state.phase === "error" || state.phase === "stopped" ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-selection-error", role: "alert" }, state.error || (serviceError ? state.serviceMessage : state.message), serviceError ? /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", type: "button", title: "\u91CD\u8BD5\u542F\u52A8\u77E5\u8BC6\u670D\u52A1", "aria-label": "\u91CD\u8BD5\u542F\u52A8\u77E5\u8BC6\u670D\u52A1", disabled: state.pending, onClick: () => {
-    void selection.retry(selectionSessionId);
-  } }, /* @__PURE__ */ import_react7.default.createElement(RefreshCw, { size: 16 })) : null) : null);
+  } }, /* @__PURE__ */ import_react9.default.createElement(X, { size: 13 }))) : null);
 }
 function PrefetchedKnowledge({ node: node2, bridge }) {
   const view = node2.data?.view;
-  if (view?.schema !== "tbea-view/v1") return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-error", role: "alert" }, "\u516C\u53F8\u77E5\u8BC6\u68C0\u7D22\u8BB0\u5F55\u7F3A\u5C11\u6765\u6E90\u4FE1\u606F\uFF0C\u8BF7\u67E5\u770B\u8FD0\u884C\u8F68\u8FF9\u3002");
-  if (view.clarification) return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-status", role: "status" }, view.clarification);
-  return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-prefetched" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-prefetched-label" }, "\u5DF2\u5148\u68C0\u7D22\u516C\u53F8\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react7.default.createElement(Sources, { view, bridge }));
+  if (view?.schema !== "tbea-view/v1") return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-error", role: "alert" }, "\u516C\u53F8\u77E5\u8BC6\u68C0\u7D22\u8BB0\u5F55\u7F3A\u5C11\u6765\u6E90\u4FE1\u606F\uFF0C\u8BF7\u67E5\u770B\u8FD0\u884C\u8F68\u8FF9\u3002");
+  return /* @__PURE__ */ import_react9.default.createElement(Sources, { key: view.snapshotId, view, bridge });
 }
 function textOf(block) {
   return (block?.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
@@ -20850,25 +21685,39 @@ function viewOf(block) {
 function KnowledgeTool(props) {
   const result = props.phase === "result";
   const view = result ? viewOf(props.block) : null;
-  if (!result) return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-status", role: "status" }, /* @__PURE__ */ import_react7.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), "\u6B63\u5728\u68C0\u7D22\u516C\u53F8\u77E5\u8BC6\u2026");
-  if (props.block.isError) return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-error", role: "alert" }, "\u77E5\u8BC6\u68C0\u7D22\u5931\u8D25\uFF1A", errorOf(props.block) || "\u8BF7\u6C42\u5DF2\u505C\u6B62\u6216\u672A\u5B8C\u6210");
-  if (!view?.snapshotId) return /* @__PURE__ */ import_react7.default.createElement("pre", { className: "tbea-fallback" }, textOf(props.block) || "\u5F53\u524D\u7ED3\u679C\u6CA1\u6709\u53EF\u5C55\u793A\u7684\u6765\u6E90\u4FE1\u606F");
-  return /* @__PURE__ */ import_react7.default.createElement(Sources, { view, bridge: props.bridge });
+  if (!result) return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-status", role: "status" }, /* @__PURE__ */ import_react9.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), "\u6B63\u5728\u68C0\u7D22\u516C\u53F8\u77E5\u8BC6\u2026");
+  if (props.block.isError) return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-error", role: "alert" }, "\u77E5\u8BC6\u68C0\u7D22\u5931\u8D25\uFF1A", errorOf(props.block) || "\u8BF7\u6C42\u5DF2\u505C\u6B62\u6216\u672A\u5B8C\u6210");
+  if (!view?.snapshotId) return /* @__PURE__ */ import_react9.default.createElement("pre", { className: "tbea-fallback" }, textOf(props.block) || "\u5F53\u524D\u7ED3\u679C\u6CA1\u6709\u53EF\u5C55\u793A\u7684\u6765\u6E90\u4FE1\u606F");
+  return /* @__PURE__ */ import_react9.default.createElement(Sources, { view, bridge: props.bridge });
 }
 function Sources({ view, bridge, initialSnapshot, focusCitationId }) {
-  const panelId = (0, import_react7.useId)();
-  const [open2, setOpen] = (0, import_react7.useState)(Boolean(focusCitationId));
-  const [snapshot, setSnapshot] = (0, import_react7.useState)(initialSnapshot ?? null);
-  const [error, setError] = (0, import_react7.useState)("");
-  const [loading, setLoading] = (0, import_react7.useState)(false);
-  const [revision, setRevision] = (0, import_react7.useState)(0);
+  const panelId = (0, import_react9.useId)();
+  const [open2, setOpen] = (0, import_react9.useState)(Boolean(focusCitationId));
+  const [snapshot, setSnapshot] = (0, import_react9.useState)(initialSnapshot ?? null);
+  const [limit, setLimit] = (0, import_react9.useState)(view.count > 10 ? 10 : 3);
+  const [sorted, setSorted] = (0, import_react9.useState)(false);
+  const [copyState, setCopyState] = (0, import_react9.useState)("");
+  const items = [...snapshot?.citations ?? []];
+  if (sorted) items.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  const clarification = view.clarification?.includes("\u8981\u529E\u7406\u7684\u5177\u4F53\u4E8B\u9879") ? "\u8BF7\u8865\u5145\u4F60\u60F3\u67E5\u8BE2\u7684\u5185\u5BB9\uFF0C\u4F8B\u5982\u4EA7\u54C1\u540D\u79F0\u6216\u4F7F\u7528\u5730\u533A\u3002" : view.clarification;
+  const copyAll = async () => {
+    try {
+      await copyText(items.map(sourceText).join("\n\n"));
+      setCopyState("\u5DF2\u590D\u5236");
+    } catch {
+      setCopyState("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5");
+    }
+  };
+  const [error, setError] = (0, import_react9.useState)("");
+  const [loading, setLoading] = (0, import_react9.useState)(false);
+  const [revision, setRevision] = (0, import_react9.useState)(0);
   const coverage = view.coverage || snapshot?.coverage;
   const partial = coverage && coverage.completed < coverage.requested;
-  const coverageLimits = { "candidate-cap": "\u8FBE\u5230\u5019\u9009\u53D6\u6570\u4E0A\u9650", "source-cap": "\u8FBE\u5230\u6765\u6E90\u6570\u4E0A\u9650", deadline: "\u68C0\u7D22\u5DF2\u8FBE\u65F6\u9650", "supplement-failed": "\u90E8\u5206\u8865\u67E5\u672A\u5B8C\u6210" };
-  const limits = coverage?.limits?.map((limit) => coverageLimits[limit]).filter(Boolean) ?? [];
-  if (partial) limits.unshift("\u90E8\u5206\u77E5\u8BC6\u5E93\u672A\u5B8C\u6210");
+  const coverageLimits = { "candidate-cap": "\u53EF\u80FD\u8FD8\u6709\u66F4\u591A\u8D44\u6599", "source-cap": "\u8FD9\u91CC\u53EA\u5217\u51FA\u6700\u76F8\u5173\u7684\u8D44\u6599", deadline: "\u67E5\u8BE2\u8D85\u65F6\uFF0C\u90E8\u5206\u8D44\u6599\u8FD8\u6CA1\u67E5\u5B8C", "supplement-failed": "\u6709\u4E9B\u8D44\u6599\u6CA1\u80FD\u67E5\u5B8C" };
+  const limits = coverage?.limits?.map((limit2) => coverageLimits[limit2]).filter(Boolean) ?? [];
+  if (partial && !limits.length) limits.push("\u90E8\u5206\u77E5\u8BC6\u5E93\u8FD8\u6CA1\u67E5\u5B8C");
   const candidateCount = view.candidateCount ?? snapshot?.totalCount;
-  (0, import_react7.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     if (!open2 || initialSnapshot && revision === 0) return;
     const controller = new AbortController();
     setLoading(true);
@@ -20883,184 +21732,15 @@ function Sources({ view, bridge, initialSnapshot, focusCitationId }) {
     return () => controller.abort();
   }, [open2, view.snapshotId, bridge, revision, initialSnapshot]);
   const focus = focusCitationId && snapshot?.citations.flatMap((c) => [c, ...c.equivalentSources ?? []]).find((c) => c.citationId === focusCitationId);
-  return /* @__PURE__ */ import_react7.default.createElement("section", { className: "tbea-sources", "aria-label": "\u516C\u53F8\u77E5\u8BC6\u53C2\u8003\u6765\u6E90" }, /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-source-toggle", type: "button", "aria-expanded": open2, "aria-controls": panelId, onClick: () => setOpen(!open2) }, open2 ? /* @__PURE__ */ import_react7.default.createElement(ChevronDown, { size: 16 }) : /* @__PURE__ */ import_react7.default.createElement(ChevronRight, { size: 16 }), /* @__PURE__ */ import_react7.default.createElement(BookOpen, { size: 16 }), /* @__PURE__ */ import_react7.default.createElement("strong", null, "\u53C2\u8003\u6765\u6E90"), /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-query", title: view.query }, view.query), view.mode === "mock" ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-demo" }, "\u6F14\u793A") : null, candidateCount != null ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-count" }, "\u5019\u9009 ", candidateCount, " \u6761") : null, view.count != null ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-count" }, "\u6709\u6548\u6765\u6E90 ", view.count, " \u6761") : null, coverage ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-count" }, "\u5B8C\u6210 ", coverage.completed, "/", coverage.requested, " \u5E93") : null, coverage && !partial && coverage.available > coverage.requested ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-count", title: "\u5DF2\u4ECE\u76F8\u5173\u6388\u6743\u5E93\u83B7\u5F97\u8BC1\u636E" }, "\u4F18\u5148\u67E5 ", coverage.requested, "/", coverage.available, " \u5E93") : null, limits.length ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-count" }, "\u8986\u76D6\u53D7\u9650 \xB7 ", limits.join("\u3001")) : null, view.evidenceStatus === "partial" ? /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-count", title: "\u53EA\u627E\u5230\u90E8\u5206\u6240\u95EE\u4E8B\u9879\u7684\u4F9D\u636E" }, "\u90E8\u5206\u6709\u4F9D\u636E") : null), open2 ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-source-body", id: panelId, "aria-busy": loading }, limits.length ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "tbea-status" }, limits.join("\u3001"), "\uFF0C\u5F53\u524D\u5217\u8868\u5C55\u793A\u5DF2\u4FDD\u7559\u7684\u6765\u6E90\u3002") : null, view.referenceOnlyCount ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "tbea-status" }, "\u5176\u4E2D ", view.referenceOnlyCount, " \u6761\u4EC5\u4F9B\u5728\u6B64\u6838\u5BF9\u3002") : null, loading ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-status", role: "status" }, /* @__PURE__ */ import_react7.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), "\u6B63\u5728\u8BFB\u53D6\u6765\u6E90\u2026") : null, error ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-error", role: "alert" }, error, /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "tbea-icon", title: "\u91CD\u65B0\u8BFB\u53D6\u6765\u6E90", onClick: () => setRevision((r) => r + 1) }, /* @__PURE__ */ import_react7.default.createElement(RefreshCw, { size: 15 }))) : null, !loading && !error && snapshot?.citations.length === 0 ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "tbea-empty" }, view.clarification || (snapshot.retrievalSkipped ? "\u672C\u6B21\u95EE\u9898\u65E0\u9700\u67E5\u8BE2\u516C\u53F8\u77E5\u8BC6\u5E93\u3002" : partial ? "\u672C\u6B21\u68C0\u7D22\u8303\u56F4\u4E0D\u5B8C\u6574\uFF0C\u5DF2\u68C0\u7D22\u7684\u77E5\u8BC6\u5E93\u4E2D\u672A\u627E\u5230\u76F8\u5173\u4F9D\u636E\uFF0C\u53EF\u91CD\u65B0\u53D1\u9001\u95EE\u9898\u3002" : "\u672A\u68C0\u7D22\u5230\u76F8\u5173\u4F9D\u636E\uFF0C\u8BF7\u8865\u5145\u4EA7\u54C1\u3001\u5730\u533A\u6216\u6807\u51C6\u7248\u672C\u7B49\u6761\u4EF6\u3002")) : null, !loading && !error && focus && /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-citation-group tbea-citation-focused", "aria-label": "\u547D\u4E2D\u5207\u7247" }, /* @__PURE__ */ import_react7.default.createElement(Citation, { citation: focus, snapshotId: view.snapshotId, bridge, onRefresh: setSnapshot, initiallyExpanded: true })), !loading && !error && snapshot?.citations.map((c) => {
+  return /* @__PURE__ */ import_react9.default.createElement("section", { className: "tbea-sources", "aria-label": "\u516C\u53F8\u77E5\u8BC6\u53C2\u8003\u6765\u6E90" }, /* @__PURE__ */ import_react9.default.createElement("button", { className: "tbea-source-toggle", type: "button", "aria-expanded": open2, "aria-controls": panelId, onClick: () => setOpen(!open2) }, open2 ? /* @__PURE__ */ import_react9.default.createElement(ChevronDown, { size: 16 }) : /* @__PURE__ */ import_react9.default.createElement(ChevronRight, { size: 16 }), /* @__PURE__ */ import_react9.default.createElement(BookOpen, { size: 16 }), /* @__PURE__ */ import_react9.default.createElement("strong", null, "\u53C2\u8003\u6765\u6E90"), /* @__PURE__ */ import_react9.default.createElement("b", { className: "tbea-total" }, view.count ?? items.length), view.mode === "mock" && /* @__PURE__ */ import_react9.default.createElement("span", { className: "tbea-demo" }, "\u6F14\u793A"), /* @__PURE__ */ import_react9.default.createElement("span", { className: "tbea-summary" }, coverage && (partial ? "\u5DF2\u67E5 " + coverage.completed + "/" + coverage.requested + " \u4E2A\u77E5\u8BC6\u5E93" : "\u5DF2\u67E5 " + coverage.completed + " \u4E2A\u77E5\u8BC6\u5E93"), candidateCount != null && (coverage ? " \xB7 " : ""), candidateCount != null && "\u627E\u5230 " + candidateCount + " \u6761\u5019\u9009\u8D44\u6599")), (clarification || limits.length || view.evidenceStatus === "partial" || view.count === 0) && /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-note", role: "status" }, clarification || (view.count === 0 ? "\u6CA1\u627E\u5230\u80FD\u76F4\u63A5\u56DE\u7B54\u8FD9\u4E2A\u95EE\u9898\u7684\u8D44\u6599\u3002" : view.evidenceStatus === "partial" ? "\u76EE\u524D\u53EA\u627E\u5230\u90E8\u5206\u95EE\u9898\u7684\u4F9D\u636E\u3002" : ""), limits.includes(coverageLimits.deadline) ? coverageLimits.deadline : limits.join("\uFF0C")), open2 && view.mode !== "mock" && !focusCitationId && /* @__PURE__ */ import_react9.default.createElement(RetrievalDetails, { Reader: Citation, key: view.snapshotId, view, bridge }), open2 ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-source-body", id: panelId, "aria-busy": loading }, items.length > 1 && /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-tools" }, /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "tbea-text-button", "aria-pressed": sorted, onClick: () => setSorted(!sorted) }, sorted ? "\u6062\u590D\u9ED8\u8BA4\u987A\u5E8F" : "\u6309\u76F8\u5173\u5EA6\u6392\u5E8F"), /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "tbea-text-button", onClick: copyAll }, copyState || "\u5168\u90E8\u590D\u5236")), view.referenceOnlyCount ? /* @__PURE__ */ import_react9.default.createElement("p", { className: "tbea-status" }, "\u5176\u4E2D ", view.referenceOnlyCount, " \u6761\u4EC5\u4F9B\u5728\u6B64\u6838\u5BF9\u3002") : null, loading ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-status", role: "status" }, /* @__PURE__ */ import_react9.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }), "\u6B63\u5728\u8BFB\u53D6\u6765\u6E90\u2026") : null, error ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-error", role: "alert" }, error, /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "tbea-icon", title: "\u91CD\u65B0\u8BFB\u53D6\u6765\u6E90", onClick: () => setRevision((r) => r + 1) }, /* @__PURE__ */ import_react9.default.createElement(RefreshCw, { size: 15 }))) : null, !loading && !error && focus && /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-citation-group tbea-citation-focused", "aria-label": "\u547D\u4E2D\u5207\u7247" }, /* @__PURE__ */ import_react9.default.createElement(Citation, { citation: focus, snapshotId: view.snapshotId, bridge, onRefresh: setSnapshot, initiallyExpanded: true })), !loading && !error && items.slice(0, limit).map((c, index2) => {
     const equivalents = c.equivalentSources?.filter((source) => source.citationId !== focusCitationId);
     if (c.citationId === focusCitationId && !equivalents?.length) return null;
-    return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-citation-group", key: c.citationId }, c.citationId !== focusCitationId && /* @__PURE__ */ import_react7.default.createElement(Citation, { citation: c, snapshotId: view.snapshotId, bridge, onRefresh: setSnapshot }), equivalents?.length ? /* @__PURE__ */ import_react7.default.createElement(EquivalentSources, { sources: equivalents, snapshotId: view.snapshotId, bridge, onRefresh: setSnapshot }) : null);
-  })) : null);
+    return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-citation-group", key: c.citationId }, c.citationId !== focusCitationId && /* @__PURE__ */ import_react9.default.createElement(Citation, { view, number: index2 + 1, citation: c, snapshotId: view.snapshotId, bridge, onRefresh: setSnapshot }), equivalents?.length ? /* @__PURE__ */ import_react9.default.createElement(EquivalentSources, { sources: equivalents, snapshotId: view.snapshotId, bridge, onRefresh: setSnapshot }) : null);
+  }), !loading && !error && items.length > limit && /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "tbea-text-button tbea-more", onClick: () => setLimit(limit + 10) }, "\u518D\u770B ", Math.min(items.length - limit, 10), " \u6761\u6765\u6E90 ", /* @__PURE__ */ import_react9.default.createElement(ChevronDown, { size: 14 }))) : null);
 }
 function EquivalentSources({ sources, snapshotId, bridge, onRefresh }) {
-  const [open2, setOpen] = (0, import_react7.useState)(false);
-  return /* @__PURE__ */ import_react7.default.createElement("details", { className: "tbea-related-sources", onToggle: (event) => setOpen(event.currentTarget.open) }, /* @__PURE__ */ import_react7.default.createElement("summary", null, "\u5176\u4ED6\u6765\u6E90\uFF08", sources.length, "\uFF09"), open2 ? sources.map((source) => /* @__PURE__ */ import_react7.default.createElement(Citation, { key: source.citationId, citation: source, snapshotId, bridge, onRefresh })) : null);
-}
-async function copyText(value) {
-  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(value);
-  const input = document.createElement("textarea");
-  input.value = value;
-  input.style.position = "fixed";
-  input.style.opacity = "0";
-  document.body.append(input);
-  input.select();
-  const ok = document.execCommand("copy");
-  input.remove();
-  if (!ok) throw new Error("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u9009\u4E2D\u6587\u5B57\u540E\u6309 Ctrl+C");
-}
-var mathOptions = {
-  delimiters: [
-    { left: "$$", right: "$$", display: true },
-    { left: "\\[", right: "\\]", display: true },
-    { left: "\\(", right: "\\)", display: false },
-    { left: "$", right: "$", display: false }
-  ],
-  // Chromium 120+ 原生排版 MathML，内网构建无需单独加载 KaTeX 字体或样式。
-  output: "mathml",
-  trust: false,
-  maxSize: 20,
-  strict: "ignore",
-  errorCallback: () => {
-  }
-  // 保留无法解析的原始公式。
-};
-function CitationText({ value }) {
-  const element2 = (0, import_react7.useRef)(null);
-  (0, import_react7.useLayoutEffect)(() => {
-    element2.current.textContent = value;
-    renderMathInElement(element2.current, mathOptions);
-  }, [value]);
-  return /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-math-text", ref: element2 });
-}
-function CitationBody({ content: content3, placements, snapshotId, bridge }) {
-  let cursor = 0;
-  const illustrations = placements.map(({ offset, image }, index2) => {
-    const text4 = content3.slice(cursor, offset).trim();
-    cursor = offset;
-    return /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, { key: `${image.id}-${index2}` }, text4 && /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement(CitationText, { value: text4 })), /* @__PURE__ */ import_react7.default.createElement(ImagePreview, { image, snapshotId, bridge }));
-  });
-  const tail = content3.slice(cursor).trim();
-  return /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, illustrations, tail && /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement(CitationText, { value: tail })));
-}
-function Citation({ citation: c, snapshotId, bridge, onRefresh, initiallyExpanded = false }) {
-  const contentId = (0, import_react7.useId)();
-  const detailId = (0, import_react7.useId)();
-  const imageById = new Map(c.images.map((image) => [image.id, image]));
-  const placements = (c.imagePlacements ?? []).flatMap(({ offset, imageId, caption }) => {
-    const image = imageById.get(imageId);
-    return image ? [{ offset, image: { ...image, caption: caption || image.caption } }] : [];
-  });
-  const inlineIds = new Set(placements.map(({ image }) => image.id));
-  const galleryImages = c.images.filter((image) => !inlineIds.has(image.id));
-  const hasPreview = placements.length > 0 || c.content.length > 220 || c.content.split(/\r?\n/).length > 5;
-  const [expanded, setExpanded] = (0, import_react7.useState)(initiallyExpanded);
-  const [detail, setDetail] = (0, import_react7.useState)(false);
-  const [busy, setBusy] = (0, import_react7.useState)(false);
-  const [error, setError] = (0, import_react7.useState)("");
-  const [copied, setCopied] = (0, import_react7.useState)(false);
-  const timer = (0, import_react7.useRef)();
-  const collapsed = hasPreview && !expanded;
-  const preview = c.content.slice(0, placements[0]?.offset ?? c.content.length).trimEnd();
-  const contentLabel = placements.length ? "\u56FE\u6587" : "\u6587\u5B57";
-  (0, import_react7.useEffect)(() => () => clearTimeout(timer.current), []);
-  async function refresh() {
-    setBusy(true);
-    setError("");
-    try {
-      onRefresh(await bridge("refresh", { snapshotId, citationId: c.citationId }));
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  async function copy() {
-    try {
-      await copyText([c.documentName, c.content, ...c.tables.map((t) => t.rows.map((row) => row.map((cell) => cell.text).join("	")).join("\n"))].filter(Boolean).join("\n\n"));
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1500);
-    } catch (e) {
-      setError(e.message);
-    }
-  }
-  return /* @__PURE__ */ import_react7.default.createElement("article", { className: "tbea-citation", "data-tbea-citation": c.citationId }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-citation-head" }, /* @__PURE__ */ import_react7.default.createElement(FileText, { size: 16 }), /* @__PURE__ */ import_react7.default.createElement("strong", { title: c.documentName }, c.documentName), /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", type: "button", title: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u5207\u7247\u5185\u5BB9", "aria-label": copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u5207\u7247\u5185\u5BB9", onClick: copy }, copied ? /* @__PURE__ */ import_react7.default.createElement(Check, { size: 16 }) : /* @__PURE__ */ import_react7.default.createElement(Copy, { size: 16 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-sr-only", role: "status" }, copied ? "\u5207\u7247\u5185\u5BB9\u5DF2\u590D\u5236" : "")), /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-meta" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-citation-id", title: "\u56DE\u7B54\u5BF9\u5E94\u7684\u5F15\u7528\u7F16\u53F7" }, c.citationId), /* @__PURE__ */ import_react7.default.createElement("span", null, c.knowledgeBaseName), c.page ? /* @__PURE__ */ import_react7.default.createElement("span", null, "\u7B2C ", c.page, " \u9875") : null, c.documentVersion ? /* @__PURE__ */ import_react7.default.createElement("span", null, "\u7248\u672C ", c.documentVersion) : null, c.effectiveDate ? /* @__PURE__ */ import_react7.default.createElement("span", null, c.effectiveDate, " \u751F\u6548") : null, typeof c.score === "number" ? /* @__PURE__ */ import_react7.default.createElement("span", { title: "\u68C0\u7D22\u76F8\u5173\u5206\u6570\uFF0C\u4E0D\u4EE3\u8868\u7B54\u6848\u6B63\u786E\u7387" }, "\u76F8\u5173\u5206\u6570 ", c.score.toFixed(3)) : null), c.content || placements.length ? /* @__PURE__ */ import_react7.default.createElement("div", { id: contentId, className: `tbea-content ${collapsed ? "tbea-collapsed" : ""}` }, collapsed ? preview && /* @__PURE__ */ import_react7.default.createElement(CitationText, { value: preview }) : /* @__PURE__ */ import_react7.default.createElement(CitationBody, { content: c.content, placements, snapshotId, bridge })) : null, hasPreview ? /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-text-button", type: "button", "aria-expanded": expanded, "aria-controls": contentId, onClick: () => setExpanded(!expanded) }, expanded ? "\u6536\u8D77" : "\u5C55\u5F00", contentLabel) : null, c.tables.map((table, index2) => /* @__PURE__ */ import_react7.default.createElement(Table, { key: index2, table, index: index2 })), galleryImages.length ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-gallery" }, galleryImages.map((image) => /* @__PURE__ */ import_react7.default.createElement(ImagePreview, { key: image.id, image, snapshotId, bridge }))) : null, /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-citation-actions" }, /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-text-button", type: "button", "aria-expanded": detail, "aria-controls": detailId, onClick: () => setDetail(!detail) }, detail ? "\u6536\u8D77\u5207\u7247\u8BE6\u60C5" : "\u5207\u7247\u8BE6\u60C5"), /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", type: "button", disabled: busy, title: "\u91CD\u65B0\u83B7\u53D6\u5E73\u53F0\u5207\u7247\u8BE6\u60C5", "aria-label": "\u91CD\u65B0\u83B7\u53D6\u5E73\u53F0\u5207\u7247\u8BE6\u60C5", onClick: refresh }, busy ? /* @__PURE__ */ import_react7.default.createElement(LoaderCircle, { size: 16, className: "tbea-spin" }) : /* @__PURE__ */ import_react7.default.createElement(RefreshCw, { size: 16 }))), detail ? /* @__PURE__ */ import_react7.default.createElement("dl", { className: "tbea-details", id: detailId }, /* @__PURE__ */ import_react7.default.createElement("dt", null, "\u6587\u6863"), /* @__PURE__ */ import_react7.default.createElement("dd", null, c.documentName), /* @__PURE__ */ import_react7.default.createElement("dt", null, "\u77E5\u8BC6\u5E93"), /* @__PURE__ */ import_react7.default.createElement("dd", null, c.knowledgeBaseName), /* @__PURE__ */ import_react7.default.createElement("dt", null, "\u5207\u7247 ID"), /* @__PURE__ */ import_react7.default.createElement("dd", null, c.chunkId || "\u5E73\u53F0\u672A\u63D0\u4F9B"), /* @__PURE__ */ import_react7.default.createElement("dt", null, "\u6587\u6863 ID"), /* @__PURE__ */ import_react7.default.createElement("dd", null, c.documentId || "\u5E73\u53F0\u672A\u63D0\u4F9B"), /* @__PURE__ */ import_react7.default.createElement("dt", null, "\u77E5\u8BC6\u5E93 ID"), /* @__PURE__ */ import_react7.default.createElement("dd", null, c.knowledgeBaseId)) : null, error ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "tbea-error", role: "alert" }, error) : null);
-}
-function Table({ table, index: index2 }) {
-  return /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-table-scroll", tabIndex: 0, role: "region", "aria-label": `\u5207\u7247\u8868\u683C ${index2 + 1}` }, /* @__PURE__ */ import_react7.default.createElement("table", { className: "tbea-table" }, /* @__PURE__ */ import_react7.default.createElement("tbody", null, table.rows.map((row, r) => /* @__PURE__ */ import_react7.default.createElement("tr", { key: r }, row.map((cell, column) => {
-    const Tag = cell.header ? "th" : "td";
-    return /* @__PURE__ */ import_react7.default.createElement(Tag, { key: column, colSpan: cell.colSpan, rowSpan: cell.rowSpan }, /* @__PURE__ */ import_react7.default.createElement(CitationText, { value: cell.text }));
-  }))))));
-}
-function ImagePreview({ image, snapshotId, bridge }) {
-  const [src, setSrc] = (0, import_react7.useState)("");
-  const [error, setError] = (0, import_react7.useState)("");
-  const [retry, setRetry] = (0, import_react7.useState)(0);
-  const [open2, setOpen] = (0, import_react7.useState)(false);
-  (0, import_react7.useEffect)(() => {
-    const controller = new AbortController();
-    let objectUrl;
-    setError("");
-    setSrc("");
-    bridge("asset", { snapshotId, imageId: image.id }, controller.signal).then((result) => {
-      if (controller.signal.aborted) return;
-      objectUrl = URL.createObjectURL(new Blob([result.bytes], { type: result.mediaType }));
-      setSrc(objectUrl);
-    }).catch((e) => {
-      if (!controller.signal.aborted) setError(e.message);
-    });
-    return () => {
-      controller.abort();
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [snapshotId, image.id, bridge, retry]);
-  return /* @__PURE__ */ import_react7.default.createElement("figure", { className: "tbea-image" }, /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-image-button", type: "button", title: "\u67E5\u770B\u5927\u56FE", "aria-label": "\u67E5\u770B\u5927\u56FE", disabled: !src, onClick: () => setOpen(true) }, src ? /* @__PURE__ */ import_react7.default.createElement("img", { src, alt: image.caption || "\u77E5\u8BC6\u5E93\u5173\u8054\u56FE\u7247", onError: () => {
-    setError("\u56FE\u7247\u65E0\u6CD5\u89E3\u7801\uFF0C\u8BF7\u5237\u65B0\u5207\u7247\u540E\u91CD\u8BD5");
-    setSrc("");
-  } }) : error ? /* @__PURE__ */ import_react7.default.createElement(Image, { size: 24 }) : /* @__PURE__ */ import_react7.default.createElement(LoaderCircle, { size: 20, className: "tbea-spin" })), image.caption ? /* @__PURE__ */ import_react7.default.createElement("figcaption", null, /* @__PURE__ */ import_react7.default.createElement(CitationText, { value: image.caption })) : null, error ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-error" }, error, /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", title: "\u91CD\u8BD5\u56FE\u7247", type: "button", onClick: () => setRetry((r) => r + 1) }, /* @__PURE__ */ import_react7.default.createElement(RefreshCw, { size: 15 }))) : null, open2 && src ? /* @__PURE__ */ import_react7.default.createElement(ImageModal, { src, caption: image.caption || "\u77E5\u8BC6\u5E93\u5173\u8054\u56FE\u7247", onClose: () => setOpen(false) }) : null);
-}
-function ImageModal({ src, caption, onClose }) {
-  const [scale, setScale] = (0, import_react7.useState)(1);
-  const [natural, setNatural] = (0, import_react7.useState)();
-  const [fit, setFit] = (0, import_react7.useState)(1);
-  const dialog = (0, import_react7.useRef)();
-  const viewport = (0, import_react7.useRef)();
-  const closeButton = (0, import_react7.useRef)();
-  (0, import_react7.useEffect)(() => {
-    const node2 = dialog.current;
-    const previous2 = document.activeElement;
-    node2.showModal();
-    closeButton.current?.focus();
-    return () => {
-      node2.close();
-      if (previous2?.isConnected) previous2.focus();
-    };
-  }, []);
-  (0, import_react7.useEffect)(() => {
-    if (!natural) return;
-    const node2 = viewport.current;
-    const update = () => setFit(Math.max(0.01, Math.min((node2.clientWidth - 32) / natural.width, (node2.clientHeight - 32) / natural.height, 1)));
-    const observer = new ResizeObserver(update);
-    observer.observe(node2);
-    update();
-    return () => observer.disconnect();
-  }, [natural]);
-  function keepFocus(event) {
-    if (event.key !== "Tab") return;
-    const items = [...dialog.current.querySelectorAll('button:not(:disabled),a[href],[tabindex="0"]')];
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first?.focus();
-    }
-  }
-  return /* @__PURE__ */ import_react7.default.createElement("dialog", { className: "tbea-image-modal", ref: dialog, "aria-label": caption, onKeyDown: keepFocus, onCancel: (event) => {
-    event.preventDefault();
-    onClose();
-  }, onClick: (event) => {
-    if (event.target === event.currentTarget) onClose();
-  } }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-modal-head" }, /* @__PURE__ */ import_react7.default.createElement("strong", { title: caption }, caption), /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-modal-tools", role: "toolbar", "aria-label": "\u56FE\u7247\u9884\u89C8\u5DE5\u5177" }, /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", title: "\u7F29\u5C0F", "aria-label": "\u7F29\u5C0F", type: "button", disabled: scale <= 0.5, onClick: () => setScale((s) => Math.max(0.5, s - 0.25)) }, /* @__PURE__ */ import_react7.default.createElement(ZoomOut, { size: 16 })), /* @__PURE__ */ import_react7.default.createElement("span", { className: "tbea-zoom-label", role: "status", "aria-label": "\u76F8\u5BF9\u9002\u914D\u5C3A\u5BF8\u7684\u7F29\u653E\u6BD4\u4F8B" }, Math.round(scale * 100), "%"), /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", title: "\u6062\u590D\u5927\u5C0F", "aria-label": "\u6062\u590D\u5927\u5C0F", type: "button", onClick: () => setScale(1) }, /* @__PURE__ */ import_react7.default.createElement(RotateCcw, { size: 16 })), /* @__PURE__ */ import_react7.default.createElement("button", { className: "tbea-icon", title: "\u653E\u5927", "aria-label": "\u653E\u5927", type: "button", disabled: scale >= 4, onClick: () => setScale((s) => Math.min(4, s + 0.25)) }, /* @__PURE__ */ import_react7.default.createElement(ZoomIn, { size: 16 })), /* @__PURE__ */ import_react7.default.createElement("a", { className: "tbea-icon", title: "\u4E0B\u8F7D\u56FE\u7247", "aria-label": "\u4E0B\u8F7D\u56FE\u7247", href: src, download: "\u77E5\u8BC6\u5E93\u56FE\u7247.png" }, /* @__PURE__ */ import_react7.default.createElement(Download, { size: 16 })), /* @__PURE__ */ import_react7.default.createElement("button", { ref: closeButton, className: "tbea-icon", title: "\u5173\u95ED\u56FE\u7247", "aria-label": "\u5173\u95ED\u56FE\u7247", type: "button", onClick: onClose }, /* @__PURE__ */ import_react7.default.createElement(X, { size: 16 })))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-modal-image", ref: viewport, tabIndex: 0, role: "region", "aria-label": "\u56FE\u7247\u9884\u89C8\u533A\u57DF" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "tbea-modal-canvas" }, /* @__PURE__ */ import_react7.default.createElement("img", { src, alt: caption, onLoad: (event) => setNatural({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight }), style: { width: natural ? natural.width * fit * scale : "100%", visibility: natural ? "visible" : "hidden" } }))));
+  const [open2, setOpen] = (0, import_react9.useState)(false);
+  return /* @__PURE__ */ import_react9.default.createElement("details", { className: "tbea-related-sources", onToggle: (event) => setOpen(event.currentTarget.open) }, /* @__PURE__ */ import_react9.default.createElement("summary", null, "\u5176\u4ED6\u6765\u6E90\uFF08", sources.length, "\uFF09"), open2 ? sources.map((source) => /* @__PURE__ */ import_react9.default.createElement(Citation, { key: source.citationId, citation: source, snapshotId, bridge, onRefresh })) : null);
 }
 /*! Bundled license information:
 

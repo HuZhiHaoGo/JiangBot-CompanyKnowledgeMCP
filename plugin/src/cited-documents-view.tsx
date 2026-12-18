@@ -50,11 +50,18 @@ export function CitationLinks({ binding, bridge, renderEvidence }: { binding?: C
       const controller = new AbortController();
       request.current = controller;
       setShowOriginal(false);
-      setPreview({});
+      setPreview(undefined);
       const missing = '对应轮次没有可打开的知识库引用。';
       void resolveAnswerCitation(eventSource.getSnapshot().entries, turn, id,
         snapshotId => bridge('snapshot', { snapshotId }, controller.signal)).then(document => {
-        if (!controller.signal.aborted) setPreview(document ? { document } : { error: missing });
+        if (controller.signal.aborted) return;
+        const openPane = (bridge as CitationBridge & {open?: (view: unknown, citation: unknown)=>boolean}).open;
+        if (document && openPane) {
+          const records = document.snapshot.citations;
+          const match = records.flatMap(c=>[c,...(c.equivalentSources ?? [])]).find(c=>c.citationId===document.citationId);
+          if (match && openPane({snapshotId:document.snapshotId,count:records.length,...document.snapshot},match)) return;
+        }
+        setPreview(document ? { document } : { error: missing });
       }, error => {
         if (!controller.signal.aborted) setPreview({ error: error instanceof Error ? error.message : missing });
       });
