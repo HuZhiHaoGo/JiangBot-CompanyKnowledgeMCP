@@ -54708,7 +54708,7 @@ async function initializeDesktopConfig({ filename, options }, configSources, rep
 
 // src/runtime.ts
 import { createHmac } from "node:crypto";
-var SERVICE_VERSION = "0.14.0";
+var SERVICE_VERSION = "0.14.1";
 var RUNTIME_PROTOCOL = "tbea-runtime/v1";
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -54796,7 +54796,7 @@ function createPrefetch({ selections, callTool, status, autoRetrieveKnowledge = 
       let context = cache.get(message.id);
       if (!context) {
         const query = message.content.filter((block) => block.type === "text").map((block) => block.text).join("\n").trim();
-        status.set(agent.id, { phase: "searching", messageId: message.id, message: "\u6B63\u5728\u68C0\u7D22\u516C\u53F8\u77E5\u8BC6\u5E93\u2026" });
+        status.set(agent.id, { phase: "searching", message: "\u6B63\u5728\u67E5\u627E\u516C\u53F8\u8D44\u6599\u2026" });
         try {
           if (!query) throw new Error("\u8BF7\u586B\u5199\u6587\u5B57\u95EE\u9898\u540E\u518D\u4F7F\u7528\u516C\u53F8\u77E5\u8BC6\u5E93");
           const startedAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -54822,11 +54822,11 @@ function createPrefetch({ selections, callTool, status, autoRetrieveKnowledge = 
           cache.set(message.id, context);
           if (cache.size > 200) cache.delete(cache.keys().next().value);
           const insufficient = result.model.evidenceStatus === "partial";
-          const statusMessage = result.view.clarification || (partial2 || limited ? summary : insufficient ? "\u4EC5\u627E\u5230\u90E8\u5206\u4E8B\u9879\u7684\u4F9D\u636E" : result.model.hitCount ? "\u5DF2\u68C0\u7D22\u516C\u53F8\u77E5\u8BC6\u5E93" : "\u672A\u68C0\u7D22\u5230\u76F8\u5173\u4F9D\u636E");
-          status.set(agent.id, { phase: partial2 || limited || insufficient ? "partial" : "ready", message: statusMessage });
+          const statusMessage = partial2 ? "\u90E8\u5206\u77E5\u8BC6\u5E93\u672A\u5B8C\u6210\u67E5\u8BE2" : !result.model.hitCount ? limited ? "\u5DF2\u67E5\u7684\u8D44\u6599\u4E2D\u6682\u672A\u627E\u5230\u76F8\u5173\u5185\u5BB9" : "\u6682\u672A\u627E\u5230\u76F8\u5173\u8D44\u6599" : "\u5DF2\u627E\u5230 " + result.model.hitCount + " \u6761\u76F8\u5173\u8D44\u6599" + (limited ? "\uFF0C\u53EF\u80FD\u8FD8\u6709\u66F4\u591A" : insufficient ? "\uFF0C\u4EC5\u8986\u76D6\u90E8\u5206\u95EE\u9898" : "");
+          status.set(agent.id, { phase: partial2 || limited || insufficient ? "partial" : "ready", finishedAt: Date.now(), message: statusMessage });
         } catch (error3) {
           const message2 = signal.aborted ? "\u516C\u53F8\u77E5\u8BC6\u5E93\u68C0\u7D22\u5DF2\u505C\u6B62\uFF0C\u672C\u6B21\u672A\u4EA4\u7ED9\u6A21\u578B\u56DE\u7B54" : `\u516C\u53F8\u77E5\u8BC6\u5E93\u68C0\u7D22\u5931\u8D25\uFF0C\u672C\u6B21\u672A\u4EA4\u7ED9\u6A21\u578B\u56DE\u7B54\uFF1A${error3.message}`;
-          status.set(agent.id, { phase: signal.aborted ? "stopped" : "error", message: message2 });
+          status.set(agent.id, { phase: signal.aborted ? "stopped" : "error", finishedAt: Date.now(), message: signal.aborted ? "\u5DF2\u505C\u6B62\u67E5\u627E\u516C\u53F8\u8D44\u6599" : "\u516C\u53F8\u8D44\u6599\u67E5\u8BE2\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5" });
           if (signal.aborted) throw signal.reason;
           throw new Error(message2);
         }

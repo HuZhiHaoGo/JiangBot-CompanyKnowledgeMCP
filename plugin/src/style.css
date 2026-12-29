@@ -315,3 +315,9 @@ body[data-ds-dark-theme] :where(.tbea-sources,.tbea-selection,.tbea-prefetched,.
 .tbea-sheet thead th { position: sticky; top: 0; z-index: 1; }
 .tbea-sheet td { min-width: 96px; max-width: 300px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .tbea-sheet-rows button:disabled { opacity: .5; }
+
+/* 与匠宝输入卡片共享响应式边距与宽度。 */
+.tbea-progress-seat { box-sizing:border-box; width:100%; padding-inline:var(--dsh-composer-side-clearance,16px); }
+.tbea-status.tbea-progress { box-sizing:border-box; width:100%; max-width:var(--dsh-composer-card-max-width,952px); margin-inline:auto; padding:2px 0; line-height:20px; overflow-wrap:anywhere; }
+.tbea-progress svg { flex:none; }
+@media (prefers-reduced-motion:reduce) { .tbea-progress .tbea-spin { animation:none; } }

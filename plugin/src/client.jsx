@@ -3,7 +3,7 @@ import { BookOpen, ChevronDown, ChevronRight, LoaderCircle, RefreshCw, X } from 
 import { Citation, sourceText, copyText } from './chunk-reader.jsx';
 import { RetrievalDetails } from './retrieval-details.jsx';
 import styles from './style.css';
-import { createSelectionClient, registerKnowledgeEntries, prefetchDefinition, progressDefinition } from './composer.mjs';
+import { createSelectionClient, registerKnowledgeEntries, prefetchDefinition } from './composer.mjs';
 import { LibraryBrowser } from './library-browser.tsx';
 import { CitationLinks, CitedDocumentsView } from './cited-documents-view.tsx';
 import { supplementalSources } from './cited-documents.ts';
@@ -69,11 +69,6 @@ export function apply(ctx) {
     const tag = document.createElement('style'); tag.textContent = styles; tag.dataset.plugin = 'dsh-plugin-tbea-knowledge'; document.head.append(tag);
     return () => tag.remove();
   }, 'tbea: styles');
-  ctx.effect(() => ctx.uiConversation.events.register(progressDefinition), 'tbea: live query');
-  ctx.slots.inject('conversation.chat.node', () => ctx.slots.register({
-    name:'conversation.chat.node',key:'tbea-query-progress',
-    inject:sessionId=>({selection,selectionSessionId:sessionId}),
-  }, QueryProgress));
   const libraryPanel = 'tbea-knowledge-library';
   ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: libraryPanel, inject: () => ({ bridge }) }, LibraryBrowser));
   ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id: libraryPanel, order: 20,
@@ -89,7 +84,7 @@ export function apply(ctx) {
   }, KnowledgeSelection));
   ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({ name: 'conversation.input.dock', id: 'tbea-citation-links', order: -10,
     inject: sessionId => ({ bridge:scoped(sessionId), selection, selectionSessionId: sessionId, binding: ctx.sessions.binding(sessionId) }),
-  }, props => <><KnowledgeStatus {...props} /><CitationLinks bridge={props.bridge} binding={props.binding}
+  }, props => <><KnowledgeStatus {...props} /><QueryProgress {...props} /><CitationLinks bridge={props.bridge} binding={props.binding}
     renderEvidence={document => <Sources key={document.citationId} bridge={props.bridge}
       view={{ snapshotId: document.snapshotId, count: document.snapshot.citations.length }}
       initialSnapshot={document.snapshot} focusCitationId={document.citationId} />} /></>));
@@ -135,8 +130,22 @@ function useSelection({ selection, selectionSessionId }) {
 
 export function QueryProgress(props) {
   const state = useSelection(props);
-  if (!state.selected || state.phase !== 'searching' || (props.node && (!state.messageId || state.messageId!==props.node.data?.messageId))) return null;
-  return <div role="status" className="tbea-status"><LoaderCircle size={14} className="tbea-spin"/>{state.message || '正在查找公司资料…'}</div>;
+  const searching = state.phase === 'searching';
+  const expires = state.finishedAt ? state.finishedAt + 3000 : 0;
+  const [expired, setExpired] = useState(0);
+  useEffect(() => {
+    const remaining = expires - Date.now();
+    if (remaining <= 0) return;
+    const timer = setTimeout(() => setExpired(expires), remaining);
+    return () => clearTimeout(timer);
+  }, [expires]);
+  if (!state.selected || (!searching && (!state.message || expired === expires || Date.now() >= expires))) return null;
+  return <div className="tbea-progress-seat">
+    <div role="status" aria-atomic="true" className="tbea-status tbea-progress">
+      {searching && <LoaderCircle aria-hidden="true" size={14} className="tbea-spin"/>}
+      {state.message || '正在查找公司资料…'}
+    </div>
+  </div>;
 }
 
 export function KnowledgeStatus({ selection, selectionSessionId }) {

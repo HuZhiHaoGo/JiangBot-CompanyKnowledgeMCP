@@ -44476,6 +44476,12 @@ body[data-ds-dark-theme] :where(.tbea-sources,.tbea-selection,.tbea-prefetched,.
 .tbea-sheet thead th { position: sticky; top: 0; z-index: 1; }
 .tbea-sheet td { min-width: 96px; max-width: 300px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .tbea-sheet-rows button:disabled { opacity: .5; }
+
+/* \u4E0E\u5320\u5B9D\u8F93\u5165\u5361\u7247\u5171\u4EAB\u54CD\u5E94\u5F0F\u8FB9\u8DDD\u4E0E\u5BBD\u5EA6\u3002 */
+.tbea-progress-seat { box-sizing:border-box; width:100%; padding-inline:var(--dsh-composer-side-clearance,16px); }
+.tbea-status.tbea-progress { box-sizing:border-box; width:100%; max-width:var(--dsh-composer-card-max-width,952px); margin-inline:auto; padding:2px 0; line-height:20px; overflow-wrap:anywhere; }
+.tbea-progress svg { flex:none; }
+@media (prefers-reduced-motion:reduce) { .tbea-progress .tbea-spin { animation:none; } }
 `;
 
 // plugin/src/composer.mjs

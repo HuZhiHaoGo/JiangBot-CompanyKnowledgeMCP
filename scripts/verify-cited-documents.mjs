@@ -56,7 +56,7 @@ try {
       const { endpoint, args } = JSON.parse(options.body);
       window.requests.push({ endpoint, args });
       if (endpoint === 'select') selected = args.selected;
-      if (endpoint === 'selection' || endpoint === 'select') return Response.json({ ok: true, value: { selected } });
+      if (endpoint === 'selection' || endpoint === 'select') return Response.json({ ok: true, value: { selected, ...window.testKnowledgeProgress } });
       if (endpoint === 'review' && args.index!=null) return Response.json({ok:true,value:{citation:{...common,content:'## 内容\n\n计算公式 $x^2$ 暂定',tables:[{rows:[[{text:'参数'}]]}]}}});
       if (endpoint === 'review') return Response.json({ok:true,value:{
         libraries:[{key:'a',name:'工程资料'}],reasons:['sent'],total:1,matched:1,extra:0,sent:1,ms:900,
@@ -124,6 +124,15 @@ try {
   await composer.getByText('/公司知识库', { exact: true }).waitFor();
   assert.equal(await page.getByText('/公司知识库', { exact: true }).count(), 1);
   assert.equal(await composer.getByRole('textbox', { name: '问题草稿' }).inputValue(), '青海省的产品有什么要求？');
+  await page.evaluate(() => { window.testKnowledgeProgress = {phase:'searching',message:'已查询 3/5 个知识库'}; });
+  const progress = page.locator('[data-composer-seat] .tbea-progress');
+  await page.getByText('已查询 3/5 个知识库',{exact:true}).waitFor();
+  assert.equal(await composer.locator('.tbea-progress').count(), 0);
+  assert.ok((await progress.boundingBox()).y < (await composer.boundingBox()).y);
+  await page.evaluate(() => { window.testKnowledgeProgress = {phase:'ready',message:'已找到 8 条相关资料',finishedAt:Date.now()}; });
+  await page.getByText('已找到 8 条相关资料',{exact:true}).waitFor();
+  await progress.waitFor({state:'detached',timeout:5500});
+  await page.evaluate(() => { delete window.testKnowledgeProgress; });
   await composer.getByRole('button', { name: '取消公司知识库' }).click();
   await composer.getByText('/公司知识库', { exact: true }).waitFor({ state: 'detached' });
   const common = page.getByRole('button', { name: '检修作业规范.pdf' });

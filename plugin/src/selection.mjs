@@ -55,7 +55,7 @@ export function createPrefetch({ selections, callTool, status, autoRetrieveKnowl
       let context = cache.get(message.id);
       if (!context) {
         const query = message.content.filter(block => block.type === 'text').map(block => block.text).join('\n').trim();
-        status.set(agent.id, { phase: 'searching', messageId:message.id, message: '正在检索公司知识库…' });
+        status.set(agent.id, { phase: 'searching', message: '正在查找公司资料…' });
         try {
           if (!query) throw new Error('请填写文字问题后再使用公司知识库');
           const startedAt = new Date().toISOString();
@@ -75,11 +75,13 @@ export function createPrefetch({ selections, callTool, status, autoRetrieveKnowl
           }) });
           cache.set(message.id, context); if (cache.size > 200) cache.delete(cache.keys().next().value);
           const insufficient = result.model.evidenceStatus === 'partial';
-          const statusMessage = result.view.clarification || (partial || limited ? summary : insufficient ? '仅找到部分事项的依据' : result.model.hitCount ? '已检索公司知识库' : '未检索到相关依据');
-          status.set(agent.id, { phase: partial || limited || insufficient ? 'partial' : 'ready', message: statusMessage });
+          const statusMessage = partial ? '部分知识库未完成查询' :
+            !result.model.hitCount ? (limited ? '已查的资料中暂未找到相关内容' : '暂未找到相关资料') :
+            '已找到 ' + result.model.hitCount + ' 条相关资料' + (limited ? '，可能还有更多' : insufficient ? '，仅覆盖部分问题' : '');
+          status.set(agent.id, { phase: partial || limited || insufficient ? 'partial' : 'ready', finishedAt: Date.now(), message: statusMessage });
         } catch (error) {
           const message = signal.aborted ? '公司知识库检索已停止，本次未交给模型回答' : `公司知识库检索失败，本次未交给模型回答：${error.message}`;
-          status.set(agent.id, { phase: signal.aborted ? 'stopped' : 'error', message });
+          status.set(agent.id, { phase: signal.aborted ? 'stopped' : 'error', finishedAt: Date.now(), message: signal.aborted ? '已停止查找公司资料' : '公司资料查询失败，请稍后重试' });
           if (signal.aborted) throw signal.reason;
           throw new Error(message);
         }

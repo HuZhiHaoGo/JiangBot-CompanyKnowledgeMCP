@@ -20904,6 +20904,12 @@ body[data-ds-dark-theme] :where(.tbea-sources,.tbea-selection,.tbea-prefetched,.
 .tbea-sheet thead th { position: sticky; top: 0; z-index: 1; }
 .tbea-sheet td { min-width: 96px; max-width: 300px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .tbea-sheet-rows button:disabled { opacity: .5; }
+
+/* \u4E0E\u5320\u5B9D\u8F93\u5165\u5361\u7247\u5171\u4EAB\u54CD\u5E94\u5F0F\u8FB9\u8DDD\u4E0E\u5BBD\u5EA6\u3002 */
+.tbea-progress-seat { box-sizing:border-box; width:100%; padding-inline:var(--dsh-composer-side-clearance,16px); }
+.tbea-status.tbea-progress { box-sizing:border-box; width:100%; max-width:var(--dsh-composer-card-max-width,952px); margin-inline:auto; padding:2px 0; line-height:20px; overflow-wrap:anywhere; }
+.tbea-progress svg { flex:none; }
+@media (prefers-reduced-motion:reduce) { .tbea-progress .tbea-spin { animation:none; } }
 `;
 
 // plugin/src/composer.mjs
@@ -21001,28 +21007,6 @@ var prefetchDefinition = {
       target: "chat",
       anchorSeq: start.event.seq,
       location: start.location,
-      visibility: "visible",
-      groupTree: "input",
-      data: context.state
-    };
-  }
-};
-var progressDefinition = {
-  kind: "tbea-query-progress",
-  target: "chat",
-  match: (event) => event.type === "user/message" && event.data.source?.kind === "user" && event.data.id ? { id: event.data.id, role: "start" } : null,
-  start: (_context, match) => ({ messageId: match.event.data.id }),
-  update: (context) => context.state,
-  buildViewNode(context) {
-    const first = context.start ?? context.matches[0];
-    if (!first || context.state?.ended) return null;
-    return {
-      key: context.key,
-      kind: "tbea-query-progress",
-      id: context.id,
-      target: "chat",
-      anchorSeq: first.event.seq + 0.01,
-      location: first.location,
       visibility: "visible",
       groupTree: "input",
       data: context.state
@@ -21548,12 +21532,6 @@ function apply(ctx) {
     document.head.append(tag);
     return () => tag.remove();
   }, "tbea: styles");
-  ctx.effect(() => ctx.uiConversation.events.register(progressDefinition), "tbea: live query");
-  ctx.slots.inject("conversation.chat.node", () => ctx.slots.register({
-    name: "conversation.chat.node",
-    key: "tbea-query-progress",
-    inject: (sessionId) => ({ selection, selectionSessionId: sessionId })
-  }, QueryProgress));
   const libraryPanel = "tbea-knowledge-library";
   ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: libraryPanel, inject: () => ({ bridge }) }, LibraryBrowser));
   ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
@@ -21580,7 +21558,7 @@ function apply(ctx) {
     id: "tbea-citation-links",
     order: -10,
     inject: (sessionId) => ({ bridge: scoped(sessionId), selection, selectionSessionId: sessionId, binding: ctx.sessions.binding(sessionId) })
-  }, (props) => /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement(KnowledgeStatus, { ...props }), /* @__PURE__ */ import_react9.default.createElement(
+  }, (props) => /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement(KnowledgeStatus, { ...props }), /* @__PURE__ */ import_react9.default.createElement(QueryProgress, { ...props }), /* @__PURE__ */ import_react9.default.createElement(
     CitationLinks,
     {
       bridge: props.bridge,
@@ -21640,8 +21618,17 @@ function useSelection({ selection, selectionSessionId }) {
 }
 function QueryProgress(props) {
   const state = useSelection(props);
-  if (!state.selected || state.phase !== "searching" || props.node && (!state.messageId || state.messageId !== props.node.data?.messageId)) return null;
-  return /* @__PURE__ */ import_react9.default.createElement("div", { role: "status", className: "tbea-status" }, /* @__PURE__ */ import_react9.default.createElement(LoaderCircle, { size: 14, className: "tbea-spin" }), state.message || "\u6B63\u5728\u67E5\u627E\u516C\u53F8\u8D44\u6599\u2026");
+  const searching = state.phase === "searching";
+  const expires = state.finishedAt ? state.finishedAt + 3e3 : 0;
+  const [expired, setExpired] = (0, import_react9.useState)(0);
+  (0, import_react9.useEffect)(() => {
+    const remaining = expires - Date.now();
+    if (remaining <= 0) return;
+    const timer = setTimeout(() => setExpired(expires), remaining);
+    return () => clearTimeout(timer);
+  }, [expires]);
+  if (!state.selected || !searching && (!state.message || expired === expires || Date.now() >= expires)) return null;
+  return /* @__PURE__ */ import_react9.default.createElement("div", { className: "tbea-progress-seat" }, /* @__PURE__ */ import_react9.default.createElement("div", { role: "status", "aria-atomic": "true", className: "tbea-status tbea-progress" }, searching && /* @__PURE__ */ import_react9.default.createElement(LoaderCircle, { "aria-hidden": "true", size: 14, className: "tbea-spin" }), state.message || "\u6B63\u5728\u67E5\u627E\u516C\u53F8\u8D44\u6599\u2026"));
 }
 function KnowledgeStatus({ selection, selectionSessionId }) {
   const state = useSelection({ selection, selectionSessionId });
